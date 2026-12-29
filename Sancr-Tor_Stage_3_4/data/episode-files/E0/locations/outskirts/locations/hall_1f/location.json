@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "hall_1f",
+  "parentId": "outskirts",
+  "title": "Последний Приют",
+  "description": "",
+  "type": "playable",
+  "when": [],
+  "unlock": [],
+  "questIds": [],
+  "eventIds": [],
+  "sceneIds": [],
+  "mapFile": "map.json",
+  "spawnId": "default"
+}

@@ -1,0 +1,34 @@
+<template id="rpg-profile">
+ <div class="rpg-identity">{{face}}<div><h2>{{name}}</h2>{{role}}<br><small>{{place}}</small></div></div>
+ <div class="rpg-line">{{state}}</div>
+ {{combat}}{{party}}{{talents}}
+ <div class="worn">{{gear}}</div>
+ <div class="rpg-tools">{{controls}}</div>
+</template>
+<template id="rpg-bag">
+ <div class="rpg-roster">{{people}}{{bio}}</div>
+ <div class="kit-toggle"><button data-a="pane:gear">Снаряжение</button><button data-a="pane:items">Рюкзак</button></div>
+ <div class="rpg-kit" data-pane="{{pane}}">
+  <section class="rpg-doll">
+   <div class="rpg-caption">Снаряжение</div>
+   <div class="rpg-figure"><div>{{left}}</div><div class="rpg-model">{{model}}<nav class="turn-doll"><button aria-label="Повернуть влево" data-a="rotateDoll:-1">‹</button><button aria-label="Повернуть вправо" data-a="rotateDoll:1">›</button></nav></div><div>{{right}}</div></div>
+   <div class="rpg-caption">Крепления пояса</div>
+   <div class="rpg-belt">{{belt}}</div>{{defense}}
+  </section>
+  <section class="rpg-pack">
+   <div class="rpg-caption">Рюкзак</div>
+   <div class="rpg-tabs">{{tabs}}</div>
+   <div class="rpg-owners">{{owners}}</div>
+   <div class="rpg-grid" data-drop="{{owner}}" data-scope="{{owner}}/{{tab}}">{{items}}</div>
+   <div class="rpg-coins"><span>{{amount}}</span>{{gold}}</div>
+   <div class="rpg-info">{{detail}}<div class="rpg-tools">{{actions}}</div></div>
+  </section>
+ </div>
+ <div class="rpg-guide">{{guide}}</div>
+</template>
+<template id="rpg-window">
+ <article class="rpg-window" role="dialog" aria-label="{{title}}" data-window="{{kind}}">
+  <header class="rpg-handle"><b>{{key}}</b><h2>{{title}}</h2>{{dock}}<button aria-label="Закрыть" data-a="dismiss:{{kind}}">×</button></header>
+  <div class="rpg-scroll">{{body}}</div>
+ </article>
+</template>

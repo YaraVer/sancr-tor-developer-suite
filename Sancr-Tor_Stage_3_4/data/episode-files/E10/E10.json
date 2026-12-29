@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "id": "E10",
+  "order": 10,
+  "type": "episode",
+  "title": "Ноша",
+  "subtitle": "",
+  "summary": "",
+  "rootLocationId": "E10",
+  "entrySceneId": "e10-burden",
+  "sections": [
+    {
+      "id": "E10_main",
+      "title": "Запертая бронзовая дверь",
+      "locationId": "E10",
+      "entrySceneId": "e10-burden",
+      "description": "",
+      "objective": "",
+      "when": [],
+      "completion": [],
+      "questIds": [],
+      "eventIds": [],
+      "itemIds": [],
+      "characterIds": [],
+      "nextSectionIds": []
+    }
+  ],
+  "characterIds": [],
+  "itemIds": [],
+  "sceneIds": [
+    "e10-burden"
+  ],
+  "questIds": [],
+  "locationIds": [
+    "E10",
+    "reagent_hall"
+  ],
+  "mapIds": [
+    "E10",
+    "reagent_hall"
+  ],
+  "eventIds": [],
+  "transitionIds": [],
+  "checkIds": [],
+  "game": {
+    "location": "Запертая бронзовая дверь",
+    "mood": "mission",
+    "encounter": "battle-reagent"
+  },
+  "castIds": [
+    "bronn",
+    "zereks"
+  ]
+}

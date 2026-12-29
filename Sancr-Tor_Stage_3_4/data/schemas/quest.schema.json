@@ -1,0 +1,251 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sancr:1:quest",
+  "type": "object",
+  "propertyNames": {
+    "type": "string",
+    "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+  },
+  "additionalProperties": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+      },
+      "title": {
+        "type": "string"
+      },
+      "description": {
+        "type": "string"
+      },
+      "order": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "episodeIds": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^E(?:0|[1-9][0-9]{0,2})$"
+        },
+        "uniqueItems": true
+      },
+      "journalRule": {
+        "type": "object",
+        "properties": {
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "when": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^!?[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+                    },
+                    "minItems": 1
+                  }
+                },
+                "text": {
+                  "type": "string"
+                },
+                "optional": {
+                  "type": "boolean"
+                },
+                "event": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "dia_npc_name",
+                        "Have_an_objects",
+                        "Put_an_object",
+                        "Use_an_object_on",
+                        "Get_in_location",
+                        "Get_out_from_location"
+                      ]
+                    },
+                    "npc": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+                    },
+                    "dialog": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+                    },
+                    "option": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+                    },
+                    "map": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+                    },
+                    "item": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+                    },
+                    "target": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ]
+                }
+              },
+              "required": [
+                "text",
+                "when"
+              ]
+            }
+          },
+          "episode": {
+            "type": "string",
+            "pattern": "^E(?:0|[1-9][0-9]{0,2})$"
+          },
+          "category": {
+            "enum": [
+              "main",
+              "side"
+            ]
+          },
+          "start": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^!?[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+              },
+              "minItems": 1
+            }
+          },
+          "finish": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^!?[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+              },
+              "minItems": 1
+            }
+          },
+          "fail": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^!?[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+              },
+              "minItems": 1
+            }
+          }
+        },
+        "required": [
+          "steps"
+        ]
+      },
+      "category": {
+        "enum": [
+          "main",
+          "side"
+        ]
+      },
+      "characterIds": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+        },
+        "uniqueItems": true
+      },
+      "itemIds": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+        },
+        "uniqueItems": true
+      },
+      "locationIds": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+        },
+        "uniqueItems": true
+      },
+      "sceneIds": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+        },
+        "uniqueItems": true
+      },
+      "eventIds": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+        },
+        "uniqueItems": true
+      },
+      "questIds": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+        },
+        "uniqueItems": true
+      },
+      "transitionIds": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+        },
+        "uniqueItems": true
+      },
+      "checkIds": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+        },
+        "uniqueItems": true
+      },
+      "mapIds": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+        },
+        "uniqueItems": true
+      },
+      "castIds": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+        },
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "id",
+      "title",
+      "description",
+      "order",
+      "episodeIds"
+    ]
+  }
+}

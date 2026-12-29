@@ -1,0 +1,65 @@
+#modal.qoverlay[open]{display:flex;flex-direction:column;position:fixed;inset:0;margin:auto;padding:0;width:98vw;height:97vh;max-width:none;max-height:none;overflow:hidden;border:1px solid #827253;border-radius:10px;background:#111b20}
+#modal.qoverlay>:is(h2,nav){display:none}
+#modal.qoverlay #content{height:100%;padding:0;max-height:none;overflow:hidden}
+.qdesk{height:100%;min-height:0;display:flex;flex-direction:column;background:#10181d;color:#e5e6df;font:14px/1.45 'Segoe UI',sans-serif;--a:#eac484;--b:#82d8c6;--l:#33474e;--side:260px;--ins:354px;--bottom:88px}
+.qdesk *{box-sizing:border-box;min-width:0}
+.qdesk nav,.qshort{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.qdesk nav{margin:0 0 9px}
+.qdesk .qbar{padding:9px 13px;border-bottom:1px solid var(--l);background:#19262d;margin:0}
+.qdesk :is(button,input,textarea,select),.qshort button{font:inherit;padding:6px 9px;border-radius:5px;border:1px solid #41555b;color:#e6eeed;background:#20323a;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.45}
+.qdesk :is(input,textarea,select){width:100%;background:#101b22;font-size:14px}
+.qdesk input[type=checkbox]{width:17px;height:17px;accent-color:var(--b);vertical-align:middle}
+.qdesk button:hover,.qdesk :focus-visible{outline:1px solid var(--b);outline-offset:-1px}
+.qdesk button.sel,.qshort button:first-child{color:#a7e8d6;background:#25403e;border-color:#50998a}
+.qdesk button.go{background:#e5bd7c;color:#1b2226;font-weight:600}
+.qdesk button:disabled{opacity:.42}
+.qdesk .qfill{flex:1}
+.qdesk strong,.qdesk h3{color:var(--a);font-family:Georgia,serif;font-size:19px;margin:0 0 8px}
+.qdesk small{color:#a8bdc2;display:block;font:12px/1.55 'Segoe UI',sans-serif;letter-spacing:.02em;overflow-wrap:anywhere}
+.qdesk code,.qdesk b{color:var(--b)}
+.qdesk .warn{color:#f3be86}
+.qdesk .qgrid{flex:1;display:grid;grid-template-columns:var(--side) 5px minmax(0,1fr) 5px var(--ins);min-height:0}
+.qdesk .split{cursor:col-resize;background:#30414888}
+.qdesk .split:hover{background:#7cbdac}
+.qdesk .split.horiz{cursor:row-resize;height:5px}
+.qdesk .qfoot{height:var(--bottom);flex:none;overflow:auto;background:#18262d;padding:9px 14px;overflow-wrap:anywhere}
+.qdesk .qrail,.qdesk .qright,.qdesk .qmain{overflow:auto;background:#172329;scrollbar-width:thin}
+.qdesk .qrail>div,.qdesk .qright>div,.qdesk .qmain>.pad{padding:13px}
+.qdesk .qrail button{display:block;width:100%;margin:3px 0;text-align:left;background:transparent;border-color:transparent;padding:7px 9px}
+.qdesk .qrail button.sel{background:#2c474a;border-left:3px solid var(--b)}
+.qdesk :is(label,summary){display:block;color:#bbcacc;margin:8px 0 4px;overflow-wrap:anywhere}
+.qdesk summary{cursor:pointer;color:var(--a);font-weight:600}
+.qdesk .qmain{background:#0e171c;position:relative}
+.qdesk .pad{max-width:1050px;margin:auto;overflow-wrap:anywhere}
+.qdesk .card{background:#1b2b32;border:1px solid #374b51;border-radius:8px;margin:8px 0;padding:12px;white-space:pre-line;overflow-wrap:anywhere}
+.qdesk .qrow{display:flex;gap:5px;align-items:center;margin:5px 0}
+.qdesk .qrow>label{flex:1;margin:0}
+.qdesk pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:42vh;overflow:auto;font-size:13px}
+.qdesk #qcanvas{overflow:hidden;position:absolute;inset:0;cursor:grab;background:radial-gradient(#31434a 1px,transparent 1px) 0 0/19px 19px}
+.qdesk #qworld{position:absolute;transform-origin:0 0;left:0;top:0}
+.qdesk #qworld svg{overflow:visible;position:absolute;width:1px;height:1px;pointer-events:none}
+.qdesk .qnode{position:absolute;width:220px;padding:12px 14px;text-align:left;background:#1a2931;box-shadow:0 4px 12px #0005;border-top:3px solid var(--b);border-radius:8px}
+.qdesk .qnode span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.qdesk .qnode:is(.answer,.later){border-top-color:var(--a)}
+.qdesk .qnode.later{border-style:dashed}
+.qdesk .qnode:focus{box-shadow:0 0 0 3px #aa9d69}
+.qdesk .zoom{position:absolute;bottom:8px;left:10px;background:#15232bea;padding:5px;border-radius:7px}
+.qdesk .stage{margin:0;padding:10px 15px;border-bottom:1px solid var(--l);color:#92a6ac;background:#162127;display:flex;gap:14px;flex-wrap:wrap}
+.qdesk .stage .current{color:var(--a);font-weight:600}
+.qdesk .qwarn{color:#ffb395;background:#49271d;max-height:22%;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.qdesk .qwarn:not(:empty){padding:8px 16px}
+.qdesk table{border-collapse:collapse;table-layout:fixed;width:100%}
+.qdesk :is(td,th){border:1px solid #30434b;vertical-align:top;padding:7px;text-align:left;overflow-wrap:anywhere}
+.qdesk .new{color:var(--b);white-space:pre-wrap}
+.qdesk .old{color:#e7ad9a;white-space:pre-wrap}
+.qdesk .hide{display:none!important}
+.qshort{margin:4px 0}
+.qshort button{font-size:13px;padding:5px}
+.QuestMaker_ST main#root{flex:1;min-height:0;overflow:hidden}
+@media(max-width:1400px){.qdesk{font-size:13px;--side:220px;--ins:309px}.qdesk button{padding:5px 7px}.qdesk .qbar{gap:4px}.QuestMaker_ST header{padding:6px 12px}}
+.qdesk #qworld .qnode{max-width:none;min-width:220px;white-space:normal}
+.qdesk .qnode small{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.qdesk .qright details.card{white-space:normal}
+.qdesk .qrail button{white-space:normal}
+.qdesk .qmain .zoom{flex-wrap:nowrap}
+.qdesk .qnode span{font-size:15px}

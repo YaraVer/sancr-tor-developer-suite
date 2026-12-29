@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "E6",
+  "order": 6,
+  "type": "episode",
+  "title": "Лёд под ногами",
+  "subtitle": "",
+  "summary": "",
+  "rootLocationId": "E6",
+  "entrySceneId": "e6-trap",
+  "sections": [
+    {
+      "id": "E6_main",
+      "title": "Коридор с алхимическими плитами",
+      "locationId": "E6",
+      "entrySceneId": "e6-trap",
+      "description": "",
+      "objective": "",
+      "when": [],
+      "completion": [],
+      "questIds": [],
+      "eventIds": [],
+      "itemIds": [],
+      "characterIds": [],
+      "nextSectionIds": []
+    }
+  ],
+  "characterIds": [],
+  "itemIds": [],
+  "sceneIds": [
+    "e6-trap"
+  ],
+  "questIds": [],
+  "locationIds": [
+    "E6"
+  ],
+  "mapIds": [
+    "E6"
+  ],
+  "eventIds": [],
+  "transitionIds": [],
+  "checkIds": [
+    "e6-investigation"
+  ],
+  "game": {
+    "location": "Коридор с алхимическими плитами",
+    "mood": "mission",
+    "check": "e6-investigation"
+  },
+  "castIds": [
+    "celestina"
+  ]
+}

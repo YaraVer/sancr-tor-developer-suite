@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "left": 205,
+  "right": 236,
+  "bottom": 102,
+  "hideLeft": false,
+  "hideRight": false,
+  "hideBottom": false,
+  "tool": "Карандаш",
+  "color": "#000000",
+  "brush": 1,
+  "grid": true,
+  "checker": true,
+  "bg": "#172128",
+  "onion": false,
+  "speed": "1",
+  "fit": true,
+  "zoom": 4
+}

@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 1,
+  "transitions": [
+    {
+      "id": "tr_charles_room_room_door",
+      "sourceLocationId": "charles_room",
+      "sourceMapId": "charles_room",
+      "trigger": "room_door",
+      "label": "Выйти в коридор",
+      "spawn": [
+        1,
+        1,
+        0
+      ],
+      "require": "prologue1Complete",
+      "setFlag": "entered_corridor_2f",
+      "targetLocationId": "corridor_2f",
+      "targetMapId": "corridor_2f",
+      "targetSpawnId": "in_charles_room_room_door"
+    },
+    {
+      "id": "tr_corridor_2f_door_charles",
+      "sourceLocationId": "corridor_2f",
+      "sourceMapId": "corridor_2f",
+      "trigger": "door_charles",
+      "spawn": [
+        4,
+        4,
+        2
+      ],
+      "require": null,
+      "setFlag": "entered_charles_room",
+      "targetLocationId": "charles_room",
+      "targetMapId": "charles_room",
+      "targetSpawnId": "in_corridor_2f_door_charles"
+    },
+    {
+      "id": "tr_corridor_2f_door_celestina",
+      "sourceLocationId": "corridor_2f",
+      "sourceMapId": "corridor_2f",
+      "trigger": "door_celestina",
+      "spawn": [
+        4,
+        4,
+        2
+      ],
+      "require": null,
+      "setFlag": "entered_celestina_room",
+      "targetLocationId": "celestina_room",
+      "targetMapId": "celestina_room",
+      "targetSpawnId": "in_corridor_2f_door_celestina"
+    },
+    {
+      "id": "tr_corridor_2f_stairs_down",
+      "sourceLocationId": "corridor_2f",
+      "sourceMapId": "corridor_2f",
+      "trigger": "stairs_down",
+      "spawn": [
+        8,
+        7,
+        0
+      ],
+      "require": "prologue2Complete",
+      "setFlag": "entered_hall_1f",
+      "targetLocationId": "hall_1f",
+      "targetMapId": "hall_1f",
+      "targetSpawnId": "in_corridor_2f_stairs_down"
+    },
+    {
+      "id": "tr_corridor_2f_door_katarina",
+      "sourceLocationId": "corridor_2f",
+      "sourceMapId": "corridor_2f",
+      "trigger": "door_katarina",
+      "label": "Комната Катарины",
+      "spawn": [
+        4,
+        4,
+        2
+      ],
+      "require": null,
+      "setFlag": "entered_katarina_room",
+      "targetLocationId": "katarina_room",
+      "targetMapId": "katarina_room",
+      "targetSpawnId": "in_corridor_2f_door_katarina"
+    },
+    {
+      "id": "tr_corridor_2f_door_iledai",
+      "sourceLocationId": "corridor_2f",
+      "sourceMapId": "corridor_2f",
+      "trigger": "door_iledai",
+      "action": "room_unavailable"
+    },
+    {
+      "id": "tr_corridor_2f_door_aylin",
+      "sourceLocationId": "corridor_2f",
+      "sourceMapId": "corridor_2f",
+      "trigger": "door_aylin",
+      "action": "room_unavailable"
+    },
+    {
+      "id": "tr_corridor_2f_door_pyrokar",
+      "sourceLocationId": "corridor_2f",
+      "sourceMapId": "corridor_2f",
+      "trigger": "door_pyrokar",
+      "action": "room_unavailable"
+    },
+    {
+      "id": "tr_celestina_room_back_corridor",
+      "sourceLocationId": "celestina_room",
+      "sourceMapId": "celestina_room",
+      "trigger": "back_corridor",
+      "spawn": [
+        1,
+        7,
+        0
+      ],
+      "require": null,
+      "setFlag": "entered_corridor_2f",
+      "targetLocationId": "corridor_2f",
+      "targetMapId": "corridor_2f",
+      "targetSpawnId": "in_celestina_room_back_corridor"
+    },
+    {
+      "id": "tr_hall_1f_stairs_up",
+      "sourceLocationId": "hall_1f",
+      "sourceMapId": "hall_1f",
+      "trigger": "stairs_up",
+      "spawn": [
+        7,
+        8,
+        0
+      ],
+      "require": null,
+      "setFlag": "entered_corridor_2f",
+      "targetLocationId": "corridor_2f",
+      "targetMapId": "corridor_2f",
+      "targetSpawnId": "in_hall_1f_stairs_up"
+    },
+    {
+      "id": "tr_hall_1f_stairs_cellar",
+      "sourceLocationId": "hall_1f",
+      "sourceMapId": "hall_1f",
+      "trigger": "stairs_cellar",
+      "label": "Спуск в подвал",
+      "lock": {
+        "item": "Key002-Pdvl",
+        "consume": false,
+        "keep": true,
+        "text": "Заперто."
+      },
+      "spawn": [
+        4,
+        4,
+        3
+      ],
+      "require": null,
+      "setFlag": "entered_cellar",
+      "targetLocationId": "cellar",
+      "targetMapId": "cellar",
+      "targetSpawnId": "in_hall_1f_stairs_cellar"
+    },
+    {
+      "id": "tr_hall_1f_kitchen_door",
+      "sourceLocationId": "hall_1f",
+      "sourceMapId": "hall_1f",
+      "trigger": "kitchen_door",
+      "spawn": [
+        4,
+        4,
+        0
+      ],
+      "require": null,
+      "setFlag": "entered_kitchen",
+      "targetLocationId": "kitchen",
+      "targetMapId": "kitchen",
+      "targetSpawnId": "in_hall_1f_kitchen_door"
+    },
+    {
+      "id": "tr_hall_1f_front_door",
+      "sourceLocationId": "hall_1f",
+      "sourceMapId": "hall_1f",
+      "trigger": "front_door",
+      "spawn": [
+        4,
+        5,
+        1
+      ],
+      "require": null,
+      "setFlag": "entered_refugee_camp",
+      "targetLocationId": "refugee_camp",
+      "targetMapId": "refugee_camp",
+      "targetSpawnId": "in_hall_1f_front_door"
+    },
+    {
+      "id": "tr_kitchen_back_hall",
+      "sourceLocationId": "kitchen",
+      "sourceMapId": "kitchen",
+      "trigger": "back_hall",
+      "spawn": [
+        8,
+        7,
+        0
+      ],
+      "require": null,
+      "setFlag": "entered_hall_1f",
+      "targetLocationId": "hall_1f",
+      "targetMapId": "hall_1f",
+      "targetSpawnId": "in_kitchen_back_hall"
+    },
+    {
+      "id": "tr_cellar_stairs_hall",
+      "sourceLocationId": "cellar",
+      "sourceMapId": "cellar",
+      "trigger": "stairs_hall",
+      "spawn": [
+        8,
+        7,
+        0
+      ],
+      "require": null,
+      "setFlag": "entered_hall_1f",
+      "targetLocationId": "hall_1f",
+      "targetMapId": "hall_1f",
+      "targetSpawnId": "in_cellar_stairs_hall"
+    },
+    {
+      "id": "tr_refugee_camp_back_to_tavern",
+      "sourceLocationId": "refugee_camp",
+      "sourceMapId": "refugee_camp",
+      "trigger": "back_to_tavern",
+      "spawn": [
+        8,
+        7,
+        0
+      ],
+      "require": null,
+      "setFlag": "entered_hall_1f",
+      "targetLocationId": "hall_1f",
+      "targetMapId": "hall_1f",
+      "targetSpawnId": "in_refugee_camp_back_to_tavern"
+    },
+    {
+      "id": "tr_refugee_camp_mountain_gate",
+      "sourceLocationId": "refugee_camp",
+      "sourceMapId": "refugee_camp",
+      "trigger": "mountain_gate",
+      "spawn": [
+        4,
+        5,
+        3
+      ],
+      "require": "letterReceived",
+      "setFlag": "entered_hideout",
+      "targetLocationId": "hideout",
+      "targetMapId": "hideout",
+      "targetSpawnId": "in_refugee_camp_mountain_gate"
+    },
+    {
+      "id": "tr_hideout_cave_exit",
+      "sourceLocationId": "hideout",
+      "sourceMapId": "hideout",
+      "trigger": "cave_exit",
+      "spawn": [
+        4,
+        5,
+        1
+      ],
+      "require": null,
+      "setFlag": "entered_refugee_camp",
+      "targetLocationId": "refugee_camp",
+      "targetMapId": "refugee_camp",
+      "targetSpawnId": "in_hideout_cave_exit"
+    },
+    {
+      "id": "tr_hideout_road_exit",
+      "sourceLocationId": "hideout",
+      "sourceMapId": "hideout",
+      "trigger": "road_exit",
+      "spawn": [
+        4,
+        5,
+        0
+      ],
+      "require": "kegsSwapped",
+      "setFlag": "entered_patrol_road",
+      "targetLocationId": "patrol_road",
+      "targetMapId": "patrol_road",
+      "targetSpawnId": "in_hideout_road_exit"
+    },
+    {
+      "id": "tr_patrol_road_road_back",
+      "sourceLocationId": "patrol_road",
+      "sourceMapId": "patrol_road",
+      "trigger": "road_back",
+      "spawn": [
+        4,
+        5,
+        1
+      ],
+      "require": null,
+      "setFlag": "entered_refugee_camp",
+      "targetLocationId": "refugee_camp",
+      "targetMapId": "refugee_camp",
+      "targetSpawnId": "in_patrol_road_road_back"
+    },
+    {
+      "id": "tr_katarina_room_back_corridor",
+      "sourceLocationId": "katarina_room",
+      "sourceMapId": "katarina_room",
+      "trigger": "back_corridor",
+      "spawn": [
+        1,
+        4,
+        0
+      ],
+      "require": null,
+      "setFlag": "entered_corridor_2f",
+      "targetLocationId": "corridor_2f",
+      "targetMapId": "corridor_2f",
+      "targetSpawnId": "in_katarina_room_back_corridor"
+    }
+  ]
+}

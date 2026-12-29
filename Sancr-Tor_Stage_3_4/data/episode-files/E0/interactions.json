@@ -1,0 +1,335 @@
+{
+  "schemaVersion": 1,
+  "interactions": [
+    {
+      "id": "ev_charles_room_bed_charles",
+      "locationId": "charles_room",
+      "mapId": "charles_room",
+      "objectId": "bed_charles",
+      "interaction": {
+        "id": "inspect_charles",
+        "label": "Шарль",
+        "action": "talk_charles"
+      }
+    },
+    {
+      "id": "ev_charles_room_table_potion",
+      "locationId": "charles_room",
+      "mapId": "charles_room",
+      "objectId": "table_potion",
+      "interaction": {
+        "id": "healing_potion",
+        "label": "Лечебное зелье",
+        "action": "collect_healing_potion"
+      }
+    },
+    {
+      "id": "ev_charles_room_room_door",
+      "locationId": "charles_room",
+      "mapId": "charles_room",
+      "objectId": "room_door",
+      "interaction": {
+        "id": "room_exit",
+        "label": "Дверь в коридор",
+        "action": "transition"
+      }
+    },
+    {
+      "id": "ev_corridor_2f_door_charles",
+      "locationId": "corridor_2f",
+      "mapId": "corridor_2f",
+      "objectId": "door_charles",
+      "interaction": {
+        "id": "charles_room",
+        "label": "Комната Шарля",
+        "action": "transition"
+      }
+    },
+    {
+      "id": "ev_corridor_2f_door_celestina",
+      "locationId": "corridor_2f",
+      "mapId": "corridor_2f",
+      "objectId": "door_celestina",
+      "interaction": {
+        "id": "celestina_room",
+        "label": "Комната Селестины",
+        "action": "transition"
+      }
+    },
+    {
+      "id": "ev_corridor_2f_stairs_down",
+      "locationId": "corridor_2f",
+      "mapId": "corridor_2f",
+      "objectId": "stairs_down",
+      "interaction": {
+        "id": "stairs_down",
+        "label": "Спуститься в таверну",
+        "action": "transition"
+      }
+    },
+    {
+      "id": "ev_corridor_2f_door_katarina",
+      "locationId": "corridor_2f",
+      "mapId": "corridor_2f",
+      "objectId": "door_katarina",
+      "interaction": {
+        "id": "katarina_room",
+        "label": "Комната Катарины",
+        "action": "transition"
+      }
+    },
+    {
+      "id": "ev_corridor_2f_door_pyrokar",
+      "locationId": "corridor_2f",
+      "mapId": "corridor_2f",
+      "objectId": "door_pyrokar",
+      "interaction": {
+        "id": "pyrokar_room",
+        "label": "Комната Пирокара",
+        "action": "transition"
+      }
+    },
+    {
+      "id": "ev_corridor_2f_attic_door",
+      "locationId": "corridor_2f",
+      "mapId": "corridor_2f",
+      "objectId": "attic_door",
+      "interaction": {
+        "id": "attic",
+        "label": "Чердак",
+        "action": "transition"
+      }
+    },
+    {
+      "id": "ev_celestina_room_celestina_bed",
+      "locationId": "celestina_room",
+      "mapId": "celestina_room",
+      "objectId": "celestina_bed",
+      "interaction": {
+        "id": "rest",
+        "label": "Кровать Селестины",
+        "action": "rest_celestina"
+      }
+    },
+    {
+      "id": "ev_celestina_room_back_corridor",
+      "locationId": "celestina_room",
+      "mapId": "celestina_room",
+      "objectId": "back_corridor",
+      "interaction": {
+        "id": "back",
+        "label": "Вернуться в коридор",
+        "action": "transition"
+      }
+    },
+    {
+      "id": "ev_hall_1f_counter",
+      "locationId": "hall_1f",
+      "mapId": "hall_1f",
+      "objectId": "counter",
+      "interaction": {
+        "id": "herrick_counter",
+        "label": "Прилавок Геррика",
+        "action": "dialogue_herrick"
+      }
+    },
+    {
+      "id": "ev_hall_1f_hearth",
+      "locationId": "hall_1f",
+      "mapId": "hall_1f",
+      "objectId": "hearth",
+      "interaction": {
+        "id": "hearth",
+        "label": "Очаг",
+        "action": "inspect_hearth"
+      }
+    },
+    {
+      "id": "ev_hall_1f_stairs_up",
+      "locationId": "hall_1f",
+      "mapId": "hall_1f",
+      "objectId": "stairs_up",
+      "interaction": {
+        "id": "stairs_up",
+        "label": "На второй этаж",
+        "action": "transition"
+      }
+    },
+    {
+      "id": "ev_hall_1f_stairs_cellar",
+      "locationId": "hall_1f",
+      "mapId": "hall_1f",
+      "objectId": "stairs_cellar",
+      "interaction": {
+        "id": "stairs_cellar",
+        "label": "В подвал",
+        "action": "transition"
+      }
+    },
+    {
+      "id": "ev_hall_1f_kitchen_door",
+      "locationId": "hall_1f",
+      "mapId": "hall_1f",
+      "objectId": "kitchen_door",
+      "interaction": {
+        "id": "kitchen",
+        "label": "Кухня",
+        "action": "transition"
+      }
+    },
+    {
+      "id": "ev_hall_1f_front_door",
+      "locationId": "hall_1f",
+      "mapId": "hall_1f",
+      "objectId": "front_door",
+      "interaction": {
+        "id": "front_door",
+        "label": "Выйти во двор",
+        "action": "transition"
+      }
+    },
+    {
+      "id": "ev_kitchen_shelf_ingredients",
+      "locationId": "kitchen",
+      "mapId": "kitchen",
+      "objectId": "shelf_ingredients",
+      "interaction": {
+        "id": "ingredients",
+        "label": "Припасы на полке",
+        "action": "collect_ingredients"
+      }
+    },
+    {
+      "id": "ev_kitchen_back_hall",
+      "locationId": "kitchen",
+      "mapId": "kitchen",
+      "objectId": "back_hall",
+      "interaction": {
+        "id": "back_hall",
+        "label": "В зал",
+        "action": "transition"
+      }
+    },
+    {
+      "id": "ev_cellar_cold_cellar",
+      "locationId": "cellar",
+      "mapId": "cellar",
+      "objectId": "cold_cellar",
+      "interaction": {
+        "id": "cold_cellar",
+        "label": "Холодный подвал",
+        "action": "prepare_cold_cellar"
+      }
+    },
+    {
+      "id": "ev_cellar_stairs_hall",
+      "locationId": "cellar",
+      "mapId": "cellar",
+      "objectId": "stairs_hall",
+      "interaction": {
+        "id": "stairs_hall",
+        "label": "Вернуться в зал",
+        "action": "transition"
+      }
+    },
+    {
+      "id": "ev_refugee_camp_market_crates",
+      "locationId": "refugee_camp",
+      "mapId": "refugee_camp",
+      "objectId": "market_crates",
+      "interaction": {
+        "id": "market_crates",
+        "label": "Торговые ряды",
+        "action": "market_info"
+      }
+    },
+    {
+      "id": "ev_refugee_camp_mountain_gate",
+      "locationId": "refugee_camp",
+      "mapId": "refugee_camp",
+      "objectId": "mountain_gate",
+      "interaction": {
+        "id": "mountain_gate",
+        "label": "Расщелина к схрону",
+        "action": "transition"
+      }
+    },
+    {
+      "id": "ev_refugee_camp_back_to_tavern",
+      "locationId": "refugee_camp",
+      "mapId": "refugee_camp",
+      "objectId": "back_to_tavern",
+      "interaction": {
+        "id": "back_to_tavern",
+        "label": "В Последний Приют",
+        "action": "transition"
+      }
+    },
+    {
+      "id": "ev_hideout_barrels_hidden",
+      "locationId": "hideout",
+      "mapId": "hideout",
+      "objectId": "barrels_hidden",
+      "interaction": {
+        "id": "barrels_hidden",
+        "label": "Схрон бочонков",
+        "action": "swap_barrels"
+      }
+    },
+    {
+      "id": "ev_hideout_ancestor_altar",
+      "locationId": "hideout",
+      "mapId": "hideout",
+      "objectId": "ancestor_altar",
+      "interaction": {
+        "id": "ancestor_altar",
+        "label": "Алтарь Предков",
+        "action": "open_offering"
+      }
+    },
+    {
+      "id": "ev_hideout_cave_exit",
+      "locationId": "hideout",
+      "mapId": "hideout",
+      "objectId": "cave_exit",
+      "interaction": {
+        "id": "cave_exit",
+        "label": "Выход из схрона",
+        "action": "transition"
+      }
+    },
+    {
+      "id": "ev_hideout_road_exit",
+      "locationId": "hideout",
+      "mapId": "hideout",
+      "objectId": "road_exit",
+      "interaction": {
+        "id": "road_exit",
+        "label": "Вывести телегу на горную дорогу",
+        "action": "transition"
+      }
+    },
+    {
+      "id": "ev_patrol_road_wagon",
+      "locationId": "patrol_road",
+      "mapId": "patrol_road",
+      "objectId": "wagon",
+      "interaction": {
+        "id": "wagon",
+        "label": "Телега с бочонками",
+        "action": "talk_patrol"
+      }
+    },
+    {
+      "id": "ev_patrol_road_road_back",
+      "locationId": "patrol_road",
+      "mapId": "patrol_road",
+      "objectId": "road_back",
+      "interaction": {
+        "id": "road_back",
+        "label": "Назад",
+        "action": "transition"
+      }
+    }
+  ]
+}

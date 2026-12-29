@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "outskirts",
+  "parentId": null,
+  "title": "Окраины",
+  "description": "",
+  "type": "container",
+  "when": [],
+  "unlock": [],
+  "questIds": [],
+  "eventIds": [],
+  "sceneIds": []
+}

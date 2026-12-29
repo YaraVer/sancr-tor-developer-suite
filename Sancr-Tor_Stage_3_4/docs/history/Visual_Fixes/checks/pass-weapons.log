@@ -1,0 +1,8 @@
+RESULT 54 non-persistent examples
+RESULT snap-weapons.png
+SNAP snap-weapons.png 0
+RESULT rows 0
+RESULT rows 1
+RESULT rows 2
+RESULT rows 3
+RESULT DONE weapon mounts 6 x 9 x 4

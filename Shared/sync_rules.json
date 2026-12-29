@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "modules": {
+  "src/core/store.js": ["Слоты и перенос сохранений","scripts/storage.gd","exchange"],
+  "src/systems/episodes.js":["Эпизоды и последствия","scripts/episode_link.gd","campaign"],
+  "src/systems/quests.js":["Журнал заданий","scripts/model.gd","quests"],
+  "src/systems/world.js":["Двери, ключи и события","scripts/model.gd","compare48"],
+  "src/systems/dialogue.js":["Условия реплик","scripts/model.gd","quests"],
+  "src/systems/combat.js":["Боевая симуляция","scripts/combat.gd","combat"],
+  "src/ui/combat.js":["Интерфейс боя","ui/tactics.gd","tactics_input"],
+  "src/ui/stones.js":["Доска","scripts/stones.gd","features"],
+  "src/ui/view.js":["Диалоги и глоссарий","ui/glossary.gd","terms"],
+  "src/world/render.js":["Изометрия и спрайты","scripts/world.gd","smoke"],
+  "src/inventory/grid.js":["Ячейки и стопки","scripts/grid.gd","grid_input"],
+  "src/core/state.js":["Переменные и персонажи","scripts/model.gd","smoke"],
+  "src/inventory/items.js":["Предметы","ui/player_pack.gd","equipment"],
+  "src/characters/party.js":["Отряд","scripts/party.gd","campaign"],
+  "src/characters/wardrobe.js":["Экипировка","scripts/wardrobe.gd","equipment"],
+  "src/world/animation.js":["Покадровая анимация","scripts/world.gd","features"],
+  "src/systems/research.js":["Режим исследования","scripts/study.gd","story_e2e"],
+  "src/systems/loadout.js":["Школы и раскладка","scripts/paths.gd","features"],
+  "src/ui/abilities.js":["Способности","ui/player_pack.gd","features"]
+ },
+ "derivatives": {
+  "data/visual-map.json":["data/maps.json","data/studio.json","data/characters.json","assets/"],
+  "compat/glossary.json":["src/ui/view.js","data/characters.json"],
+  "data/quests.json":["data/episodes.json","data/quests.json"]
+ }
+}

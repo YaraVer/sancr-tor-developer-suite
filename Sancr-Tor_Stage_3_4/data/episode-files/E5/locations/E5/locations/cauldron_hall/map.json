@@ -1,0 +1,121 @@
+{
+  "id": "cauldron_hall",
+  "title": "Зал котла · Бледные Стражи",
+  "w": 9,
+  "h": 8,
+  "spawn": [
+    2,
+    4,
+    0
+  ],
+  "style": "crypt",
+  "tile": 0,
+  "objects": [
+    {
+      "asset": "#6",
+      "x": 4,
+      "y": 2,
+      "width": 78,
+      "id": "",
+      "label": "",
+      "z": 0,
+      "solid": true,
+      "flip": false
+    },
+    {
+      "asset": "#6",
+      "x": 4,
+      "y": 5,
+      "width": 78,
+      "id": "",
+      "label": "",
+      "z": 0,
+      "solid": true,
+      "flip": false
+    },
+    {
+      "asset": "#6",
+      "x": 0,
+      "y": 0,
+      "width": 78,
+      "id": "",
+      "label": "",
+      "z": 0,
+      "solid": true,
+      "flip": false
+    },
+    {
+      "asset": "#6",
+      "x": 8,
+      "y": 0,
+      "width": 78,
+      "id": "",
+      "label": "",
+      "z": 0,
+      "solid": true,
+      "flip": false
+    },
+    {
+      "asset": "#6",
+      "x": 0,
+      "y": 7,
+      "width": 78,
+      "id": "",
+      "label": "",
+      "z": 0,
+      "solid": true,
+      "flip": false
+    },
+    {
+      "asset": "#6",
+      "x": 8,
+      "y": 7,
+      "width": 78,
+      "id": "",
+      "label": "",
+      "z": 0,
+      "solid": true,
+      "flip": false
+    },
+    {
+      "asset": "#4",
+      "x": 3,
+      "y": 0,
+      "width": 145,
+      "id": "",
+      "label": "",
+      "z": 0,
+      "solid": true,
+      "flip": false
+    }
+  ],
+  "walls": [],
+  "allies": [
+    [
+      2,
+      4
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      1,
+      5
+    ]
+  ],
+  "foes": [
+    [
+      6,
+      3
+    ],
+    [
+      6,
+      4
+    ],
+    [
+      7,
+      5
+    ]
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "E4",
+  "parentId": null,
+  "title": "Зал котла, пик боя",
+  "description": "",
+  "type": "playable",
+  "when": [],
+  "unlock": [],
+  "questIds": [],
+  "eventIds": [],
+  "sceneIds": [],
+  "mapFile": "map.json",
+  "spawnId": "default"
+}

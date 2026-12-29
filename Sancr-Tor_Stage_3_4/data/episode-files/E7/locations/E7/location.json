@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "E7",
+  "parentId": null,
+  "title": "Проход под обстрелом",
+  "description": "",
+  "type": "playable",
+  "when": [],
+  "unlock": [],
+  "questIds": [],
+  "eventIds": [],
+  "sceneIds": [],
+  "mapFile": "map.json",
+  "spawnId": "default"
+}

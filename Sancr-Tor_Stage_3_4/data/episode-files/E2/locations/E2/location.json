@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "E2",
+  "parentId": null,
+  "title": "Внешние ворота Санкр-Тора",
+  "description": "",
+  "type": "playable",
+  "when": [],
+  "unlock": [],
+  "questIds": [],
+  "eventIds": [],
+  "sceneIds": [],
+  "mapFile": "map.json",
+  "spawnId": "default"
+}

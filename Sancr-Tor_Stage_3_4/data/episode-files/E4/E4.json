@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "E4",
+  "order": 4,
+  "type": "episode",
+  "title": "Всё сразу",
+  "subtitle": "",
+  "summary": "",
+  "rootLocationId": "E4",
+  "entrySceneId": "e4-overload",
+  "sections": [
+    {
+      "id": "E4_main",
+      "title": "Зал котла, пик боя",
+      "locationId": "E4",
+      "entrySceneId": "e4-overload",
+      "description": "",
+      "objective": "",
+      "when": [],
+      "completion": [],
+      "questIds": [],
+      "eventIds": [],
+      "itemIds": [],
+      "characterIds": [],
+      "nextSectionIds": []
+    }
+  ],
+  "characterIds": [],
+  "itemIds": [],
+  "sceneIds": [
+    "e4-overload"
+  ],
+  "questIds": [],
+  "locationIds": [
+    "E4"
+  ],
+  "mapIds": [
+    "E4"
+  ],
+  "eventIds": [],
+  "transitionIds": [],
+  "checkIds": [
+    "e4-charisma"
+  ],
+  "game": {
+    "location": "Зал котла, пик боя",
+    "mood": "mission",
+    "check": "e4-charisma"
+  },
+  "castIds": [
+    "celestina"
+  ]
+}

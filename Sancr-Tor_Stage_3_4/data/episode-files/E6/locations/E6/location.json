@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "E6",
+  "parentId": null,
+  "title": "Коридор с алхимическими плитами",
+  "description": "",
+  "type": "playable",
+  "when": [],
+  "unlock": [],
+  "questIds": [],
+  "eventIds": [],
+  "sceneIds": [],
+  "mapFile": "map.json",
+  "spawnId": "default"
+}

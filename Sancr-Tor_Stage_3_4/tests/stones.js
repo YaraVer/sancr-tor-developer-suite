@@ -1,0 +1,11 @@
+const g=Stones.start()
+assert.equal(Stones.options(g).length,7)
+Stones.apply(g,Stones.options(g)[0]);Stones.respond(g);assert.equal(g.side,1)
+const g2=Stones.start();g2.cells.fill(0);g2.cells[17]=1;g2.cells[10]=-1;g2.cells[21]=-1
+assert(Stones.options(g2).some(m=>m.victim===null));const peaceful=clone(g2);Stones.apply(peaceful,Stones.options(peaceful).find(m=>m.victim===null));assert.equal(peaceful.side,-1)
+Stones.apply(g2,Stones.options(g2)[0]);assert.equal(g2.chain,3);assert.equal(g2.cells[3],2)
+Stones.apply(g2,Stones.options(g2)[0]);assert.equal(g2.result,'Вы выиграли')
+fresh();enter('katarina_room');S.flags.talkedKatarina=true;visit('katarina');choose('stones')
+assert(S.stones);const move=Stones.options(S.stones)[0];handler('stone:'+move.i);handler('stone:'+move.to);assert.equal(S.stones.history.length,2)
+assert(Store.write(2));handler('menu');handler('load:2');assert.equal(S.stones.history.length,2)
+console.log('Stones OK')

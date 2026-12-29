@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "kitchen",
+  "parentId": "hall_1f",
+  "title": "Кухня",
+  "description": "",
+  "type": "playable",
+  "when": [],
+  "unlock": [],
+  "questIds": [],
+  "eventIds": [],
+  "sceneIds": [],
+  "mapFile": "map.json",
+  "spawnId": "default"
+}

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "id": "E9",
+  "order": 9,
+  "type": "episode",
+  "title": "Командир? Последняя команда?",
+  "subtitle": "",
+  "summary": "",
+  "rootLocationId": "E9",
+  "entrySceneId": "e9-control",
+  "sections": [
+    {
+      "id": "E9_main",
+      "title": "Тьма над пропастью",
+      "locationId": "E9",
+      "entrySceneId": "e9-control",
+      "description": "",
+      "objective": "",
+      "when": [],
+      "completion": [],
+      "questIds": [],
+      "eventIds": [],
+      "itemIds": [],
+      "characterIds": [],
+      "nextSectionIds": []
+    }
+  ],
+  "characterIds": [],
+  "itemIds": [],
+  "sceneIds": [
+    "e9-control"
+  ],
+  "questIds": [],
+  "locationIds": [
+    "E9"
+  ],
+  "mapIds": [
+    "E9"
+  ],
+  "eventIds": [],
+  "transitionIds": [],
+  "checkIds": [
+    "e9-wisdom"
+  ],
+  "game": {
+    "location": "Тьма над пропастью",
+    "mood": "mission",
+    "check": "e9-wisdom"
+  },
+  "castIds": [
+    "celestina",
+    "zereks"
+  ]
+}

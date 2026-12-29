@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "id": "E8",
+  "order": 8,
+  "type": "episode",
+  "title": "Пропасть и Горм",
+  "subtitle": "",
+  "summary": "",
+  "rootLocationId": "E8",
+  "entrySceneId": "e8-abyss",
+  "sections": [
+    {
+      "id": "E8_main",
+      "title": "Карнизы над провалом",
+      "locationId": "E8",
+      "entrySceneId": "e8-abyss",
+      "description": "",
+      "objective": "",
+      "when": [],
+      "completion": [],
+      "questIds": [],
+      "eventIds": [],
+      "itemIds": [],
+      "characterIds": [],
+      "nextSectionIds": []
+    }
+  ],
+  "characterIds": [],
+  "itemIds": [],
+  "sceneIds": [
+    "e8-abyss"
+  ],
+  "questIds": [],
+  "locationIds": [
+    "E8"
+  ],
+  "mapIds": [
+    "E8"
+  ],
+  "eventIds": [],
+  "transitionIds": [],
+  "checkIds": [
+    "e8-acrobatics"
+  ],
+  "game": {
+    "location": "Карнизы над провалом",
+    "mood": "mission",
+    "check": "e8-acrobatics"
+  },
+  "castIds": [
+    "tan",
+    "zereks"
+  ]
+}

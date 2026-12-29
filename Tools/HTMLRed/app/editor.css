@@ -1,0 +1,35 @@
+body.HTMLRed{background:#000}
+.HTMLRed>header{display:flex;position:absolute;overflow:hidden;padding:0;border:0;width:1px;height:1px;left:-200vw;pointer-events:none}
+.HTMLRed #root{display:flex;flex-direction:column;position:relative;overflow:hidden}
+.HTMLRed footer{position:fixed;bottom:2px;left:8px;max-width:65%;font-size:12px;padding:3px 8px;pointer-events:none;background:#151317df;white-space:nowrap;overflow:hidden;border:0;max-height:23px}
+#redbar{display:flex;align-items:center;gap:12px;height:clamp(43px,5.7vh,62px);padding:4px 16px;flex-shrink:0;background:#000;border-bottom:1px solid #39c870;color:#4bfd76;font:bold clamp(14px,1vw,20px) Consolas,monospace}
+#redbar button{font:inherit;color:#43fa70;background:#001c09;border:1px solid #5de17a;height:100%;border-radius:1px;padding:1px 14px;white-space:nowrap}
+#redbar button:hover,#redbar button[aria-pressed=true]:hover{background:#104623;color:#fff}
+#redbar span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
+#playbox{flex:1;position:relative;min-height:0;overflow:hidden;background:#1f1821}
+#playbox iframe{display:block;width:100%;height:100%}
+#inspector,#redLib{position:absolute;right:12px;top:12px;width:clamp(324px,25.9vw,496px);max-height:calc(100% - 24px);overflow:auto;border:1px solid #b9935f;border-radius:16px;background:#171118f5;color:#e6d6c3;box-shadow:0 10px 24px #08070888;padding:14px;font:clamp(14px,.965vw,18px)/1.4 "Segoe UI",sans-serif;scrollbar-color:#7c756e #29232a}
+#inspector header,#redLib header{padding:0 0 8px;gap:6px;border:0;background:none;display:flex;position:sticky;top:-14px;background:#191219;z-index:5}
+#inspector header b,#redLib header b{flex:1}
+#redLib{left:12px;right:auto;width:330px}
+#redLib section{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:9px 0}
+#redLib img{display:block;object-fit:contain;width:100%;height:65px}
+#redLib button{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:12px}
+#playbox button,#viewTools button{background:linear-gradient(#52412f,#36291f);border-color:#957956;padding:5px 10px;color:#ffe7c0}
+#playbox button:hover{border-color:#ffe8b1}
+#playbox label{color:#c3b4b1;font-size:.94em;margin-right:5px}
+#playbox input,#playbox select{background:#30202b;border-color:#694857;padding:5px 6px;max-width:100%;color:#e5dacc}
+#playbox input[type=number]{width:75px}
+#playbox input[type=checkbox]{accent-color:#89bff6}
+#playbox .line{display:flex;align-items:center;gap:6px}#playbox .line select{flex:1}
+#inspector section{border:1px solid #654151;border-radius:11px;padding:10px;margin:9px 0}
+#inspector nav{gap:4px;margin:5px 0}
+#inspector .muted,#cursor{color:#b6aab0;font-size:.94em}
+#viewTools{display:flex;align-items:center;gap:3px;font-size:13px;flex-wrap:wrap}
+#viewTools output{color:#b7d1eb;padding-left:4px}
+#inspector #geoFields{display:flex;flex-wrap:wrap;gap:2px}
+#unfold{position:absolute;right:12px;top:12px}
+.HTMLRed [hidden]{display:none!important}
+@media(max-height:800px){#inspector{padding:10px;top:6px;max-height:calc(100% - 12px)}#inspector section{padding:6px;margin:5px 0}#playbox input[type=number]{width:62px}#playbox button,#playbox input{padding:4px 6px}#inspector header{top:-10px}}
+
+body>header{display:none!important}

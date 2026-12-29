@@ -1,0 +1,46 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>Редактор карт</title>
+<link rel="stylesheet" href="style.css">
+<header>
+<details><summary>Файл ▾</summary><div><label>Имя карты <input id="name" value="level1" size="10"></label><label>Открыть карту <select id="open"></select></label><button id="jopen">Открыть карту из файла</button><input id="jfile" type="file" accept=".json" hidden><button id="gopen">Открыть игру (HTML)</button><button id="gclose" disabled>Закрыть игру</button><button id="bitems">Предметы игры</button><button id="png">Экспорт в PNG</button></div></details>
+<select id="mode"><option value="iso">Изометрия</option><option value="ortho">Сверху</option></select><button id="sizes">Размеры</button>
+<label id="locbox" hidden>Локация <select id="loc"></select></label><button id="ladd" hidden>+ Добавить локацию</button><input id="lfile" type="file" accept=".json" hidden>
+<details><summary>Сохранить ▾</summary><div><button id="save">Карту в папку maps</button><button id="saveas">Карту в выбранное место…</button><button id="gsave" disabled>Игру (HTML)</button></div></details>
+<details><summary>Клавиши ▾</summary><div id="keys">B — кисть<br>E — ластик<br>F — заливка<br>I — пипетка<br>V — выбрать<br>X — вырез / блокировка<br>R — вернуть / разблокировать<br>Delete — удалить объект<br>Ctrl+C / Ctrl+V — копировать и вставить<br>Ctrl+Z — отмена<br>Ctrl+S — сохранить<br>Колесо — масштаб<br>Правая кнопка — двигать вид<br>Правый щелчок по объекту — меню<br>Alt + перетаскивание — плавно<br>Shift + вырез — вся область</div></details>
+<button id="help" title="Обучение">?</button><span id="msg"></span>
+<input id="gfile" type="file" accept=".html" hidden><input id="tw" type="hidden" value="64"><input id="th" type="hidden" value="32"><input id="cols" type="hidden" value="30"><input id="rows" type="hidden" value="30">
+</header>
+<dialog id="dlg"><button id="dx" title="Закрыть">×</button><h3>Размеры</h3><label>Карта, ширина <input id="ncols" type="number" min="1" max="200"></label><label>Карта, высота <input id="nrows" type="number" min="1" max="200"></label><label>Клетка, ширина <input id="ntw" type="number" min="8"></label><label>Клетка, высота <input id="nth" type="number" min="8"></label><button id="apply">Применить к текущей</button> <button id="create">Создать новую</button></dialog>
+<dialog id="gdlg"><button id="gx" title="Закрыть">×</button><h3>Новая группа</h3><div id="q">Куда пойдут ассеты?<p><button id="kt">Тайлы</button> <button id="ko">Объекты</button></p></div><label id="gl" hidden>Папка <select id="grp"></select></label></dialog>
+<div id="tour" hidden><button id="hx" title="Закрыть">×</button><h3 id="ht"></h3><p id="hp"></p><span id="hn"></span><button id="hprev">Назад</button><button id="hnext">Далее</button></div>
+<dialog id="idlg"><button id="ix" title="Закрыть">×</button><h3>Предмет</h3><label>Предмет <select id="ipick"></select></label><label>Название <input id="iname"></label><label>ID <input id="iid"></label><label>Значок (эмодзи) <input id="iicon"></label><label>Префикс вида <input id="ipre" placeholder="#food"></label><label>Описание <input id="idesc"></label><label>Картинка (фон окна) <input id="ibg" type="file" accept="image/*"></label><label>Убрать картинку <input id="inobg" type="checkbox"></label><label>Звук <input id="isnd" type="file" accept="audio/*"></label><label>Убрать звук <input id="inosnd" type="checkbox"></label><label>Расходуется <input id="iuse" type="checkbox"></label><label>Назначение <select id="ikind"><option value="">Нет</option><option value="params">Влияние на параметры</option><option value="link">Связь с предметом</option><option value="text">Текст</option></select></label><fieldset id="kparams"><div class="fx"><label>Параметр <select id="pparam"><option value="health">Здоровье</option><option value="mana">Мана</option><option value="stamina">Выносливость</option></select></label><label>Эффект <select id="pdur"><option value="">Единоразовый</option><option value="1">Длительный</option></select></label><label>Действие <select id="pdir"><option value="1">Возрастание</option><option value="-1">Убывание</option></select></label><label>Значение (у длительного — в секунду) <input id="pval" type="number" min="0"></label><label>Длится, секунд <input id="psec" type="number" min="1"></label></div></fieldset><fieldset id="klink"><label>Нужен предмет <select id="lneed"></select></label><label>Получить (ID через запятую) <input id="lgive"></label><label>Удалить (ID через запятую) <input id="ldel"></label><label>Изменить параметр <input id="lfxon" type="checkbox"></label><div id="lfx"><div class="fx"><label>Параметр <select id="lparam"><option value="health">Здоровье</option><option value="mana">Мана</option><option value="stamina">Выносливость</option></select></label><label>Эффект <select id="ldur"><option value="">Единоразовый</option><option value="1">Длительный</option></select></label><label>Действие <select id="ldir"><option value="1">Возрастание</option><option value="-1">Убывание</option></select></label><label>Значение (у длительного — в секунду) <input id="lval" type="number" min="0"></label><label>Длится, секунд <input id="lsec" type="number" min="1"></label></div></div></fieldset><fieldset id="ktext"><label>Текст <textarea id="itext" rows="5" cols="28"></textarea></label></fieldset><button id="isave">Сохранить предмет</button></dialog>
+<div id="ctx" hidden><button id="cprop"><b>Свойства</b></button><button id="cdup">Дублировать</button><button id="cdel">Удалить</button></div>
+<dialog id="tdlg"><button id="tx" title="Закрыть">×</button><h3>Свойства объекта</h3><label>ID <input id="tid"></label><label>Название <input id="tname"></label><p id="tlock"></p>
+<div id="tplus"><button id="tadd">+ Добавить</button> <span id="tkinds" hidden><button id="ktr">Переход</button> <button id="kloot">Содержимое</button></span></div>
+<fieldset id="ftr"><legend>Переход <button id="rtr" title="Убрать">×</button></legend><label>Ведёт в <select id="tmap"></select></label><label>Появление X <input id="tsx" type="number"></label><label>Появление Y <input id="tsy" type="number"></label><button id="tpick">Указать на карте</button> <button id="tgo">Перейти туда</button><label>Дверь закрыта <input id="tclosed" type="checkbox"></label><label>Заперто <input id="tlock_on" type="checkbox"></label><div id="tlockbox"><label>Открывает предмет <select id="tkey"></select></label><label>Ключ расходуется <input id="tuse" type="checkbox"></label><label>Дверь остаётся открытой <input id="tkeep" type="checkbox"></label><label>Текст без ключа <input id="tltext"></label></div><label>Обратный переход через <select id="tback"></select></label></fieldset>
+<fieldset id="floot"><legend>Содержимое <button id="rloot" title="Убрать">×</button></legend><div id="lrows"></div><button id="irow">+ Предмет из списка</button> <button id="inew">+ Создать новый</button><label>Золото <input id="lgold" type="number" min="0"></label><label>Только один раз <input id="lonce" type="checkbox"></label><label>Если пусто <input id="lempty"></label></fieldset>
+<p><button id="tok">Применить</button></p></dialog>
+<aside>
+<h4>Рисование</h4><button data-t="brush" title="Кисть — B" class="on">Кисть</button><button data-t="erase" title="Ластик — E">Ластик</button><button data-t="fill" title="Заливка — F">Заливка</button><button data-t="pick" title="Пипетка — I">Пипетка</button>
+<h4>Объекты</h4><button data-t="select" title="Выбрать — V">Выбрать</button>
+<h4>Сетка</h4><button data-t="cut" title="Вырез — X">Вырез</button><button data-t="restore" title="Вернуть — R">Вернуть</button>
+<p><label>Размер кисти <input id="size" type="number" value="1" min="1" max="9"></label></p><h4>Ассеты</h4><button id="folder" hidden>Выбрать папку</button><input id="dir" type="file" webkitdirectory hidden><button id="rescan">Обновить ассеты</button><button id="gadd">+ Добавить группу</button><div id="assets"></div></aside>
+<canvas id="c"></canvas>
+<aside><button id="add">+ тайлы</button> <button id="addo">+ объекты</button><div id="layers"></div><div id="props"></div></aside>
+<script src="js/core.js"></script>
+<script src="js/render.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/assets.js"></script>
+<script src="js/files.js"></script>
+<script src="js/keys.js"></script>
+<script src="js/game.js"></script>
+<script src="js/game-shim.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/locations.js"></script>
+<script src="js/props.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/items.js"></script>
+<script src="js/tour.js"></script>
+<script src="js/main.js"></script>
+</html>
+
+<script src="../../Shared/ui/viewport.js"></script><script src="js/viewport.js"></script>

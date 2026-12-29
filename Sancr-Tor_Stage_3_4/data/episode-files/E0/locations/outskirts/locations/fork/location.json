@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "fork",
+  "parentId": "outskirts",
+  "title": "Санкр-Тор · Развилка",
+  "description": "",
+  "type": "playable",
+  "when": [],
+  "unlock": [],
+  "questIds": [],
+  "eventIds": [],
+  "sceneIds": [],
+  "mapFile": "map.json",
+  "spawnId": "default"
+}

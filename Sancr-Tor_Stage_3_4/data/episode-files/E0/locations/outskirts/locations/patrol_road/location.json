@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "patrol_road",
+  "parentId": "outskirts",
+  "title": "Горная дорога",
+  "description": "",
+  "type": "playable",
+  "when": [],
+  "unlock": [],
+  "questIds": [],
+  "eventIds": [],
+  "sceneIds": [],
+  "mapFile": "map.json",
+  "spawnId": "default"
+}

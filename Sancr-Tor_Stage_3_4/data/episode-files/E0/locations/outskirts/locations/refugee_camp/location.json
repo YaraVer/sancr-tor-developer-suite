@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "refugee_camp",
+  "parentId": "outskirts",
+  "title": "Лагерь беженцев",
+  "description": "",
+  "type": "playable",
+  "when": [],
+  "unlock": [],
+  "questIds": [],
+  "eventIds": [],
+  "sceneIds": [],
+  "mapFile": "map.json",
+  "spawnId": "default"
+}

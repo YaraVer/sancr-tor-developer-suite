@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "campaign": {
+    "id": "sancr-tor",
+    "title": "Санкр-Тор",
+    "startEpisodeId": "E0",
+    "campaignOrder": [
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "E6",
+      "E7",
+      "E8",
+      "E9",
+      "E10"
+    ]
+  },
+  "episodes": [
+    {
+      "id": "E0",
+      "title": "Пролог",
+      "order": 0,
+      "type": "prologue",
+      "rootLocationId": "outskirts",
+      "entrySceneId": "awake",
+      "file": "E0/E0.json",
+      "dialoguesFile": "E0/dialogues.json"
+    },
+    {
+      "id": "E1",
+      "title": "Зачем?",
+      "order": 1,
+      "type": "episode",
+      "rootLocationId": "E1",
+      "entrySceneId": "e1-fork",
+      "file": "E1/E1.json",
+      "dialoguesFile": "E1/dialogues.json"
+    },
+    {
+      "id": "E2",
+      "title": "Ворота: тишина",
+      "order": 2,
+      "type": "episode",
+      "rootLocationId": "E2",
+      "entrySceneId": "e2-gate",
+      "file": "E2/E2.json",
+      "dialoguesFile": "E2/dialogues.json"
+    },
+    {
+      "id": "E3",
+      "title": "Кости встают",
+      "order": 3,
+      "type": "episode",
+      "rootLocationId": "E3",
+      "entrySceneId": "e3-bones",
+      "file": "E3/E3.json",
+      "dialoguesFile": "E3/dialogues.json"
+    },
+    {
+      "id": "E4",
+      "title": "Всё сразу",
+      "order": 4,
+      "type": "episode",
+      "rootLocationId": "E4",
+      "entrySceneId": "e4-overload",
+      "file": "E4/E4.json",
+      "dialoguesFile": "E4/dialogues.json"
+    },
+    {
+      "id": "E5",
+      "title": "Страж пал",
+      "order": 5,
+      "type": "episode",
+      "rootLocationId": "E5",
+      "entrySceneId": "e5-victory",
+      "file": "E5/E5.json",
+      "dialoguesFile": "E5/dialogues.json"
+    },
+    {
+      "id": "E6",
+      "title": "Лёд под ногами",
+      "order": 6,
+      "type": "episode",
+      "rootLocationId": "E6",
+      "entrySceneId": "e6-trap",
+      "file": "E6/E6.json",
+      "dialoguesFile": "E6/dialogues.json"
+    },
+    {
+      "id": "E7",
+      "title": "В ногу",
+      "order": 7,
+      "type": "episode",
+      "rootLocationId": "E7",
+      "entrySceneId": "e7-tempo",
+      "file": "E7/E7.json",
+      "dialoguesFile": "E7/dialogues.json"
+    },
+    {
+      "id": "E8",
+      "title": "Пропасть и Горм",
+      "order": 8,
+      "type": "episode",
+      "rootLocationId": "E8",
+      "entrySceneId": "e8-abyss",
+      "file": "E8/E8.json",
+      "dialoguesFile": "E8/dialogues.json"
+    },
+    {
+      "id": "E9",
+      "title": "Командир? Последняя команда?",
+      "order": 9,
+      "type": "episode",
+      "rootLocationId": "E9",
+      "entrySceneId": "e9-control",
+      "file": "E9/E9.json",
+      "dialoguesFile": "E9/dialogues.json"
+    },
+    {
+      "id": "E10",
+      "title": "Ноша",
+      "order": 10,
+      "type": "episode",
+      "rootLocationId": "E10",
+      "entrySceneId": "e10-burden",
+      "file": "E10/E10.json",
+      "dialoguesFile": "E10/dialogues.json"
+    }
+  ],
+  "chapter": {
+    "id": "sancr-tor-web",
+    "version": 1,
+    "title": "Крипты Санкр-Тор",
+    "subtitle": "Поход за Зерексом Илийским",
+    "kind": "main",
+    "zone": "Санкр-Тор",
+    "summary": "Селестина и отряд «Кинжал» входят в священные склепы, чтобы сорвать ритуал некроманта Зерекса. Десять эпизодов - десять решений о том, как держать себя и других, когда контроля меньше, чем нужно.",
+    "cast": [
+      "celestina",
+      "tan",
+      "hirdmen",
+      "pyrok",
+      "bronn",
+      "helga",
+      "lars",
+      "zereks",
+      "pale-guard"
+    ]
+  },
+  "checks": {
+    "version": 1
+  }
+}

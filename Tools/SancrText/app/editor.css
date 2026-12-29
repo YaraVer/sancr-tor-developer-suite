@@ -1,0 +1,31 @@
+.SancrText #speakerName{width:100%;margin:4px 0}
+#field label{width:100%}#field{max-height:68%;overflow:auto;scrollbar-width:thin}
+#field textarea{min-height:76px}#rows{min-height:78px}
+#captionTools{border:1px solid #435553;padding:6px 9px;border-radius:6px;margin-top:7px}
+#links button{font-size:13px;border:1px solid #467e78;background:#203d39;color:#aff2dd;border-radius:4px;padding:3px 8px;margin:2px 4px 2px 0}
+#links button:focus-visible{outline:2px solid #f7c774}
+#links .off{border:1px dashed #7c7771;color:#cec7be;background:transparent}
+.SancrText .tools{padding:5px 9px;font-size:13px;gap:4px}
+.SancrText .tools button{padding:4px 7px}
+.SancrText .tools span{font-size:12px;flex:1}
+.SancrText #field code{display:block;color:#9ed3c7;font-size:12px;margin-bottom:4px}
+.SancrText .side{padding:10px}
+.SancrText #rows button{padding:4px 8px}
+.SancrText [hidden]{display:none!important}
+@media(max-height:800px){.SancrText header{padding:4px 10px}.SancrText #edit{height:80px}.SancrText #field nav button{padding:4px 7px}.SancrText #field{max-height:65%}.SancrText .tools span{display:none}}
+
+#captionActs {display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+#captionActs button {font-size:12px;padding:4px 7px}
+#links button {text-align:left;white-space:normal}
+#links button:not(.off){color:#c1f5df}
+.SancrText #speakerName:focus{border-color:#e4bf79}
+#captionTools{display:flex;flex-direction:column}
+#captionActs{order:1} #links{order:2}
+
+#reading48,#textSide,#textSide .qshort{display:flex;flex-flow:row wrap;align-items:center;gap:5px}
+#textSide .qshort{margin:0}
+#reading48 button{font-size:13px;padding:6px 9px}
+#selection48{margin:0;position:relative;padding:6px 9px}
+#selection48 summary{cursor:pointer}
+#selection48 #field{position:absolute;top:calc(100% + 6px);right:0;width:min(365px,80vw);max-height:62vh;border:1px solid #7a6945;background:#162329;padding:12px;box-shadow:0 12px 25px #0008;z-index:20}
+#selection48 textarea{width:100%}

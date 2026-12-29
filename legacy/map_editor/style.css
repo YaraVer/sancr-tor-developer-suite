@@ -1,0 +1,14 @@
+*{box-sizing:border-box}body{margin:0;height:100vh;display:grid;grid:auto 1fr/220px 1fr 240px;background:#26332f;color:#e8eadf;font:14px system-ui,sans-serif}
+header{grid-column:1/4;display:flex;flex-wrap:wrap;gap:6px;padding:8px;align-items:center;border-bottom:2px solid #c9a44c}
+aside{overflow:auto;padding:8px;min-height:0}canvas{width:100%;height:100%;min-height:0;background:#161d1b;cursor:crosshair}
+button,input,select{font:inherit;color:inherit;background:#34453f;border:1px solid #55695f;padding:4px 8px}
+input[type=number]{width:64px}.on{background:#c9a44c;color:#161d1b}
+.a{width:60px;height:60px;object-fit:contain;margin:2px;border:2px solid transparent}.a.on{border-color:#c9a44c}
+.l{display:flex;gap:4px;margin:4px 0}.l button:nth-child(2){flex:1;text-align:left}
+#props label{display:flex;justify-content:space-between;margin:4px 0;gap:6px}#props input:not([type=checkbox]){width:130px}
+details{position:relative}summary{cursor:pointer;list-style:none;background:#34453f;border:1px solid #55695f;padding:4px 8px}
+details>div{position:absolute;z-index:5;display:flex;flex-direction:column;gap:6px;min-width:230px;padding:8px;background:#26332f;border:1px solid #c9a44c}#keys{display:block;line-height:1.6}
+details.g{margin:8px 0}details.g>summary{display:flex;justify-content:space-between}button:disabled,select:disabled{opacity:.4}aside h4{margin:10px 0 4px}[data-t]{margin:0 4px 4px 0}
+dialog{color:inherit;background:#26332f;border:1px solid #c9a44c}dialog label{display:flex;justify-content:space-between;gap:12px;margin:6px 0}fieldset{margin:8px 0;border:1px solid #55695f}#help{border-radius:50%;width:32px;font-weight:bold}.hl{outline:3px solid #ffd766;outline-offset:-3px}
+#tour{position:fixed;z-index:20;width:320px;padding:12px;background:#26332f;border:2px solid #ffd766;line-height:1.45}#tour[hidden]{display:none}#tour h3{margin:0 24px 8px 0}#hx{position:absolute;right:8px;top:8px}#hn{margin-right:8px}#hprev{margin-right:6px}
+#ctx{position:fixed;z-index:10;display:flex;flex-direction:column;min-width:160px;background:#26332f;border:1px solid #c9a44c}#ctx[hidden]{display:none}#ctx button{text-align:left;border:0}#ctx button:hover{background:#c9a44c;color:#161d1b}#tx,#dx,#gx{float:right}

@@ -1,0 +1,116 @@
+{
+  "id": "kitchen",
+  "title": "Кухня",
+  "w": 8,
+  "h": 7,
+  "spawn": [
+    4,
+    4,
+    0
+  ],
+  "style": "room",
+  "tile": 1,
+  "objects": [
+    {
+      "asset": "",
+      "x": 0,
+      "y": 4,
+      "width": 0,
+      "id": "back_hall",
+      "label": "В зал",
+      "z": 0,
+      "solid": false,
+      "flip": false
+    },
+    {
+      "asset": "#14",
+      "x": 2,
+      "y": 0,
+      "width": 137,
+      "id": "",
+      "label": "",
+      "z": 0,
+      "solid": true,
+      "flip": true,
+      "cells": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "asset": "bookshelf",
+      "x": 5,
+      "y": 0,
+      "width": 94,
+      "id": "shelf_ingredients",
+      "label": "Припасы",
+      "z": 0,
+      "solid": true,
+      "flip": true,
+      "cells": [
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          0
+        ]
+      ]
+    },
+    {
+      "asset": "washstand",
+      "x": 0,
+      "y": 1,
+      "width": 88,
+      "id": "",
+      "label": "",
+      "z": 0,
+      "solid": true,
+      "flip": false
+    },
+    {
+      "asset": "#12",
+      "x": 5,
+      "y": 4,
+      "width": 133,
+      "id": "",
+      "label": "",
+      "z": 0,
+      "solid": true,
+      "flip": false
+    },
+    {
+      "asset": "barrel",
+      "x": 6,
+      "y": 2,
+      "width": 74,
+      "id": "",
+      "label": "",
+      "z": 0,
+      "solid": true,
+      "flip": false
+    }
+  ],
+  "walls": [
+    {
+      "asset": "wooden_door",
+      "side": "l",
+      "n": 4,
+      "width": 85,
+      "z": 0,
+      "id": "back_hall",
+      "label": "В зал"
+    }
+  ]
+}

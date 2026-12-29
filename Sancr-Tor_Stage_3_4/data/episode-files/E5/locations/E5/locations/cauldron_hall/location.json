@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "cauldron_hall",
+  "parentId": "E5",
+  "title": "Зал котла · Бледные Стражи",
+  "description": "",
+  "type": "playable",
+  "when": [],
+  "unlock": [],
+  "questIds": [],
+  "eventIds": [],
+  "sceneIds": [],
+  "mapFile": "map.json",
+  "spawnId": "default"
+}

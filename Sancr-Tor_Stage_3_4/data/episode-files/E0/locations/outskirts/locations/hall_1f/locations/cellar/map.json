@@ -1,0 +1,159 @@
+{
+  "id": "cellar",
+  "title": "Холодный подвал",
+  "w": 10,
+  "h": 9,
+  "spawn": [
+    4,
+    4,
+    3
+  ],
+  "style": "cellar",
+  "tile": 0,
+  "objects": [
+    {
+      "asset": "stone_flight",
+      "x": 1,
+      "y": 6,
+      "width": 108,
+      "id": "stairs_hall",
+      "label": "В таверну",
+      "z": 0,
+      "solid": true,
+      "flip": false
+    },
+    {
+      "asset": "barrel",
+      "x": 1,
+      "y": 1,
+      "width": 70,
+      "id": "",
+      "label": "",
+      "z": 0,
+      "solid": true,
+      "flip": false
+    },
+    {
+      "asset": "crate",
+      "x": 1,
+      "y": 7,
+      "width": 70,
+      "id": "",
+      "label": "",
+      "z": 0,
+      "solid": true,
+      "flip": false
+    },
+    {
+      "asset": "barrel",
+      "x": 3,
+      "y": 1,
+      "width": 70,
+      "id": "",
+      "label": "",
+      "z": 0,
+      "solid": true,
+      "flip": false
+    },
+    {
+      "asset": "crate",
+      "x": 3,
+      "y": 7,
+      "width": 70,
+      "id": "",
+      "label": "",
+      "z": 0,
+      "solid": true,
+      "flip": false
+    },
+    {
+      "asset": "barrel",
+      "x": 5,
+      "y": 1,
+      "width": 70,
+      "id": "",
+      "label": "",
+      "z": 0,
+      "solid": true,
+      "flip": false
+    },
+    {
+      "asset": "crate",
+      "x": 5,
+      "y": 7,
+      "width": 70,
+      "id": "",
+      "label": "",
+      "z": 0,
+      "solid": true,
+      "flip": false
+    },
+    {
+      "asset": "barrel",
+      "x": 7,
+      "y": 1,
+      "width": 70,
+      "id": "",
+      "label": "",
+      "z": 0,
+      "solid": true,
+      "flip": false
+    },
+    {
+      "asset": "crate",
+      "x": 7,
+      "y": 7,
+      "width": 70,
+      "id": "",
+      "label": "",
+      "z": 0,
+      "solid": true,
+      "flip": false
+    },
+    {
+      "asset": "barrel",
+      "x": 7,
+      "y": 4,
+      "width": 92,
+      "id": "cold_cellar",
+      "label": "Подготовить бочонки",
+      "z": 0,
+      "solid": true,
+      "flip": false
+    },
+    {
+      "asset": "floor_candlestick",
+      "x": 4,
+      "y": 1,
+      "width": 42,
+      "id": "",
+      "label": "",
+      "z": 0,
+      "solid": true,
+      "flip": false,
+      "depthOffset": 1
+    },
+    {
+      "asset": "wardrobe",
+      "x": 0,
+      "y": 3,
+      "width": 90,
+      "id": "",
+      "label": "",
+      "z": 0,
+      "solid": true,
+      "flip": false,
+      "cells": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ]
+    }
+  ],
+  "walls": []
+}

@@ -1,0 +1,288 @@
+{
+  "id": "celestina_room",
+  "title": "Комната Селестины",
+  "w": 9,
+  "h": 9,
+  "spawn": [
+    4,
+    4,
+    2
+  ],
+  "style": "room",
+  "tile": 1,
+  "objects": [
+    {
+      "asset": "",
+      "x": 0,
+      "y": 6,
+      "width": 0,
+      "id": "back_corridor",
+      "label": "В коридор",
+      "z": 0,
+      "solid": false,
+      "flip": false
+    },
+    {
+      "asset": "bed",
+      "x": 2.45,
+      "y": 2.7,
+      "width": 175,
+      "id": "rest",
+      "label": "Прилечь",
+      "z": 0,
+      "solid": true,
+      "flip": false,
+      "cells": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "asset": "bedside_cabinet",
+      "x": 3,
+      "y": 0,
+      "width": 50,
+      "id": "",
+      "label": "",
+      "z": 0,
+      "solid": true,
+      "flip": false
+    },
+    {
+      "asset": "floor_candlestick",
+      "x": 1,
+      "y": 1,
+      "width": 39,
+      "id": "",
+      "label": "",
+      "z": 0,
+      "solid": true,
+      "flip": false,
+      "depthOffset": 1
+    },
+    {
+      "asset": "wardrobe",
+      "x": 0,
+      "y": 1,
+      "width": 81,
+      "id": "",
+      "label": "",
+      "z": 0,
+      "solid": true,
+      "flip": false,
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "asset": "bookshelf",
+      "x": 0,
+      "y": 3.55,
+      "width": 77,
+      "id": "",
+      "label": "",
+      "z": 0,
+      "solid": true,
+      "flip": false,
+      "cells": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "asset": "room_chest",
+      "x": 1,
+      "y": 7,
+      "width": 85,
+      "id": "",
+      "label": "Сундук Шарля",
+      "z": 0,
+      "solid": true,
+      "flip": true
+    },
+    {
+      "asset": "writing_desk",
+      "x": 7,
+      "y": 2,
+      "width": 122,
+      "id": "",
+      "label": "Лечебное зелье",
+      "z": 0,
+      "solid": true,
+      "flip": false,
+      "cells": [
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ]
+      ]
+    },
+    {
+      "asset": "chair",
+      "x": 6,
+      "y": 3,
+      "width": 44,
+      "id": "",
+      "label": "",
+      "z": 0,
+      "solid": true,
+      "flip": false
+    },
+    {
+      "asset": "washstand",
+      "x": 7,
+      "y": 0,
+      "width": 78,
+      "id": "",
+      "label": "",
+      "z": 0,
+      "solid": true,
+      "flip": false
+    },
+    {
+      "asset": "room_rug",
+      "x": 4,
+      "y": 4.7,
+      "width": 300,
+      "id": "",
+      "label": "",
+      "z": 0,
+      "solid": false,
+      "flip": false
+    },
+    {
+      "asset": "barrel",
+      "x": 7,
+      "y": 6,
+      "width": 56,
+      "id": "",
+      "label": "",
+      "z": 0,
+      "solid": true,
+      "flip": false
+    },
+    {
+      "asset": "crate",
+      "x": 8,
+      "y": 6,
+      "width": 66,
+      "id": "",
+      "label": "",
+      "z": 0,
+      "solid": true,
+      "flip": false
+    },
+    {
+      "asset": "floor_candlestick",
+      "x": 6,
+      "y": 7,
+      "width": 40,
+      "id": "",
+      "label": "",
+      "z": 0,
+      "solid": true,
+      "flip": false,
+      "depthOffset": 1
+    }
+  ],
+  "walls": [
+    {
+      "asset": "wooden_door",
+      "side": "l",
+      "n": 6,
+      "width": 91,
+      "z": 0,
+      "id": "back_corridor",
+      "label": "В коридор"
+    },
+    {
+      "asset": "shutter_window",
+      "side": "r",
+      "n": 5,
+      "width": 76,
+      "z": 0.8,
+      "id": "",
+      "label": ""
+    },
+    {
+      "asset": "wall_banner",
+      "side": "l",
+      "n": 2.3,
+      "width": 55,
+      "z": 1.45,
+      "id": "",
+      "label": ""
+    },
+    {
+      "asset": "wall_sconce",
+      "side": "r",
+      "n": 3.4,
+      "width": 35,
+      "z": 1.86,
+      "id": "",
+      "label": "",
+      "x": 3.4,
+      "y": -0.5,
+      "depthOffset": -7
+    },
+    {
+      "asset": "wall_sconce",
+      "side": "r",
+      "n": 6.5,
+      "width": 35,
+      "z": 1.86,
+      "id": "",
+      "label": "",
+      "x": 6.5,
+      "y": -0.5,
+      "depthOffset": -7
+    },
+    {
+      "asset": "wall_sconce",
+      "side": "l",
+      "n": 7.6,
+      "width": 35,
+      "z": 1.86,
+      "id": "",
+      "label": "",
+      "x": -0.5,
+      "y": 7.6,
+      "depthOffset": -7
+    }
+  ]
+}

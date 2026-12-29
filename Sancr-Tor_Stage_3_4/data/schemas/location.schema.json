@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sancr:1:location",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "type": {
+      "enum": [
+        "container",
+        "playable"
+      ]
+    },
+    "parentId": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "mapFile": {
+      "const": "map.json"
+    },
+    "spawnId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+    },
+    "when": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^!?[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+        },
+        "minItems": 1
+      }
+    },
+    "unlock": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^!?[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+        },
+        "minItems": 1
+      }
+    },
+    "characterIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+      },
+      "uniqueItems": true
+    },
+    "itemIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+      },
+      "uniqueItems": true
+    },
+    "locationIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+      },
+      "uniqueItems": true
+    },
+    "sceneIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+      },
+      "uniqueItems": true
+    },
+    "eventIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+      },
+      "uniqueItems": true
+    },
+    "questIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+      },
+      "uniqueItems": true
+    },
+    "transitionIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+      },
+      "uniqueItems": true
+    },
+    "checkIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+      },
+      "uniqueItems": true
+    },
+    "mapIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+      },
+      "uniqueItems": true
+    },
+    "castIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+      },
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "title",
+    "description",
+    "type",
+    "parentId"
+  ],
+  "if": {
+    "properties": {
+      "type": {
+        "const": "playable"
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "mapFile"
+    ]
+  },
+  "else": {
+    "not": {
+      "required": [
+        "mapFile"
+      ]
+    }
+  }
+}

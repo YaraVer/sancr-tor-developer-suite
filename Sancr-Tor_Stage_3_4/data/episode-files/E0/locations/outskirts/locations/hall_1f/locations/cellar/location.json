@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "cellar",
+  "parentId": "hall_1f",
+  "title": "Холодный подвал",
+  "description": "",
+  "type": "playable",
+  "when": [],
+  "unlock": [],
+  "questIds": [],
+  "eventIds": [],
+  "sceneIds": [],
+  "mapFile": "map.json",
+  "spawnId": "default"
+}

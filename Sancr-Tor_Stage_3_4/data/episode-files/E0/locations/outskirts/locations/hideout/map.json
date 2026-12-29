@@ -1,0 +1,116 @@
+{
+  "id": "hideout",
+  "title": "Схрон братьев",
+  "w": 10,
+  "h": 9,
+  "spawn": [
+    4,
+    5,
+    3
+  ],
+  "style": "crypt",
+  "tile": 4,
+  "objects": [
+    {
+      "asset": "stone_flight",
+      "x": 1,
+      "y": 6,
+      "width": 108,
+      "id": "cave_exit",
+      "label": "В лагерь",
+      "z": 0,
+      "solid": true,
+      "flip": false
+    },
+    {
+      "asset": "#5",
+      "x": 2,
+      "y": 1,
+      "width": 173,
+      "id": "ancestor_altar",
+      "label": "Алтарь Предков",
+      "z": 0,
+      "solid": true,
+      "flip": false
+    },
+    {
+      "asset": "#3",
+      "x": 8,
+      "y": 5,
+      "width": 166,
+      "id": "road_exit",
+      "label": "На дорогу",
+      "z": 0,
+      "solid": true,
+      "flip": false
+    },
+    {
+      "asset": "barrel",
+      "x": 5,
+      "y": 1,
+      "width": 68,
+      "id": "",
+      "label": "",
+      "z": 0,
+      "solid": true,
+      "flip": false
+    },
+    {
+      "asset": "barrel",
+      "x": 6,
+      "y": 1,
+      "width": 68,
+      "id": "",
+      "label": "",
+      "z": 0,
+      "solid": true,
+      "flip": false
+    },
+    {
+      "asset": "barrel",
+      "x": 7,
+      "y": 1,
+      "width": 68,
+      "id": "",
+      "label": "",
+      "z": 0,
+      "solid": true,
+      "flip": false
+    },
+    {
+      "asset": "barrel",
+      "x": 8,
+      "y": 1,
+      "width": 68,
+      "id": "",
+      "label": "",
+      "z": 0,
+      "solid": true,
+      "flip": false
+    },
+    {
+      "asset": "barrel",
+      "x": 6,
+      "y": 2,
+      "width": 72,
+      "id": "barrels_hidden",
+      "label": "Поменять бочонки",
+      "z": 0,
+      "solid": true,
+      "flip": false
+    },
+    {
+      "asset": "@grudo",
+      "x": 3,
+      "y": 3,
+      "width": 80,
+      "id": "grudo",
+      "label": "Грудо",
+      "z": 0,
+      "solid": true,
+      "flip": false,
+      "dir": 0
+    }
+  ],
+  "walls": []
+}

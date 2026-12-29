@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "corridor_2f",
+  "parentId": "hall_1f",
+  "title": "Второй этаж",
+  "description": "",
+  "type": "playable",
+  "when": [],
+  "unlock": [],
+  "questIds": [],
+  "eventIds": [],
+  "sceneIds": [],
+  "mapFile": "map.json",
+  "spawnId": "default"
+}

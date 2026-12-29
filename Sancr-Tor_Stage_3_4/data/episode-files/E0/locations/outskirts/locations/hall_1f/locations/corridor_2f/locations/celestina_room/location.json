@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "celestina_room",
+  "parentId": "corridor_2f",
+  "title": "Комната Селестины",
+  "description": "",
+  "type": "playable",
+  "when": [],
+  "unlock": [],
+  "questIds": [],
+  "eventIds": [],
+  "sceneIds": [],
+  "mapFile": "map.json",
+  "spawnId": "default"
+}

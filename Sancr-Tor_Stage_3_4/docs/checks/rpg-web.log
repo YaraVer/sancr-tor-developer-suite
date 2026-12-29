@@ -1,0 +1,12 @@
+HTML SHA256 c8bef3626fa357efa7d7c52be3c0a4fdd48f0ca59ad61f03ae477f5eebdfa008
+RESULT open, move, assign, replace, merge OK
+RESULT snap-panels.png
+SNAP snap-panels.png 0
+RESULT filters, equip, tooltips, restore OK
+RESULT resize 1024 700
+RESULT resize 390 844
+RESULT snap-small.png
+SNAP snap-small.png 0
+RESULT resize 1366 768
+RESULT hands, migration, dialogue block OK
+RESULT DONE RPG 1366x768

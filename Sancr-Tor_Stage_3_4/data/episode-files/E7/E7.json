@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "E7",
+  "order": 7,
+  "type": "episode",
+  "title": "В ногу",
+  "subtitle": "",
+  "summary": "",
+  "rootLocationId": "E7",
+  "entrySceneId": "e7-tempo",
+  "sections": [
+    {
+      "id": "E7_main",
+      "title": "Проход под обстрелом",
+      "locationId": "E7",
+      "entrySceneId": "e7-tempo",
+      "description": "",
+      "objective": "",
+      "when": [],
+      "completion": [],
+      "questIds": [],
+      "eventIds": [],
+      "itemIds": [],
+      "characterIds": [],
+      "nextSectionIds": []
+    }
+  ],
+  "characterIds": [],
+  "itemIds": [],
+  "sceneIds": [
+    "e7-tempo"
+  ],
+  "questIds": [],
+  "locationIds": [
+    "E7"
+  ],
+  "mapIds": [
+    "E7"
+  ],
+  "eventIds": [],
+  "transitionIds": [],
+  "checkIds": [],
+  "game": {
+    "location": "Проход под обстрелом",
+    "mood": "mission"
+  },
+  "castIds": [
+    "celestina",
+    "tan"
+  ]
+}

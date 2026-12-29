@@ -1,0 +1,16 @@
+{
+  "project": "Sancr-Tor-e876a25c1d-8a94b117",
+  "engine": "4.8.stable.official.6b1d9928d",
+  "tested": "linux",
+  "windowsAcceptance": false,
+  "sharedAudio": "Sancr-Tor_Stage_3_4/assets/audio",
+  "audioHashes": {
+    "01-Interstellar.ogg": "4fbcfa0c5f26a640c8e20a5c8df39b7d2cefd58275e78b4c96ba438d67de0bf0",
+    "01.Forgive_Me.mp3": "b1881b420d92009edaddb24505138d3e84ec714f96da37b212d32e1653d27123",
+    "06.Interlude_To_Chaos.mp3": "660a7d5ef5ab5c2656561a09abbae4b7367c734fd5db4dfe2ba9f6f82aa75766",
+    "04.Frozen_Hearts.mp3": "0250e75d2ad07ef104fb72a306dcd9323073a476bfdc107ba8339c6679ad708b",
+    "08.Doom_Prevails.mp3": "0bc6e67605de528d7ea544969fd9dcf81cd4bb97b40f3c62f25f4e60ebdf0c7e",
+    "02.Fight_Till_Death.mp3": "46d2d3affaba3cd76979e95bbfd746aaed466f269d646e3f2559669447a578e8",
+    "10.Last_Fight.mp3": "c16bfac557a66e31aa06d894e54445e8b8f2a34bdf7e283911263b3f06832de8"
+  }
+}

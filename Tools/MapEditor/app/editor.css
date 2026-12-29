@@ -1,0 +1,121 @@
+body.MapEditor{font:14px/1.35 "Segoe UI",sans-serif;background:#191e1c;--line:#45564f;color:#e3e9e4}
+.MapEditor>header,.HTMLRed>header{display:none}
+.MapEditor footer{background:#1d2b26;flex:0 0 22px;gap:12px;padding:1px 10px;overflow:hidden;font-size:12px;color:#bed3c9;flex-wrap:nowrap}
+.MapEditor #msg{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.MapEditor #root{display:flex;flex-direction:column;overflow:hidden}
+.MapEditor #root button,.MapEditor #root select,.MapEditor #root input,.MapEditor #root .btn{border-radius:1px;background:#34443e;border:1px solid #506159;padding:5px 8px;line-height:1.26;color:#ecf0e9}
+.MapEditor #root button:hover,.MapEditor #root .btn:hover{border-color:#d0ad60;background:#46574c}
+.MapEditor #root button.active,.MapEditor #root button.active:hover{background:#ceab57;color:#221e14;border-color:#deb865}
+.MapEditor #root .mbar{display:flex;background:#24332e;align-items:center;padding:7px 10px;height:48px;gap:6px;border-bottom:2px solid #be9b4e;white-space:nowrap}
+.mbar #mapList{max-width:330px;flex:1}
+.mbar #compat{font-size:12px;max-width:14vw;text-overflow:ellipsis;overflow:hidden}
+.mlayout{display:flex;min-height:0;flex:1}
+.mtools,.mtree{flex:none;min-width:0;background:#25332e;padding:10px;overflow:auto;scrollbar-color:#798d81 #25332e;scrollbar-width:thin}
+.mtools{width:clamp(200px,16.3vw,254px)}.mtree{width:clamp(228px,19.1vw,304px)}
+.mtools b,.mtree b{display:block;color:#edf2ed;margin:10px 0 5px}
+.mtools nav,.mtree nav{margin:4px 0 13px;gap:4px}
+.mtools #brush{display:inline;width:60px;margin-left:10px}
+.msplit{width:5px;background:#30423b;cursor:col-resize;touch-action:none}
+.msplit:hover,#shelf:hover{background:#c9a754}
+.mworkspace{display:flex;flex:1;flex-direction:column;min-width:0;min-height:0}
+#shelf{height:4px;cursor:row-resize;background:#1f2c26}
+#bar2{display:flex;gap:4px;align-items:center;background:#1e2925;min-height:29px;padding:2px 6px}
+#bar2 #caption{flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bar2 #viewScale{font-size:12px;color:#a6c2b6;min-width:40px}
+.MapEditor #root #bar2 button{padding:1px 6px;font-size:13px}
+#view{flex:1;position:relative;overflow:hidden;isolation:isolate;touch-action:none;user-select:none;cursor:crosshair;background:#171c1a}
+#plane{position:absolute;transform-origin:0 0;left:0;top:0;width:0;height:0}
+#plane>*{position:absolute}
+#plane img{display:block;pointer-events:none;user-select:none}
+#plane .surface{top:-24px;transform-origin:0 0;transform:matrix(.75,.375,-.75,.375,0,0);background-size:384px;filter:brightness(.63) saturate(.72);box-shadow:0 10px #39291d,0 14px #221912}
+#plane .wall{transform-origin:0 100%;background-size:72px 48px;box-shadow:inset 0 4px #947457,inset 0 -7px #34231a;filter:brightness(.75)}
+#plane .cell{width:68px;height:68px;transform:translate(-50%,-50%) scaleY(.5) rotate(45deg);background-size:cover;pointer-events:none;display:grid;place-items:center}
+#plane .cell.grid{box-shadow:0 0 0 1px #e8eee995}
+#plane .taken{background-color:#d5494163}
+#plane .cell span{transform:rotate(-45deg) scaleY(2);color:white;text-shadow:1px 1px 2px #151b18;font-size:12px}
+#plane .art{cursor:grab}
+#plane .pick{outline:2px solid #77b5ff;box-shadow:0 0 0 2px #082846}
+#plane .handle{position:absolute;width:10px;height:10px;border:1px solid #1e4c87;background:#a5cdff;transform:translate(-50%,-50%);z-index:11}
+#plane .pin{transform:translate(-50%,-100%);display:flex;align-items:center;flex-direction:column;white-space:nowrap;color:#c1f8d3;cursor:move;font:600 13px "Segoe UI",sans-serif;text-shadow:0 1px #000}
+#plane .pin span{background:#10231eea;padding:3px 6px;border:1px solid #77be9d}
+#plane .pin i{width:13px;height:13px;background:#80e7b6;transform:rotate(45deg);margin:7px 0 -6px;border:2px solid #112820}
+#plane .mark span{border-color:#e4bd5e;color:#ffe9a7}
+#plane .mark i{background:#e4bd5e}
+#plane .guide{width:68px;height:68px;transform:translate(-50%,-50%) scaleY(.5) rotate(45deg);border:3px solid #80bcff;background:#398dfb40;pointer-events:none}
+.MapEditor #root .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:4px}
+.MapEditor #root .thumbs button{padding:2px;background:#1d2925;height:59px}
+.MapEditor #root .thumbs img{width:100%;height:100%;object-fit:contain}
+.MapEditor #root .thumbs button.active{background:#c4a24f}
+.MapEditor #root .treeRow{display:flex;gap:3px;margin:3px 0}
+.MapEditor #root .treeRow button{font-size:13px;padding:4px 6px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.treeRow button:last-child{flex:1}
+#tree summary{font-weight:600;color:#d4dfd9;padding:5px 0;cursor:pointer}
+#tree details{padding:2px;border:0;border-bottom:1px solid #41524b;border-radius:0;background:transparent;margin:3px 0}
+#tree .treeRow button:first-child{width:26px;text-align:center}
+.MapEditor #root .headrow{display:flex;gap:3px;white-space:nowrap}
+.MapEditor #root .headrow button{font-size:13px;padding:6px}
+#selected{border-bottom:1px solid #4d6056}
+#selected b{overflow-wrap:anywhere}
+#treeFilter{margin-top:5px;width:100%}
+.MapEditor dialog{max-width:780px;background:#1e2c27}.MapEditor #dialogNav{background:#1e2c27}
+#logPane{overflow:auto;background:#202d28;padding:4px 12px;color:#c8dcd1;font-size:13px}
+@media(max-width:1350px){.MapEditor #root .mbar button{font-size:13px;padding:6px}.mtree{padding:8px}.MapEditor #root .headrow button{padding:5px;font-size:12px}}
+.MapEditor [hidden]{display:none!important}
+#plane .rug{z-index:2!important;transform:translate(-50%,-50%) scaleY(.685)!important;opacity:.82}
+#plane .art.pick{z-index:7000!important}
+#plane .carpet{position:absolute;width:135px;top:0;bottom:0;left:50%;transform:translateX(-50%);background:repeating-linear-gradient(45deg,#81272a,#62191e 3px,#681a19 6px);border:8px double #c8985f}
+.MapEditor>header,.HTMLRed>header{display:flex;position:absolute;overflow:hidden;padding:0;border:0;width:1px;height:1px;left:-200vw;pointer-events:none}
+body>header{display:none!important}
+
+.bedRig .patient{left:34px;top:51px}
+.bedRig .bedpost{clip-path:polygon(35.5% 90%,35.5% 70%,37.2% 68%,37% 67%,35.6% 65%,35.6% 62.5%,36.8% 60.7%,38.7% 60%,39.1% 58.9%,40.1% 58.9%,40.6% 60%,42.3% 60.8%,43.5% 62.7%,43.5% 65.2%,41.9% 67.5%,42% 68.5%,44% 70%,44% 90%)}
+.bedRig .fold{mask-image:radial-gradient(ellipse 20% 12% at 55% 48%,black 22%,transparent 100%);transform-origin:55% 61%;animation:breath34 4.6s ease-in-out infinite}
+.bedRig .fitted{filter:drop-shadow(0 1px 1px #21120770)}
+.bedRig .fold.celestina{animation-duration:5.2s;mask-image:radial-gradient(ellipse 18% 11% at 58% 47%,black 22%,transparent 100%)}
+.bedRig .linen34,.bedRig .linen34 img{position:absolute;inset:0;pointer-events:none}
+.bedRig .linen34{--lip:-1.5px;--drop:1.65px;filter:drop-shadow(0 1px .6px #301a12a1)}
+.bedRig .linen34.celestina{--lip:-1.7px;--drop:2px}
+.bedRig .linen34 .hem34{clip-path:polygon(8% 54%,43% 72%,90% 46%,90% 65%,40% 92%,7% 65%);transform:translateY(var(--drop));filter:brightness(.70)}
+.bedRig .linen34 .turn34{transform:translateY(var(--lip));mask-image:linear-gradient(116.565deg,transparent 47%,black 61%);clip-path:polygon(29% 42%,54% 26%,90% 47%,90% 60%,52% 40%,35% 49%);filter:brightness(1.1) drop-shadow(0 1px .55px #150c13aa)}
+.bedRig .patient.charles{top:52px}
+.bedRig .patient.celestina{top:52px;left:35px}
+#plane .art img,#frameGrid img,.sheetThumb img{image-rendering:pixelated}
+.bedWrap,.bedRig{position:relative;display:block;pointer-events:none;line-height:0}
+.bedRig{transform-origin:0 0}
+#plane .bedRig img{max-width:none;max-height:none;animation:none}
+.bedRig .sleeper{position:absolute;width:109px;transform:rotate(-26.565deg)}
+.bedRig .fold,.bedRig .bedpost,.bedRig .quilt{position:absolute;inset:0;pointer-events:none}
+.bedRig .linen34 .fitted{filter:none}
+#plane .tablePotion{position:absolute;left:38%;bottom:60%;filter:drop-shadow(0 0 6px gold)}
+.stillCrop{display:block;overflow:hidden;pointer-events:none}
+#plane .stillCrop img{max-width:none;max-height:none}
+.unitArt{position:absolute;pointer-events:none}
+.component{border-left:2px solid #c8a05d;display:grid;gap:3px;padding:3px 0 4px 7px;margin:0 0 5px 10px}
+.component button{text-align:left;overflow:hidden;text-overflow:ellipsis}
+.component small{color:#c3d5ca;overflow-wrap:anywhere}
+.MapEditor #root .thumbs:has(.figure){grid-template-columns:repeat(auto-fill,minmax(78px,1fr))}
+.MapEditor #root .thumbs button.figure{display:flex;flex-direction:column;justify-content:center;align-items:center;height:108px;white-space:normal;overflow:hidden;line-height:1.15}
+.MapEditor #root .thumbs .figure>img{max-height:62px}
+.MapEditor #root .figure small{font-size:11px;overflow-wrap:anywhere;max-width:100%;margin:2px 0}
+.MapEditor #root .figure .sheetThumb{display:block;width:44px;height:62px;overflow:hidden;flex-shrink:0}
+.MapEditor #root .sheetThumb img,#frameGrid img{display:block;object-fit:fill;max-width:none;max-height:none;pointer-events:none}
+#frameGrid{display:grid;grid-template-columns:repeat(4,80px);gap:3px}
+#frameGrid button{width:80px;height:112px;padding:0;overflow:hidden}
+#frameGrid img{width:320px;height:448px}
+
+#plane .cell{width:67.882251px;height:67.882251px}
+#plane .xy48,#plane .anchor48{pointer-events:none;transform:translate(-50%,-50%);white-space:nowrap;color:#fff;text-shadow:0 0 3px #000;background:#101917ad;padding:0 3px;font:600 12px/16px sans-serif}
+#plane .anchor48{font-size:21px;color:#8efbe0;background:none;padding:0}
+.anchor48 em{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);font:12px sans-serif;background:#101917d9;padding:2px 4px}
+#plane .xyz{overflow:visible;pointer-events:none;width:1px;height:1px;z-index:11000;font:bold 17px sans-serif}
+#plane.all48 :is(.art,.pin):not(.pick){outline:1px solid #8fc4ffc9}
+#selected details{padding:5px;margin:6px 0;background:#1a2824;border:1px solid #41584e}
+#selected summary{cursor:pointer;color:#ecd796}
+#selected label{display:block;margin:6px 0;font-size:13px}
+#selected label.dim48{display:grid;grid-template-columns:1fr 85px;align-items:center}
+#selected input[type=range]{grid-column:1/-1;width:100%;accent-color:#e3c16e;padding:0}
+#selected input:not([type=checkbox],[type=radio]),#selected select{width:100%;min-width:0;padding:4px}
+#selected nav{flex-wrap:wrap}
+#selected pre{white-space:pre-wrap;overflow-wrap:anywhere}
+#selected input:invalid,#doorStatus{color:#ffa493}
+#keyset[hidden]{display:none}

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "E10",
+  "parentId": null,
+  "title": "Запертая бронзовая дверь",
+  "description": "",
+  "type": "playable",
+  "when": [],
+  "unlock": [],
+  "questIds": [],
+  "eventIds": [],
+  "sceneIds": [],
+  "mapFile": "map.json",
+  "spawnId": "default"
+}

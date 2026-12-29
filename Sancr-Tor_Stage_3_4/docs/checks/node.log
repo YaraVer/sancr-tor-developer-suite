@@ -1,0 +1,46 @@
+Boot {} 262
+Geometry 24
+Prologue OK
+won patrol_road_battle 6
+won cauldron_hall 3
+won reagent_hall 4
+won cauldron_hall 3
+won reagent_hall 4
+Study OK
+won patrol_road_battle 3
+won cauldron_hall 3
+won reagent_hall 4
+Integration OK
+won cauldron_hall 3
+won reagent_hall 4
+Consent and export OK
+Stones OK
+Coverage OK
+Party OK 44
+Gates OK
+Individual repairs, brothers, optional conversations OK
+Fire and shutdown OK
+Scenery OK
+Pages, camera, stones OK
+Containers and status OK
+won cauldron_hall 3
+won reagent_hall 4
+Party routes, alternate topics, six allied states OK 27
+Isolated choices 129 locked 1
+Equipment rules OK
+All ten mounts round trip OK
+Skills and spells OK
+Backpack OK
+Window transitions OK
+Tooltips, real actions, retired demos blocked OK
+3.2 fixture, 3.4 round trip and invalid records OK
+3.3 battle fixture, AP and prepared spell migrated OK
+AP, reactions, ranks, magic, potions and deterministic save OK
+Divine energy, invocation limits, aura, costs, cooldowns and ledger OK
+Outfits, synchronized equipment, workshop and save OK
+Retry, adverse gear, hero potion, preview, AP validation and one-time XP OK
+Rig OK 120 body frames, 55 mount cycles, 648 weapon renderer cases
+Damage, cover, flank, sight, impact, all 3 defeats / retries and deterministic AI OK
+Grid, stacks, merge, split, swap, restore, transfer and consumption OK
+Named outfits and individual cuts OK 120
+Independent discipline banks, legacy demo removal, school and spell experience OK

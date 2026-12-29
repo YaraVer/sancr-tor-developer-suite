@@ -1,0 +1,298 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sancr:1:dialogue",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "enum": [
+              "scenario",
+              "choice",
+              "group"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "speaker": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "flags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+                  },
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "speaker",
+                "text"
+              ]
+            }
+          },
+          "speaker": {
+            "type": "string",
+            "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "label": {
+                  "type": "string"
+                },
+                "optional": {
+                  "type": "boolean"
+                },
+                "when": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^!?[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+                    },
+                    "minItems": 1
+                  }
+                },
+                "flags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+                  },
+                  "uniqueItems": true
+                },
+                "target": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "enum": [
+                        "scene",
+                        "action",
+                        "episode",
+                        "exit",
+                        "continue"
+                      ]
+                    },
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ],
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "const": "continue"
+                      }
+                    }
+                  },
+                  "else": {
+                    "required": [
+                      "id"
+                    ]
+                  }
+                },
+                "reply": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "speaker": {
+                        "type": "string",
+                        "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+                      },
+                      "text": {
+                        "type": "string"
+                      },
+                      "flags": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+                        },
+                        "uniqueItems": true
+                      }
+                    },
+                    "required": [
+                      "speaker",
+                      "text"
+                    ]
+                  }
+                },
+                "effects": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "integer"
+                  }
+                },
+                "outcome": {
+                  "type": "string"
+                },
+                "later": {
+                  "type": "object",
+                  "properties": {
+                    "episode": {
+                      "type": "string",
+                      "pattern": "^E(?:0|[1-9][0-9]{0,2})$"
+                    },
+                    "text": {
+                      "type": "string"
+                    },
+                    "when": {
+                      "type": "array",
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "^!?[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+                        },
+                        "minItems": 1
+                      }
+                    }
+                  },
+                  "required": [
+                    "episode",
+                    "text"
+                  ]
+                },
+                "jumpIf": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^!?[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+                    },
+                    "minItems": 1
+                  }
+                },
+                "flagsIf": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "hasFlag": {
+                        "type": "string",
+                        "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+                      },
+                      "flags": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+                        },
+                        "uniqueItems": true
+                      }
+                    },
+                    "required": [
+                      "hasFlag",
+                      "flags"
+                    ]
+                  }
+                },
+                "outcomeIf": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "hasFlag": {
+                        "type": "string",
+                        "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+                      },
+                      "outcome": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "hasFlag",
+                      "outcome"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "label",
+                "target"
+              ]
+            }
+          },
+          "when": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^!?[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+              },
+              "minItems": 1
+            }
+          },
+          "checkpoint": {
+            "type": "object",
+            "properties": {
+              "flags": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+                },
+                "uniqueItems": true
+              },
+              "resources": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+                },
+                "uniqueItems": true
+              }
+            },
+            "required": []
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "lines",
+          "options"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "scenes"
+  ]
+}

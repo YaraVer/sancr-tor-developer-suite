@@ -1,0 +1,7 @@
+RESULT awake
+RESULT snap-entrance.png
+SNAP snap-entrance.png 0
+RESULT zoom
+RESULT snap-bed.png
+SNAP snap-bed.png 0
+RESULT DONE bed

@@ -1,0 +1,5 @@
+[
+ {"id":"test_sword","type":"weapon","name":"Контрольный клинок","category":"#weapon","subtype":"Двуручное оружие","hands":2,"slots":["right"],"damage":7,"requirements":"Тест","description":"Только для проверки блокировки."},
+ {"id":"test_shield","type":"armor","name":"Контрольный щит","category":"#armor","defense":3,"slots":["left"]},
+ {"id":"test_ring","type":"armor","name":"Контрольное кольцо","category":"#armor","slots":["ring1","ring2"]}
+]

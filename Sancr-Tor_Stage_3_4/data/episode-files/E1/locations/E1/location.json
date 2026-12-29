@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "E1",
+  "parentId": null,
+  "title": "Развилка у Чёрного ельника",
+  "description": "",
+  "type": "playable",
+  "when": [],
+  "unlock": [],
+  "questIds": [],
+  "eventIds": [],
+  "sceneIds": [],
+  "mapFile": "map.json",
+  "spawnId": "default"
+}

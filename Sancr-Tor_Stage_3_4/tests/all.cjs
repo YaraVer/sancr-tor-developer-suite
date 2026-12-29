@@ -1,0 +1,6 @@
+const fs=require('node:fs'),run=require('./launch.cjs')
+for(const name of ['geometry','prologue','combat','research','integration','privacy','stones','coverage','party','gates','fire','scenes','interface','containers','routes','graph','gear','talents','backpack','windows','tips','save33','tactics','priests','wardrobe','check34','rig'])run(fs.readFileSync('tests/'+name+'.js','utf8'))
+run(fs.readFileSync('tests/results.js','utf8'))
+run(fs.readFileSync('tests/grid.js','utf8'))
+run(fs.readFileSync('tests/suits.js','utf8'))
+run(fs.readFileSync('tests/paths.js','utf8'))

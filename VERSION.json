@@ -1,0 +1,15 @@
+{
+  "toolVersion": "1.4.8",
+  "tools": {
+    "Manager": "1.3.0",
+    "HTMLRed": "1.2.0",
+    "MapEditor": "1.4.0",
+    "SancrAssetStudio": "1.2.0",
+    "SancrGodot": "1.5.0",
+    "SancrKit": "1.4.0",
+    "SancrText": "1.2.3",
+    "QuestMaker_ST": "1.2.0"
+  },
+  "bridgeApiVersion": "1.0.0",
+  "toolPluginApiVersion": "1.0.0"
+}

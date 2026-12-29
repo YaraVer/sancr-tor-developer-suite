@@ -1,0 +1,233 @@
+{
+  "id": "corridor_2f",
+  "title": "Второй этаж",
+  "w": 10,
+  "h": 10,
+  "spawn": [
+    2,
+    3,
+    0
+  ],
+  "style": "room",
+  "tile": 0,
+  "objects": [
+    {
+      "asset": "",
+      "x": 0,
+      "y": 1,
+      "width": 0,
+      "id": "door_charles",
+      "label": "Комната Шарля",
+      "z": 0,
+      "solid": false,
+      "flip": false
+    },
+    {
+      "asset": "",
+      "x": 0,
+      "y": 4,
+      "width": 0,
+      "id": "door_katarina",
+      "label": "Комната Катарины",
+      "z": 0,
+      "solid": false,
+      "flip": false
+    },
+    {
+      "asset": "",
+      "x": 0,
+      "y": 7,
+      "width": 0,
+      "id": "door_celestina",
+      "label": "Комната Селестины",
+      "z": 0,
+      "solid": false,
+      "flip": false
+    },
+    {
+      "asset": "",
+      "x": 1,
+      "y": 0,
+      "width": 0,
+      "id": "door_pyrokar",
+      "label": "Комната Пирокара",
+      "z": 0,
+      "solid": false,
+      "flip": false
+    },
+    {
+      "asset": "",
+      "x": 4,
+      "y": 0,
+      "width": 0,
+      "id": "door_aylin",
+      "label": "Комната Айлин",
+      "z": 0,
+      "solid": false,
+      "flip": false
+    },
+    {
+      "asset": "",
+      "x": 7,
+      "y": 0,
+      "width": 0,
+      "id": "door_iledai",
+      "label": "Комната Иледэй",
+      "z": 0,
+      "solid": false,
+      "flip": false
+    },
+    {
+      "asset": "stairwell",
+      "x": 8,
+      "y": 8,
+      "width": 128,
+      "id": "stairs_down",
+      "label": "В таверну",
+      "z": 0,
+      "solid": true,
+      "flip": false
+    },
+    {
+      "asset": "floor_candlestick",
+      "x": 1,
+      "y": 8,
+      "width": 43,
+      "id": "",
+      "label": "",
+      "z": 0,
+      "solid": true,
+      "flip": false,
+      "depthOffset": 1
+    }
+  ],
+  "walls": [
+    {
+      "asset": "wooden_door",
+      "side": "l",
+      "n": 1,
+      "width": 86,
+      "z": 0,
+      "id": "door_charles",
+      "label": "Комната Шарля"
+    },
+    {
+      "asset": "wooden_door",
+      "side": "l",
+      "n": 4,
+      "width": 86,
+      "z": 0,
+      "id": "door_katarina",
+      "label": "Комната Катарины"
+    },
+    {
+      "asset": "wooden_door",
+      "side": "l",
+      "n": 7,
+      "width": 86,
+      "z": 0,
+      "id": "door_celestina",
+      "label": "Комната Селестины"
+    },
+    {
+      "asset": "wall_sconce",
+      "side": "l",
+      "n": 2.5,
+      "width": 32,
+      "z": 1.86,
+      "id": "",
+      "label": "",
+      "x": -0.5,
+      "y": 2.5,
+      "depthOffset": -7
+    },
+    {
+      "asset": "wall_sconce",
+      "side": "l",
+      "n": 5.5,
+      "width": 32,
+      "z": 1.86,
+      "id": "",
+      "label": "",
+      "x": -0.5,
+      "y": 5.5,
+      "depthOffset": -7
+    },
+    {
+      "asset": "wall_sconce",
+      "side": "l",
+      "n": 8.5,
+      "width": 32,
+      "z": 1.86,
+      "id": "",
+      "label": "",
+      "x": -0.5,
+      "y": 8.5,
+      "depthOffset": -7
+    },
+    {
+      "asset": "wooden_door",
+      "side": "r",
+      "n": 1,
+      "width": 86,
+      "z": 0,
+      "id": "door_pyrokar",
+      "label": "Комната Пирокара"
+    },
+    {
+      "asset": "wooden_door",
+      "side": "r",
+      "n": 4,
+      "width": 86,
+      "z": 0,
+      "id": "door_aylin",
+      "label": "Комната Айлин"
+    },
+    {
+      "asset": "wooden_door",
+      "side": "r",
+      "n": 7,
+      "width": 86,
+      "z": 0,
+      "id": "door_iledai",
+      "label": "Комната Иледэй"
+    },
+    {
+      "asset": "wall_sconce",
+      "side": "r",
+      "n": 2.5,
+      "width": 32,
+      "z": 1.86,
+      "id": "",
+      "label": "",
+      "x": 2.5,
+      "y": -0.5,
+      "depthOffset": -7
+    },
+    {
+      "asset": "wall_sconce",
+      "side": "r",
+      "n": 5.5,
+      "width": 32,
+      "z": 1.86,
+      "id": "",
+      "label": "",
+      "x": 5.5,
+      "y": -0.5,
+      "depthOffset": -7
+    },
+    {
+      "asset": "wall_sconce",
+      "side": "r",
+      "n": 8.5,
+      "width": 32,
+      "z": 1.86,
+      "id": "",
+      "label": "",
+      "x": 8.5,
+      "y": -0.5,
+      "depthOffset": -7
+    }
+  ],
+  "carpet": true
+}

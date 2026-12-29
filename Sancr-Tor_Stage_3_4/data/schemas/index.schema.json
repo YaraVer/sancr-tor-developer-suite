@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sancr:1:index",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "campaign": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "startEpisodeId": {
+          "type": "string",
+          "pattern": "^E(?:0|[1-9][0-9]{0,2})$"
+        },
+        "campaignOrder": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^E(?:0|[1-9][0-9]{0,2})$"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "startEpisodeId",
+        "campaignOrder"
+      ]
+    },
+    "episodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^E(?:0|[1-9][0-9]{0,2})$"
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 999
+          },
+          "type": {
+            "enum": [
+              "episode",
+              "prologue"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "rootLocationId": {
+            "type": "string",
+            "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+          },
+          "entrySceneId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+              },
+              {
+                "const": ""
+              }
+            ]
+          },
+          "file": {
+            "type": "string",
+            "pattern": "^E\\d+/E\\d+\\.json$"
+          },
+          "dialoguesFile": {
+            "type": "string",
+            "pattern": "^E\\d+/dialogues\\.json$"
+          }
+        },
+        "required": [
+          "id",
+          "order",
+          "type",
+          "title",
+          "rootLocationId",
+          "entrySceneId",
+          "file",
+          "dialoguesFile"
+        ]
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "campaign",
+    "episodes",
+    "schemaVersion"
+  ]
+}

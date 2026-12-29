@@ -1,0 +1,49 @@
+{
+  "id": "fork",
+  "title": "Санкр-Тор · Развилка",
+  "w": 9,
+  "h": 9,
+  "spawn": [
+    4,
+    5,
+    3
+  ],
+  "style": "crypt",
+  "tile": 4,
+  "objects": [
+    {
+      "asset": "#7",
+      "x": 2,
+      "y": 1,
+      "width": 182,
+      "id": "charles",
+      "label": "Шарль · К выходу",
+      "z": 0,
+      "solid": true,
+      "flip": false
+    },
+    {
+      "asset": "stone_flight",
+      "x": 7,
+      "y": 2,
+      "width": 108,
+      "id": "celestina",
+      "label": "Селестина · В глубину",
+      "z": 0,
+      "solid": true,
+      "flip": false
+    },
+    {
+      "asset": "#9",
+      "x": 4,
+      "y": 1,
+      "width": 67,
+      "id": "",
+      "label": "",
+      "z": 0,
+      "solid": true,
+      "flip": false
+    }
+  ],
+  "walls": []
+}

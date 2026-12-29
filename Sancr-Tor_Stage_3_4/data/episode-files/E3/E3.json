@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "E3",
+  "order": 3,
+  "type": "episode",
+  "title": "Кости встают",
+  "subtitle": "",
+  "summary": "",
+  "rootLocationId": "E3",
+  "entrySceneId": "e3-bones",
+  "sections": [
+    {
+      "id": "E3_main",
+      "title": "Зал котла",
+      "locationId": "E3",
+      "entrySceneId": "e3-bones",
+      "description": "",
+      "objective": "",
+      "when": [],
+      "completion": [],
+      "questIds": [],
+      "eventIds": [],
+      "itemIds": [],
+      "characterIds": [],
+      "nextSectionIds": []
+    }
+  ],
+  "characterIds": [],
+  "itemIds": [],
+  "sceneIds": [
+    "e3-bones"
+  ],
+  "questIds": [],
+  "locationIds": [
+    "E3"
+  ],
+  "mapIds": [
+    "E3"
+  ],
+  "eventIds": [],
+  "transitionIds": [],
+  "checkIds": [],
+  "game": {
+    "location": "Зал котла",
+    "mood": "mission"
+  },
+  "castIds": [
+    "celestina"
+  ]
+}

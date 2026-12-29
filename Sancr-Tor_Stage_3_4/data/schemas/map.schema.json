@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sancr:1:map",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+    },
+    "title": {
+      "type": "string"
+    },
+    "w": {
+      "type": "integer"
+    },
+    "h": {
+      "type": "integer"
+    },
+    "spawn": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          },
+          "z": {
+            "type": "number"
+          },
+          "id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,80}$"
+              },
+              {
+                "const": ""
+              }
+            ]
+          },
+          "asset": {
+            "type": "string"
+          },
+          "solid": {
+            "type": "boolean"
+          },
+          "cells": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        },
+        "required": [
+          "x",
+          "y"
+        ]
+      }
+    },
+    "walls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "side": {
+            "enum": [
+              "l",
+              "r"
+            ]
+          },
+          "n": {
+            "type": "number"
+          },
+          "z": {
+            "type": "number"
+          },
+          "asset": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "side",
+          "n"
+        ]
+      }
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "w",
+    "h",
+    "spawn",
+    "objects",
+    "walls"
+  ]
+}

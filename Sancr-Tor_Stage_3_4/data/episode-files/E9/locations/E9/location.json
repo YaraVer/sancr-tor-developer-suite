@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "E9",
+  "parentId": null,
+  "title": "Тьма над пропастью",
+  "description": "",
+  "type": "playable",
+  "when": [],
+  "unlock": [],
+  "questIds": [],
+  "eventIds": [],
+  "sceneIds": [],
+  "mapFile": "map.json",
+  "spawnId": "default"
+}

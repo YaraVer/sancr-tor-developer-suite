@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "katarina_room",
+  "parentId": "corridor_2f",
+  "title": "Комната Катарины",
+  "description": "",
+  "type": "playable",
+  "when": [],
+  "unlock": [],
+  "questIds": [],
+  "eventIds": [],
+  "sceneIds": [],
+  "mapFile": "map.json",
+  "spawnId": "default"
+}

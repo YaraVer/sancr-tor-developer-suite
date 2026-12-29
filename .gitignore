@@ -1,0 +1,4 @@
+# GitHub rejects any blob larger than 100 MB (100,000,000 bytes).
+# SancrTor.exe is 104,544,768 bytes; see SANCRTOR_EXE_STRUCTURE.md for its
+# full PE/PCK structure, SHA-256, functionality and restore instructions.
+Builds/Windows/SancrTor-20261229T145344005897Z/SancrTor.exe

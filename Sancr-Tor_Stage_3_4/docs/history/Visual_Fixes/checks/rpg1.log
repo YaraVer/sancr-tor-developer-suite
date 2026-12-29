@@ -1,0 +1,11 @@
+RESULT open, move, assign, replace, merge OK
+RESULT snap-panels.png
+RESULT filters, equip, tooltips, restore OK
+RESULT resize 1024 700
+SNAP snap-panels.png 0
+RESULT resize 390 844
+RESULT snap-small.png
+RESULT resize 1366 768
+SNAP snap-small.png 0
+RESULT hands, migration, dialogue block OK
+RESULT DONE RPG 1366x768

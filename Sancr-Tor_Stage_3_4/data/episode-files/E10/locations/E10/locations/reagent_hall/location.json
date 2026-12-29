@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "reagent_hall",
+  "parentId": "E10",
+  "title": "Галерея реагентов · Последний рубеж",
+  "description": "",
+  "type": "playable",
+  "when": [],
+  "unlock": [],
+  "questIds": [],
+  "eventIds": [],
+  "sceneIds": [],
+  "mapFile": "map.json",
+  "spawnId": "default"
+}

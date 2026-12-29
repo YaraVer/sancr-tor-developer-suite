@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "checks": [
+    {
+      "id": "e9-wisdom",
+      "episode": "E9",
+      "label": "Мудрость Селестины",
+      "onSuccess": {
+        "effects": {
+          "faith": 1
+        },
+        "flags": [
+          "e9_break"
+        ]
+      },
+      "onFailure": {
+        "effects": {
+          "frost": 1
+        },
+        "flags": [
+          "e9_hold"
+        ]
+      }
+    }
+  ]
+}

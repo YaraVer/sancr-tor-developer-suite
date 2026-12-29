@@ -1,0 +1,26 @@
+RESULT 22 brackets
+RESULT resize 1920 1080
+RESULT snap-width1920.png
+RESULT resize 1366 768
+SNAP snap-width1920.png 0
+RESULT snap-width1366.png
+RESULT resize 1024 700
+SNAP snap-width1366.png 0
+RESULT snap-width1024.png
+RESULT resize 768 800
+SNAP snap-width1024.png 0
+RESULT snap-width768.png
+RESULT resize 460 700
+SNAP snap-width768.png 0
+RESULT snap-width460.png
+RESULT resize 390 844
+SNAP snap-width460.png 0
+RESULT snap-width390.png
+RESULT resize 320 640
+SNAP snap-width390.png 0
+RESULT snap-width320.png
+RESULT resize 1440 900
+SNAP snap-width320.png 0
+RESULT accessories OK
+RESULT world walk
+RESULT DONE visual

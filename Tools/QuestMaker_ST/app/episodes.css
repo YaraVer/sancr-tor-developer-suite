@@ -1,0 +1,66 @@
+.ea{--left:clamp(212px,20vw,328px);--right:clamp(215px,20vw,340px);font-size:14px;overflow:hidden}
+.ea .eaTop,.ea #tabs,.ea .eaRow{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.ea .eaTop{border-bottom:1px solid #415159;background:#1a2931;padding:8px 14px}
+.ea .eaTop h3{margin:0 6px}
+.ea #draft{margin-right:auto;color:#8bd8c9;font-size:13px}
+.ea #tabs{flex-wrap:nowrap;background:#131f26;border-bottom:1px solid #394952;overflow-x:auto;padding:6px 12px 0;flex-shrink:0;gap:3px}
+.ea #tabs span{display:flex;align-items:center;flex:none;border:1px solid transparent;border-radius:6px 6px 0 0}
+.ea #tabs .current{border-color:#3e565c;border-top-color:var(--b);background:#253a40}
+.ea #tabs span button{border:0;background:none;color:#b8c5cb;white-space:nowrap}
+.ea #tabs .current button{color:#a1e5d7}
+.ea #tabs button+button{opacity:.7;padding:5px}
+.ea .eaGrid{display:grid;min-height:0;flex:1;grid-template-columns:var(--left) 5px minmax(0,1fr) 5px var(--right);grid-template-rows:1fr}
+.ea .eaGrid>[data-resize]{cursor:col-resize;background:#25343b}
+.ea .eaGrid>[data-resize]:hover{background:#5a938e}
+.ea.eaFold .eaGrid{grid-template-columns:var(--left) 5px minmax(0,1fr) 0 0}
+.ea.eaFold .eaRight{display:none}
+.ea .eaLeft,.ea .eaRight{background:#19262d;padding:12px;min-height:0;overflow:auto}
+.ea .eaLeft{display:flex;flex-direction:column;gap:6px;padding:10px 6px;overflow:hidden}
+.ea #nav,.ea #edMain{overflow:auto;min-height:0;scrollbar-gutter:stable}
+.ea #nav{border-top:1px solid #36454d;padding:8px 0}
+.ea #nav button,.ea .eaResult,.ea .eaQuest>button{display:block;width:100%;text-align:left;background:none;border-color:transparent}
+.ea #nav button:hover,.ea button.eaResult:hover,.ea .eaQuest>button:hover{background:#273e46;color:white}
+.ea #nav .eaEp{padding:9px 7px;font-size:15px}
+.ea #nav button.sel,.ea .eaQuest>button.sel{background:#28484b;color:#a6e8d9;border-left:3px solid #81dbc4}
+.ea .eaTree{padding-left:7px;border-left:1px solid #416568;margin:3px}
+.ea .eaTree details{background:none;border:0;border-bottom:1px solid #314149;padding:6px 0}
+.ea #nav .eaGroup,.ea h3,.ea b{color:#eed09e}
+.ea #nav .eaSub{padding-left:1.2em;color:var(--b)}
+.ea #edMain{padding:16px clamp(14px,2vw,34px) 55px;background:radial-gradient(#253036 0.6px,transparent 1px) #0f181d;background-size:19px 19px}
+.ea #edMain>h3{font:600 1.5em Georgia,serif;margin:3px 0 16px}
+.ea #edMain>h3,.ea .eaCard,.ea .eaRight,.ea details{overflow-wrap:anywhere}
+.ea small{display:block;font:12px/1.5 'Segoe UI',sans-serif;letter-spacing:.015em;color:#aac0c7;margin:4px 0;overflow-wrap:anywhere}
+.ea strong,.ea summary{color:#8fdbca}
+.ea summary{cursor:pointer;font-weight:600}
+.ea .eaRow{margin:6px 0}
+.ea label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#acc3ca;margin:8px 0;flex:1 1 98px}
+.ea label.eaCheck{flex-direction:row;align-items:center;flex:none}
+.ea input[type=checkbox]{width:auto;margin:0 3px;accent-color:#7fdac5}
+.ea #filter46{flex:1;width:90px}
+.ea .eaCond label{flex:1 1 150px}
+.ea :is(input,textarea,select):focus{outline:1px solid #82d8c6;outline-offset:1px}
+.ea textarea{resize:vertical;min-height:64px;max-height:300px}
+.ea .eaQuest,.ea .eaCard,.ea details,.ea .eaLine,.ea .eaChoice,.ea .eaCond{padding:12px 15px;border:1px solid #354952;border-radius:7px;background:#1b2b33;margin:10px 0;box-shadow:0 3px 10px #0001}
+.ea .eaQuest{cursor:grab;padding:6px 9px}
+.ea .eaQuest .eaRow button{width:auto!important;padding:3px 6px}
+.ea .eaQuest .eaRow{margin:0}
+.ea .eaCard h3,.ea .eaRight h3{font-size:16px;margin:6px 0}
+.ea .eaRight h3:not(:first-child){margin-top:20px}
+.ea .eaRight button{margin:3px 0}
+.ea .eaLine,.ea .eaCond,.ea .eaChoice details{background:#14232a}
+.ea .eaChoice{border-top:2px solid #e8c484}
+.ea .eaReply{border-left:2px solid #79ccbc;padding-left:13px;margin:12px 0}
+.ea .eaTiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin:16px 0}
+.ea .eaTiles button{text-align:left;padding:13px;border-top:2px solid #79ccbc}
+.ea .eaDanger{color:#f4ae9a}
+.ea #edStatus{padding:5px 16px;background:#1b2b32;border-top:1px solid #394850;color:#9ebfc4;font-size:12px}
+.QuestMaker_ST #content pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0b141a;padding:10px}
+.QuestMaker_ST #content :is(td,th){padding:6px 15px;border-bottom:1px solid #354952}
+@media(max-width:1050px){.ea .eaGrid{grid-template-columns:195px 4px minmax(0,1fr) 4px 183px}.ea .eaTop button{font-size:12px}}
+.ea .eaBranch{border-left:1px solid #446360;margin:.2rem 0 .2rem .4rem;padding-left:.5rem}
+.ea .eaBranch button{white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+.ea #edMain .eaRow>label:has(select){min-width:145px;flex:1}
+.ea #edMain select{max-width:100%;text-overflow:ellipsis}
+.ea #edMain>button{margin:2px}
+.ea #edMain .eaRow>.eaRow{max-width:100%}
+.ea .eaTop button{white-space:nowrap}
