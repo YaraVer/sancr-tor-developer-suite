@@ -1,4 +1,5 @@
-# GitHub rejects any blob larger than 100 MB (100,000,000 bytes).
-# SancrTor.exe is 104,544,768 bytes; see SANCRTOR_EXE_STRUCTURE.md for its
-# full PE/PCK structure, SHA-256, functionality and restore instructions.
-Builds/Windows/SancrTor-20261229T145344005897Z/SancrTor.exe
+# GitHub rejects any regular Git blob larger than 100 MB (100,000,000 bytes).
+# SancrTor.exe (104,544,768 bytes) is stored via Git LFS - see .gitattributes:
+# only a small LFS pointer is committed here; the binary lives in GitHub LFS
+# and is published as a GitHub Release asset by GitHub Actions.
+# See SANCRTOR_EXE_STRUCTURE.md for its full PE/PCK structure, SHA-256 and restore instructions.

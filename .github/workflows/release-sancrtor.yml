@@ -1,0 +1,61 @@
+name: Release SancrTor.exe
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Create release and upload SancrTor.exe
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository with LFS
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+          fetch-depth: 0
+
+      - name: Locate SancrTor.exe
+        id: locate-exe
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem -Path "Builds\Windows\*\SancrTor.exe" -Recurse | Select-Object -First 1
+          if (-not $exe) {
+            Write-Error "SancrTor.exe not found in Builds/Windows/"
+            exit 1
+          }
+          echo "path=$($exe.FullName)" >> $env:GITHUB_OUTPUT
+          echo "name=$($exe.Name)" >> $env:GITHUB_OUTPUT
+
+      - name: Display file size
+        shell: pwsh
+        run: |
+          $info = Get-Item ${{ steps.locate-exe.outputs.path }}
+          Write-Host "SancrTor.exe size: $([math]::Round($info.Length / 1MB, 2)) MB"
+
+      - name: Create GitHub Release and upload SancrTor.exe
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: SancrTor ${{ github.ref_name }}
+          body: |
+            ## SancrTor Developer Suite
+
+            Release **${{ github.ref_name }}**
+
+            ### Asset
+            - `SancrTor.exe` (~100 MB) — main executable
+
+            ### Installation
+            Download `SancrTor.exe` from the release assets and run it.
+
+            ---
+            *Published automatically via GitHub Actions.*
+          files: ${{ steps.locate-exe.outputs.path }}
+          draft: false
+          prerelease: false

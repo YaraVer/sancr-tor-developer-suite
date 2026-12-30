@@ -1,0 +1,4 @@
+# SancrTor.exe (104,544,768 bytes) exceeds GitHub's 100,000,000-byte blob limit.
+# Store it via Git LFS: only a small pointer is committed; the binary is hosted
+# in GitHub LFS and published as a GitHub Release asset by GitHub Actions.
+Builds/**/SancrTor.exe filter=lfs diff=lfs merge=lfs -text
