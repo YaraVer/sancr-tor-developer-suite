@@ -169,6 +169,22 @@ class Session:
   if op=='launch':
    a=q['app'];require(not WIN or tools().get(a),'Отсутствует приложение или интерфейс')
    return subprocess.Popen(execute(a,p),cwd=HOME).pid
+  if self.app=='MapEditor' and op=='mapPreflight':
+   # Same projection and checks as commit, without creating files or changing the session.
+   import episode_tree as tree
+   r,d,assets=inspect(p)
+   require(tree.enabled(p) and 'maps' in r['writable'] and r['revision']==q['revision'],'Проверьте версию и ревизию проекта')
+   changed=set()
+   if 'maps' in q:
+    safe=mapguard.merge(d['maps'],q['maps'])
+    domains.added_passages(d,safe)
+    validate_map(d['maps'],safe,assets)
+    d['maps']=safe;changed.add('maps')
+   if q.get('routes'):
+    domains.doors(d,q['routes'])
+    changed.add('transitions')
+   delta=tree.sync(p,d,changed,q.get('parents'))
+   return dict(files=sorted(delta))
   if op=='nativeCheck':
    require(self.app=='MapEditor' and q['revision']==revision(p),'Конфликт ревизии')
    old=load(under(p,'data/maps.json'));key=q['id'];v=q['map']
@@ -251,6 +267,14 @@ class Handler(BaseHTTPRequestHandler):
    ui=HERE/'ui'
    folder=HOME/('Manager' if s.app=='Manager' else 'Tools/'+s.app)/'app'
    files={'':ui/'index.html','ui.css':ui/'ui.css','core.js':ui/'core.js','app.js':folder/'app.js','game.html':(s.p or DEFAULT)/'index.html','legacy.html':next((HOME/'legacy').glob('SancrText*.html')),'viewport.js':ui/'viewport.js'}
+   desk=''
+   if s.app in ('Manager','QuestMaker_ST','MapEditor'):
+    files['hints.js']=ui/'hints.js'
+    desk='<script src="hints.js"></script>'
+    if not k and s.app=='Manager':return self.reply(read(files['']).replace('</body>',desk+'</body>').encode(),'text/html; charset=utf-8')
+   if s.app in ('QuestMaker_ST','SancrAssetStudio'):
+    files.update({'workbench.css':ui/'workbench.css','workbench.js':ui/'workbench.js','desk.js':folder/'desk.js'})
+    desk+='<link rel="stylesheet" href="workbench.css"><script src="workbench.js"></script><script src="desk.js"></script>'
    if s.app in ('QuestMaker_ST','SancrText'):
     files.update({'quest.js':ui/'quest.js','quest.css':ui/'quest.css'})
     if not k:
@@ -259,11 +283,11 @@ class Handler(BaseHTTPRequestHandler):
       files['episodes.css']=folder/'episodes.css'
       css='<link rel="stylesheet" href="episodes.css">'
      page=read(files['']).replace('<body>',css+'<link rel="stylesheet" href="quest.css"><body class="'+s.app+'">')
-     return self.reply(page.replace('</body>','<script src="quest.js"></script></body>').encode(),'text/html; charset=utf-8')
+     return self.reply(page.replace('</body>','<script src="quest.js"></script>'+desk+'</body>').encode(),'text/html; charset=utf-8')
    if s.app=='QuestMaker_ST':files['episodes.css']=folder/'episodes.css'
    if s.app in ('MapEditor','HTMLRed','SancrText'):
     files.update({'editor.css':folder/'editor.css'})
-    if not k:return self.reply(read(files['']).replace('<body>','<link rel="stylesheet" href="editor.css"><body class="'+s.app+'">').encode(),'text/html; charset=utf-8')
+    if not k:return self.reply(read(files['']).replace('<body>','<link rel="stylesheet" href="editor.css"><body class="'+s.app+'">').replace('</body>',desk+'</body>').encode(),'text/html; charset=utf-8')
     if k=='game.html':
      require(s.app!='MapEditor','Статичная карта')
      page=read(files[k])
@@ -272,7 +296,7 @@ class Handler(BaseHTTPRequestHandler):
    if s.app=='SancrAssetStudio':
     files.update({'workspace.js':folder/'workspace.js','workspace.css':folder/'workspace.css'})
     if not k:
-     html=read(files['']).replace('</body>','<link rel="stylesheet" href="workspace.css"><script src="workspace.js"></script></body>')
+     html=read(files['']).replace('</body>','<link rel="stylesheet" href="workspace.css"><script src="workspace.js"></script>'+desk+'</body>')
      return self.reply(html.encode(),'text/html; charset=utf-8')
    if k=='tile/editor.html' and s.app=='MapEditor':return self.reply(read(HOME/'legacy/map_editor/editor.html').replace('../../Shared/ui/viewport.js','../viewport.js').encode(),'text/html; charset=utf-8')
    if k.startswith('tile/'):

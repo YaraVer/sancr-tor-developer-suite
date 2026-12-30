@@ -2,7 +2,7 @@ editor='studio'
 let source='characters/pixel/celestina_walk.png',hero='celestina',frames=[],pos=0,zoom=4,layers=[],active=0,historyPx=[],futurePx=[],timer=0,dir=1,base,mask,clip,drag,original,lastPoint,palette='#bd7943',drawTool='Карандаш',pathPts=[],fitImage='characters/fittings/sword.png',anim='walk',layerGhost=false
 const studio=()=>P.studio||state.data.studio
 const put=fn=>change(p=>fn(p.studio??=clone(state.data.studio)))
-const inputs=(o,fn)=>Object.entries(o).filter(([k,v])=>Number.isFinite(v)&&/^[a-z0-9_]+$/i.test(k)).map(([k,v])=>`<label>${k}<input type="number" id="p_${k}" value="${v}" step="any" onchange="${fn}"></label>`).join(' ')
+const inputs=(o,fn)=>Object.entries(o).filter(([k,v])=>Number.isFinite(v)&&/^[a-z0-9_]+$/i.test(k)).map(([k,v])=>`<label>${h(ArtDesk.labels[k]||k)}<input type="number" id="p_${k}" value="${v}" step="any" onchange="${fn}"></label>`).join(' ')
 const num=k=>+$('p_'+k).value
 function surface(w,h){
  let c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').imageSmoothingEnabled=false;return c
@@ -41,7 +41,7 @@ function setImage(c,key){
  $('clipName').value=native?key.split('/').pop().replace('_walk.png','.walk').replace('_idle.png','.idle'):'clip'
  let old=studio().clips[$('clipName').value]
  if(old?.asset===key){frames=clone(old.frames);$('loop').value=old.mode;pos=0;timeline()}else slice(true)
- mode('sheet');$('uses48').textContent=dependencies48().message;transform48();say(key+' · '+c.width+' × '+c.height)
+ mode('sheet');$('uses48').textContent=dependencies48().message;transform48();ArtDesk.update();say((key?.split('/').pop()||'Новая картинка')+' · '+c.width+' × '+c.height)
 }
 async function openArt(k){
  if(writing||externalDirty&&!confirm('Отбросить несведённые изменения рисунка?')){$('asset').value=source;return false}
@@ -316,6 +316,7 @@ function keepFit(){let v=profile();put(x=>x.profiles[fitKey(v)]=v);say('Проф
 function fitView(on){
  stopPlayback()
  $('fit').style.display=on?'flex':'none';$('drawing').hidden=on;$('viewBar').hidden=on
+ for(const id of ['fullBtn','tabBottom'])$(id).hidden=on
  if(!on)setLayout()
  if(on)loadFit()
 }
@@ -341,7 +342,7 @@ start=async()=>{
  <details open><summary>Нарезка листа</summary><div id="spec"></div><label><input type="checkbox" id="order"> По столбцам</label><button onclick="slice()">Разрезать</button></details></div></div>
  <div class="columns scroll" id="fit" style="display:none"><div class="side pane" style="width:340px"><h3>Точки крепления</h3>${Object.entries({hero:Object.keys(state.data.anchors),pose:['idle','walk','attack','guard'],direction:[0,1,2,3],step:[1,2,3,4],slot:['right','left','head','neck','chest','belt','ring1','ring2'],scope:['Все состояния','Поза','Поза и направление','Один кадр']}).map(([k,a],i)=>`<label style="display:block">${['Герой','Поза','Направление','Шаг','Опора','Область'][i]} <select id="${k}" onchange="loadFit()">${opt(a)}</select></label>`).join('')}
  <hr><select id="fitAsset" onchange="previewFit()">${opt(paths,fitImage)}</select><label><input type="checkbox" id="flip" onchange="previewFit()"> Отражение</label><div id="fprops"></div><div id="anchor" class="muted"></div><nav><button class="primary" onclick="keepFit()">В профиль</button><button onclick="put(x=>delete x.profiles[fitKey(fitting())]);loadFit()">Удалить</button></nav><hr><label><input id="wardrobe" type="checkbox"> Именной костюм</label><nav><button onclick="contactSheet()">20 кадров</button></nav><label>Примерить на другом герое<select id="targetHero">${opt(Object.keys(state.data.anchors))}</select></label><button onclick="contactSheet($('targetHero').value)">Просмотр переноса</button><p>Включите позу и выберите область до правки. У героя свои опоры, для каждой позы можно переопределить смещения.</p></div><div class="center">${frame()}</div></div></div>`
- frames=[];layers=[];installStudio();install48()
+ frames=[];layers=[];installStudio();install48();ArtDesk.install()
  for(let k of ['pointerdown','pointermove','pointerup'])$('pixels').addEventListener(k,pointer)
  await openArt(state.assets[source]?source:paths[0])
 }

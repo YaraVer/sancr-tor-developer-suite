@@ -142,7 +142,7 @@ const Episodes46=(()=>{
  const items=at=>I().filter(t=>links(at,t.id).length)
  function getTitle(t){
   let [kind,k,c]=t.split(':')
-  return ({e:entry(k)?.title,q:d.quests[k]?.title||'Новый квест',c:actor(k),d:dlg(k)?.id,i:I().find(i=>i.id===k)?.name,m:bk()?.locations[k]?.title||d.maps[k]?.title,s:bk()?.episodes[c]?.sections.find(x=>x.id===k)?.title,a:d.abilities?.[k]?.name,x:k,l:cats[c]||labels[c]})[kind]||k
+  return ({e:entry(k)?.title,q:d.quests[k]?.title||'Новый квест',c:actor(k),d:dlg(k)?.title,i:I().find(i=>i.id===k)?.name,m:bk()?.locations[k]?.title||d.maps[k]?.title,s:bk()?.episodes[c]?.sections.find(x=>x.id===k)?.title,a:d.abilities?.[k]?.name,x:k,l:cats[c]||labels[c]})[kind]||k
  }
  function tab(t){return '<span class="'+(key===t?'current':'')+'">'+b((dirtyTabs.has(t)?'● ':'')+(t.startsWith('l:')?t.split(':')[1]+' · ':'')+cut(getTitle(t),25),t)+b('×',()=>close(t),'','aria-label="Закрыть '+h(getTitle(t))+'"')+'</span>'}
  function close(t){
@@ -261,10 +261,10 @@ const Episodes46=(()=>{
    let list=ds(),a=actors(),inside=key.split(':'),k=inside[0],active=k==='q'||k==='l'&&cats[inside[2]]
    return b('▾  '+at+'  ·  '+e.title,'e:'+at,'eaEp sel')+'<div class="eaTree">'+
    (bk()?sub('Секции',sections47(),k==='s')+sub('Карты и локации',locTree(null),k==='m')+sub('События и проверки',events47()||tag('Нет событий'),k==='x'):'')+
-   sub('Сюжетные развилки',b('Открыть сцены','l:'+at+':d','eaGroup')+ds(at).filter(t=>t.x.options.length>1).map(t=>b(t.id+' · '+t.x.options.length+' вариантов','d:'+t.id)).join(''))+
+   sub('Сюжетные развилки',b('Открыть сцены','l:'+at+':d','eaGroup')+ds(at).filter(t=>t.x.options.length>1).map(t=>b(cut(t.title,26)+' · '+t.x.options.length+' вариантов','d:'+t.id)).join(''))+
    sub('Журнал заданий',Object.keys(cats).map(c=>b(cats[c],'l:'+at+':'+c,'eaGroup')+((k==='l'?inside[2]:d.quests[inside[1]]?.journalRule?.category)===c?questRows(c)+b('＋ Квест',()=>newQuest(c)):'')).join(''),true)+
    sub('Персонажи  ·  '+a.length,b('Все участники','l:'+at+':c','eaGroup')+a.map(id=>b(actor(id),'c:'+id+':'+at)+(k==='c'&&inside[1]===id?list.filter(x=>x.actors.includes(id)).map(x=>b('↳ '+x.id,'d:'+x.id,'eaSub')).join(''):'')).join(''),k==='c')+
-   sub('Диалоги  ·  '+list.length,b('Все диалоги','l:'+at+':d','eaGroup')+list.map(x=>b(x.id+' · '+cut(x.title,23),'d:'+x.id)).join(''),k==='d'&&list.length<10)+
+   sub('Диалоги  ·  '+list.length,b('Все диалоги','l:'+at+':d','eaGroup')+list.map(x=>b(cut(x.title,38),'d:'+x.id)).join(''),k==='d'&&list.length<10)+
    sub('Предметы  ·  '+items(at).length,b('Открыть каталог','l:'+at+':i','eaGroup')+items(at).map(t=>b(t.name,'i:'+t.id+':'+at)).join(''),k==='i')+'</div>'
   }).join('')
  }
@@ -302,7 +302,7 @@ const Episodes46=(()=>{
   let content=x.options.map((o,i)=>{
    let a=[...op,i],index=num+'.'+(i+1),locked=o.to==='!ancestor_memory'
    if(locked)return panel(tag('ST-LOCKED · '+o.condition)+hd(o.label)+tag(o.to))
-   let text=row('<strong>'+index+'   Игрок</strong>'+tag(o.id)+(native?'':tools(op,i,group||o.id.startsWith('answer46_'))))+field('Выбор игрока',[...a,'label'],'area')
+   let text=row('<strong>'+index+'   Игрок</strong>'+sub('Дополнительно',tag(o.id))+(native?'':tools(op,i,group||o.id.startsWith('answer46_'))))+field('Выбор игрока',[...a,'label'],'area')
    if(native){
     text+=row(field('Метка',[...a,'tag'],choices(['C','D','G']))+field('Подсказка',[...a,'hint']))+field('Исход',[...a,'outcome'],'area')+effects(a,true)
     text+=sub('Флаги и условия  ·  '+(emits(o).join(', ')||'—'),(o.flag!==undefined?field('Флаг',[...a,'flag']):'')+flagField([...a,'flags'])+rules([...a,'flagsIf'],'flagsIf')+rules([...a,'outcomeIf'],'outcomeIf'),!!(o.flagsIf||o.outcomeIf))
@@ -357,12 +357,12 @@ const Episodes46=(()=>{
  function page(v){view[key]=v;paint()}
  function quest(q){
   let r=q.journalRule,k=q.id,p=['quests',k],rp=[...p,'journalRule'],sp=[...rp,'steps'],mode=view[key]||'base'
-  let result=row(b('Карточка',()=>page('base'),mode==='base'?'sel':'')+b('Quest Structure',()=>page('phases'),mode==='phases'?'sel':'')+b('Environment Check',()=>preview(true)))
+  let result=row(b('Карточка',()=>page('base'),mode==='base'?'sel':'')+b('Структура квеста',()=>page('phases'),mode==='phases'?'sel':'')+b('Проверить связи',()=>preview(true)))
   if(mode==='base'){
-   result+=tag('quest_id  ·  '+provisional(q))+field('Quest_name',[...p,'title'])+field('Quest_description',[...p,'description'],'area')
+   result+=sub('Дополнительно',tag('ID · '+provisional(q)))+field('Название',[...p,'title'])+field('Описание',[...p,'description'],'area')
    if(r?.episode)result+=field('Категория',[...rp,'category'],cats)
    if(bk())result+=sub('Связанные сущности',refs47(p,'characterIds itemIds sceneIds locationIds eventIds'))
-   result+=hd('Steps · в дневнике')
+   result+=hd('Этапы в дневнике')
    if(r)result+=r.steps.map((t,i)=>panel(row(field('Этап '+(i+1),[...sp,i,'text'])+field('Дополнительно',[...sp,i,'optional'],'bool'))+(r.episode?tools(sp,i):''))).join('')+(r.episode?b('＋ Этап',()=>add(sp)):'')
    for(const [id,v] of Object.entries(q.branches||{})){
     let a=[...p,'branches',id]
@@ -374,7 +374,7 @@ const Episodes46=(()=>{
   }
   if(k==='beer_for_hird')return result+hd('beerStarted → выбор пути')+['raid','herrick'].map((id,j)=>panel(hd(q.branches[id].title)+tag(id+'Route')+q.branches[id].steps.map((s,i)=>'<p>'+h(s)+' → <b>'+[['letterPending','letterReceived','kegsSwapped','patrolPassed'],['kegsInspected','ingredients','coldCellarReady','beerRepaired']][j][i]+'</b></p>').join('')+tag(j?'→ beerHerrickComplete':'→ beerRaidComplete'))).join('')+panel(hd('Сдача Тану → beerTurnedIn')+h(q.secretEnding.title)+tag(q.secretEnding.requires))+tag('Механика задана в quests.js и model.gd. Сдача закрывает альтернативный маршрут.')
   if(!r)return result+tag('oldMenStarted → visitedMinzen · далее нет авторского продолжения')
-  result+=cond('Начало',[...rp,'start'])+hd('Phases')
+  result+=cond('Начало',[...rp,'start'])+hd('Фазы')
   result+=r.steps.map((t,i)=>panel(row('<strong>'+(i+1)+' · '+h(t.text)+'</strong>'+tools(sp,i))+(r.episode?phase([...sp,i,'event'],i):'')+cond('Условие перехода',[...sp,i,'when'])+tag('→ '+(r.steps[i+1]?.text||'Victory_point')))).join('')
   return result+b('＋ Фаза',()=>add(sp))+cond('Victory_point',[...rp,'finish'])+(r.episode?cond('Loose_point',[...rp,'fail']):'')
  }
@@ -426,7 +426,7 @@ const Episodes46=(()=>{
  }
  function search(){ $e('nav').innerHTML=query||filter||global?results():tree() }
  function cards(list){
-  return list.map(x=>panel(row(b(x.id,'d:'+x.id,'sel')+tag(x.actors.map(actor).join(' · ')))+'<p>'+h(cut(x.title,110))+'</p>'+tag(x.x.options.length+' отв. · '+(issues.some(i=>i.level==='error'&&[x.id,...x.x.options.map(o=>o.id)].includes(i.id))?'Есть ошибки':checked?'Ссылки проверены':'Требуется проверка'))+tag(uniq(x.x.options.flatMap(emits)).join(', ')))).join('')
+  return list.map(x=>panel(row(b('Открыть','d:'+x.id,'sel')+tag(x.actors.map(actor).join(' · ')))+'<p>'+h(cut(x.title,110))+'</p>'+tag(x.x.options.length+' отв. · '+(issues.some(i=>i.level==='error'&&[x.id,...x.x.options.map(o=>o.id)].includes(i.id))?'Есть ошибки':checked?'Ссылки проверены':'Требуется проверка'))+tag(uniq(x.x.options.flatMap(emits)).join(', ')))).join('')
  }
  function pageContent(){
   let [kind,k,c]=key.split(':'),e=entry(ep),p=['episodes','episodes',E().findIndex(x=>x.id===ep)]
@@ -447,7 +447,7 @@ const Episodes46=(()=>{
   if(kind==='d')return dialogEditor(dlg(k))
   if(kind==='q')return quest(d.quests[k])
   if(kind==='l'&&cats[c])return row(b('＋ Квест',()=>newQuest(c),'go')+tag('Перетащите квест или нажмите Alt + ↑ / ↓'))+questRows(c)+sub('Общий порядок и префикс',listIDs().map(id=>tag(d.quests[id].title+' → '+provisional(d.quests[id]))).join('')+prefixField(),true)
-  if(kind==='l'&&c==='d')return row(b('＋ Диалог',newDialog,'go')+b('Environment Check',()=>preview(true)))+cards(ds())
+  if(kind==='l'&&c==='d')return row(b('＋ Диалог',newDialog,'go')+b('Проверить связи',()=>preview(true)))+cards(ds())
   if(kind==='l'&&c==='c')return actors().map(id=>panel(b(actor(id),'c:'+id+':'+ep)+tag(d.characters[id]?.role||'Имя из игрового словаря'))).join('')
   if(kind==='c')return (d.characters[k]&&bk()?panel(field('Имя',['characters',k,'name'])+field('Роль',['characters',k,'role'])+field('Биография',['bios',k],'area')+row(Object.keys(d.characters[k].combatStats||{}).filter(x=>['hp','attack','defense'].includes(x)).map(x=>field(x,['characters',k,'combatStats',x],'number')).join(''))+sub('Ресурсы',Object.entries(d.characters[k]).filter(([a])=>/sprite|portrait/i.test(a)).map(([a,v])=>tag(a+' · '+v)).join(''))):panel(tag(k)+'<p>'+h(d.characters[k]?.role||'Говорящий из src/core/state.js')+'</p>'+h(d.bios[k])))+hd('Диалоги · '+ep)+cards(ds().filter(x=>x.actors.includes(k)))+hd('В других эпизодах')+row(dialogs().filter(t=>t.actors.includes(k)&&t.episode!==ep).map(t=>b(t.episode+' · '+t.id,'d:'+t.id)).join(''))
   if(kind==='l'&&c==='i')return (ep==='E0'||e.draft?refs47(base(),'itemIds'):row(b('＋ Из каталога',catalog,'go')+tag('Привязка по ID')))+items(ep).map(t=>panel(row(b(t.name,'i:'+t.id+':'+ep)+tag(links(ep,t.id).join(' · '))+(e.items?.includes(t.id)?b('Снять связь',()=>change({p:[...p,'items'],a:'drop',v:e.items.indexOf(t.id)})):'')))).join('')
@@ -468,6 +468,15 @@ const Episodes46=(()=>{
   }
   $('catalogQuery').oninput=draw;draw()
  }
+ function questScenes(id,model,includePhases=true){
+  const found=new Map(),add=(k,kind,t)=>found.set(k,{id:k,kind,label:cut(t,42)||k,to:kind+'/'+k})
+  const goals=['beer_for_hird','old_men'].includes(id)?(id==='beer_for_hird'?['!acceptBeer','!supply','!unlock_grudo_route','!unlock_herrick_route','!accept_raid','!pay_hillmi','!patrol_market','!fix_all']:['!xand']):[]
+  const refs=includePhases?(model.quests[id]?.journalRule?.steps||[]).map(t=>t.event?.dialog):[]
+  for(const [k,dia] of Object.entries(model.scenario))if(refs.includes(k)||dia.options.some(o=>goals.includes(o.to)))add(k,'Диалог',dia.lines[0]?.text||dia.options[0]?.label)
+  for(const g of model.episodes.branching?.groups||[])if(g.quest===id||refs.includes(g.id))add(g.id,'Ветка',g.title)
+  for(const e of model.episodes.episodes)if(refs.includes(e.choice.id))add(e.id,'Эпизод',e.choice.prompt)
+  return [...found.values()]
+ }
  function inspector(){
   let [type,id]=key.split(':'),linksOut=[],x=type==='d'?dlg(id):null
   if(bk()&&type==='s'){
@@ -479,21 +488,17 @@ const Episodes46=(()=>{
    for(let i of s.itemIds)linksOut.push(b(i,'i:'+i+':'+ep))
   }
   if(x){
-   linksOut.push(tag('/'+x.path.join('/')),row(x.actors.map(k=>b(actor(k),'c:'+k+':'+ep)).join('')))
+   linksOut.push(sub('Дополнительно',tag('/'+x.path.join('/'))),row(x.actors.map(k=>b(actor(k),'c:'+k+':'+ep)).join('')))
    if(x.type==='g')for(let g of G())for(let o of g.options)if(o.next===x.id)linksOut.push(b('← '+g.id+' · '+cut(o.label,25),'d:'+g.id))
    if(x.x.quest)linksOut.push(b('Квест · '+(d.quests[x.x.quest]?provisional(d.quests[x.x.quest]):x.x.quest),'q:'+x.x.quest))
-   x.x.options.forEach((o,i)=>linksOut.push(b((i+1)+' · '+cut(o.id,28),()=>{$e('option'+i)?.scrollIntoView({block:'center'})},'eaResult'),tag(emits(o).join(' → '))))
+   x.x.options.forEach((o,i)=>linksOut.push(b((i+1)+' · '+cut(o.label,35),()=>{$e('option'+i)?.scrollIntoView({block:'center'})},'eaResult'),tag(emits(o).join(' → '))))
    linksOut.push(sub('Авторская запись',h('Символ | разделяет части реплики. * означает необязательную тему. [] скрывает указание. Скобки могут обозначать переход. 1), 2) после общей фразы исключают друг друга. Для ->, 1.1 и (A) выберите смысл вручную. Используйте поле текста, прямое продолжение, переход или флаг. Номер варианта не заменяет ID.')))
   }
   if(type==='q'){
    let q=d.quests[id],r=q.journalRule
    linksOut.push(tag(id.startsWith('pending_')?'Новый квест':'/quests/'+id),tag(provisional(q)))
    if(r?.episode)linksOut.push(prefixField(),b('Порядок ↗','l:'+ep+':'+r.category))
-   if(['beer_for_hird','old_men'].includes(id)){
-    const goals=id==='beer_for_hird'?['!acceptBeer','!supply','!unlock_grudo_route','!unlock_herrick_route','!accept_raid','!pay_hillmi','!patrol_market','!fix_all']:['!xand']
-    for(let t of ds('E0').filter(t=>t.x.options.some(o=>goals.includes(o.to))))linksOut.push(b('→ '+t.id,'d:'+t.id))
-   }
-   for(let g of G().filter(g=>g.quest===id))linksOut.push(b(g.id,'d:'+g.id))
+   for(const scene of questScenes(id,d,false))linksOut.push(b(scene.kind==='Диалог'?'→ '+scene.id:scene.id,'d:'+scene.id))
    if(r)for(let [n,t] of r.steps.entries()){
     if(t.event?.item)linksOut.push(b('Предмет · '+t.event.item,'i:'+t.event.item+':'+ep))
     if(t.event?.map)linksOut.push(b('Карта · '+t.event.map,'m:'+t.event.map+':'+ep))
@@ -518,12 +523,13 @@ const Episodes46=(()=>{
     for(let l of Object.values(bk().locations))if(l[refKey]?.includes(id))linksOut.push(b(l.title,'m:'+l.id+':'+bk().owners[l.id]))
    }
   }
-  return hd('Связи')+linksOut.join('')+hd('Environment Check')+b('Проверить проект',()=>preview(true))+tag(checked?'Проверены ссылки и условия':'Изменения требуют проверки')+(issues.length?issues:info.issues).filter(i=>i.level==='error'||i.path.includes(id)).slice(0,8).map(i=>tag(i.path+' · '+i.expected)).join('')+tag('ST-LOCKED · !ancestor_memory')
+  return hd('Связи')+linksOut.join('')+hd('Проверка связей')+b('Проверить проект',()=>preview(true))+tag(checked?'Проверены ссылки и условия':'Изменения требуют проверки')+(issues.length?issues:info.issues).filter(i=>i.level==='error'||i.path.includes(id)).slice(0,8).map(i=>tag(i.path+' · '+i.expected)).join('')+tag('ST-LOCKED · !ancestor_memory')
  }
  function paint(keep=false){
   const scroll=$e('edMain')?.scrollTop||0,left=$e('nav')?.scrollTop||0,opened=keep?[...box.querySelectorAll('#edMain details')].map(e=>e.open):[]
   events=[];bindings=[]
-  box.innerHTML='<div class="eaTop">'+b('← Граф',back)+hd('Эпизоды')+tag(ep)+(bk()?b('＋ Эпизод',()=>create47('episode')):'')+'<span id="draft">'+(ops.length?'● Черновик':'Сохранено')+'</span>'+b('↶ Отменить',()=>undoIt(false))+b('↷ Вернуть',()=>undoIt(true))+b('Сравнить и сохранить',()=>preview(false),'go')+b('◧',()=>box.classList.toggle('eaFold'))+'</div><div id="tabs">'+tabs.map(tab).join('')+'</div><div class="eaGrid"><div class="eaLeft"><input id="find46" placeholder="Найти по тексту, ID или флагу" value="'+h(query)+'"><div class="eaRow"><select id="filter46">'+opts({'':'Все категории',...labels},filter)+'</select><label class="eaCheck"><input id="global46" type="checkbox" '+(global?'checked':'')+'>Проект</label></div><div id="nav"></div></div><div data-resize="left"></div><div id="edMain">'+row(tag(ep+'   /   '+entry(ep).title))+hd(getTitle(key))+pageContent()+'</div><div data-resize="right"></div><div class="eaRight">'+inspector()+'</div></div><div id="edStatus">'+h(key.startsWith('q:pending_')?'Новый квест':key)+'　·　Ctrl + S для просмотра изменений</div>'
+  box.innerHTML='<div class="eaTop">'+b('← Граф',back)+hd('Эпизоды')+tag(ep)+(bk()?b('＋ Эпизод',()=>create47('episode')):'')+'<span id="draft">'+(ops.length?'● Черновик':'Сохранено')+'</span>'+b('↶ Отменить',()=>undoIt(false))+b('↷ Вернуть',()=>undoIt(true))+b('Сравнить и сохранить',()=>preview(false),'go')+b('◧',()=>box.classList.toggle('eaFold'))+'</div><div id="tabs">'+tabs.map(tab).join('')+'</div><div class="eaGrid"><div class="eaLeft"><input id="find46" placeholder="Найти по тексту, ID или флагу" value="'+h(query)+'"><div class="eaRow"><select id="filter46">'+opts({'':'Все категории',...labels},filter)+'</select><label class="eaCheck"><input id="global46" type="checkbox" '+(global?'checked':'')+'>Проект</label></div><div id="nav"></div></div><div data-resize="left"></div><div id="edMain">'+row(tag(entry(ep).title))+hd(getTitle(key))+pageContent()+'</div><div data-resize="right"></div><div class="eaRight">'+inspector()+'</div></div><div id="edStatus">'+h(cut(getTitle(key),54))+'　·　Ctrl + S для просмотра изменений</div>'
+  SpeechDesk.episodeBar(box,eps(),ep,go)
   search()
   $e('find46').oninput=e=>{query=e.target.value;search()}
   $e('filter46').onchange=e=>{filter=e.target.value;search()}
@@ -550,7 +556,7 @@ const Episodes46=(()=>{
   issues=r.issues;checked=!issues.some(i=>i.level==='error')
   const ids=r.plan.ids||{},hits=r.plan.refs||[]
   paint(true)
-  let data=hd('Environment Check')+tag('Анализ флагов и маршрутов не заменяет прохождение. Результаты проверок ресурсов рассматриваются в обоих направлениях.')+
+  let data=hd('Проверка связей')+tag('Анализ флагов и маршрутов не заменяет прохождение. Результаты проверок ресурсов рассматриваются в обоих направлениях.')+
    (checked?'<p>Ошибок связей не обнаружено.</p>':'')+issues.map(i=>'<p class="'+(i.level==='error'?'bad':'')+'">'+h(i.path)+' · '+h(i.expected)+' '+h(i.found===i.id?'':str(i.found))+'</p>').join('')
   if(Object.keys(ids).length)data+=hd('ID новых квестов')+tag('Внешние сохранения игроков не изменяются. Храните их вместе с соответствующей версией проекта.')+'<table><tr><th>Текущий ID</th><th>Новый ID</th></tr>'+Object.entries(ids).map(([k,v])=>'<tr><td>'+h(k.startsWith('pending_')?'Новый · '+d.quests[k].title:k)+'</td><td>'+h(v)+'</td></tr>').join('')+'</table>'+hd('Связанные поля')+hits.map(x=>'<p>'+h(x.path+' · '+x.id+' → '+ids[x.id])+'</p>').join('')
   data+=hd('Изменения · '+r.diff.length)+r.diff.map(x=>'<p><b>'+h(x.path)+'</b></p><pre>'+h(str(x.before))+' → '+h(str(x.after))+'</pre>').join('')
@@ -575,7 +581,10 @@ const Episodes46=(()=>{
   }
  }
  async function back(){
-  if(!ops.length||confirm('Вернуться к графу и сбросить несохранённый черновик?')){externalDirty=false;await QuestDesk.open();flag()}
+  if(!ops.length||confirm('Вернуться к графу и сбросить несохранённый черновик?')){const [kind,id]=key.split(':')
+   const t=kind==='d'?dlg(id):null
+   const dest=t?.type==='e'?'Эпизод/'+t.episode:t?.type==='g'?'Ветка/'+id:t?'Диалог/'+id:kind==='q'?'Квест/'+id:kind==='e'?'Эпизод/'+id:''
+   externalDirty=false;await QuestDesk.open(false,dest);flag()}
  }
  async function open(t,last){
   info=await api('qmInfo')
@@ -624,5 +633,5 @@ const Episodes46=(()=>{
    e.stopImmediatePropagation();e.preventDefault();run(()=>e.code==='KeyS'?preview(false):undoIt(e.code==='KeyY'))
   }
  },true)
- return {open}
+ return {open,questScenes}
 })()

@@ -200,7 +200,10 @@ def apply(p,d,m,job):
   require(a=='set',loc)
   O=E+'/choice/options/#';B=G+'/options/#';A=S+'/options/#';T=Q+'/journalRule/steps/#'
   if ok(A+'/.*'):require(root.get('to')!='!ancestor_memory','ST-LOCKED')
-  if ok(E+'/(title|location|mood|choice/prompt|beats/#/text)',O+'/(label|hint|outcome|outcomeIf/#/outcome)',G+'/(title|lines/#/text)',B+'/(label|reply/#/text)',S+'/lines/#/text',A+'/label',Q+'/(title|description|branches/(raid|herrick)/(title|steps/#))',T+'/text','items/items/#/(name|description|text)'):
+  if ok(B+'/(outcome|later/text)'):
+   require(key in root and isinstance(root[key],str),'Отсутствующее свойство')
+   text(v,loc)
+  elif ok(E+'/(title|location|mood|choice/prompt|beats/#/text)',O+'/(label|hint|outcome|outcomeIf/#/outcome)',G+'/(title|lines/#/text)',B+'/(label|reply/#/text)',S+'/lines/#/text',A+'/label',Q+'/(title|description|branches/(raid|herrick)/(title|steps/#))',T+'/text','items/items/#/(name|description|text)'):
    text(v,loc)
    if path[0]=='items':require(key in root,'Отсутствующее свойство')
   elif ok('items/items/#/(damage|defense|mana|chance|regen|pierce|restore|rank)'):

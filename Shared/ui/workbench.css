@@ -1,0 +1,119 @@
+body.wb{--paper:#171d1b;--panel:#25322e;--line:#485c53;--ink:#f2eee0;--gold:#ccaa56;--mint:#a6d9ba;--text:#e9ece5;background:var(--paper);font:14px/1.4 "Segoe UI",sans-serif;color:var(--text)}
+body.wb>header{display:none}
+.wb>footer{background:var(--panel);padding:4px 10px;color:#c0d1c7;border-color:var(--line)}
+.wb :is(.qdesk,.ea){--a:#ecd28c;--b:#acd8be;--l:var(--line);background:var(--paper);font:inherit}
+body.wb :is(button,input,textarea,select,.wbMenu>summary,.btn){color:var(--text);border:1px solid #53675e;background:#33443e;font:inherit;line-height:1.35;border-radius:1px;padding:5px 8px;max-width:100%;margin:0;box-shadow:none}
+body.wb :is(input,textarea,select){background:#1b2823;padding:5px 6px}
+body.wb :is(button:hover,.wbMenu>summary:hover,:focus-visible){outline:1px solid #d5bd79;outline-offset:-1px}
+body.wb :is(button.active,button.on,button.sel,button.primary,button.go,.wbMenu[open]>summary){background:var(--gold);color:#191b16;border-color:#ecd087}
+body.wb button:disabled{opacity:.55}
+body.wb :is(.qdesk,dialog,aside) :is(h2,h3,h4,b,strong){font-family:inherit;font-weight:600;color:var(--ink);letter-spacing:normal}
+body.wb :is(h2,h3){font-size:16px}
+body.wb small{font-size:12px;letter-spacing:0;color:#b9cbbf}
+body.wb .wbTop{background:var(--panel);padding:8px 10px;border-bottom:2px solid var(--gold);display:flex;align-items:center;flex-flow:row nowrap;flex:none;gap:7px;position:relative;z-index:20;margin:0;min-height:48px;white-space:nowrap;overflow:visible}
+.wbTop>select,.wbTop>label{min-width:60px;max-width:540px;flex:1}
+.wbTop>label{display:flex;align-items:center;gap:7px}
+.wbTop>label select{flex:1;min-width:0}
+.wb .wbTop>.wbMenu{position:relative;background:transparent;padding:0;border:0;margin:0;overflow:visible}
+.wbMenu>summary{cursor:pointer;list-style:none}
+.wbList{position:absolute;top:calc(100% + 3px);padding:5px;background:var(--panel);border:1px solid #778577;min-width:220px;box-shadow:0 12px 30px #0008;z-index:60;max-height:70vh;overflow:auto;max-width:90vw}
+.wb .wbList>button{display:block;width:100%;text-align:left;margin-bottom:3px;white-space:nowrap}
+.wbKey{display:flex;gap:15px;justify-content:space-between;padding:6px}
+.wbKey kbd{color:#edd89c}
+.wbGroup{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 11px;align-items:center}
+.wbGroup>b{display:block;width:100%;margin-bottom:1px}
+.wb .wbAdvanced{background:#1b2823;margin:10px 0;padding:7px;border:1px solid var(--line);border-radius:1px;overflow-wrap:anywhere}
+body.wb dialog{background:var(--panel);padding:14px 18px;border:1px solid var(--gold);border-radius:2px;max-width:96vw;color:var(--text)}
+.wb #subject{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px;font-size:17px}
+.wb #subject .wbClose{font-size:19px;line-height:1;padding:3px 7px}
+.wb #dialogNav{justify-content:flex-start;background:var(--panel);bottom:-14px;padding:12px 0}
+.wb #dialogNav>button:first-child:not(:only-child){background:var(--gold);color:#171912}
+.wb fieldset{border:1px solid #637765;min-width:0;padding:10px;margin:6px 0}
+.wb legend{color:#efdb9e}
+.wb .wbFields{width:min(580px,82vw)}
+.wb .wbFields label,.wb .wbPair{display:grid;grid-template-columns: minmax(94px,27%) minmax(0,1fr);align-items:start;gap:8px;margin:7px 0;overflow-wrap:anywhere}
+.wb .wbFields :is(select,textarea,input){width:100%}
+.wb .wbFields textarea{resize:vertical;min-height:112px}
+.wb .wbPair{grid-template-columns:35% minmax(0,1fr)}
+.wb :is(.ea .eaRight,.ea .eaLeft,.qdesk .qrail,.qdesk .qright,.qdesk .qfoot,.qdesk .stage,.qdesk .qbar,.ea #tabs,.ea .eaTop){background:var(--panel)}
+.wb :is(.qdesk .qmain,.ea #edMain){background:var(--paper)}
+.wb .qdesk :is(.card,details:not(.wbMenu),.eaCard,.eaChoice,.eaLine,.eaReply,.answerForm){background:#202b27;border:1px solid var(--line);border-radius:1px}
+.wb .qdesk :is(.qrail,.qright)>div{padding:10px}
+.wb .qdesk:not(.ea){--side:241px;--ins:290px;--bottom:45px}
+.wb .qdesk .qfoot{padding:6px 10px}
+.wb .qdesk .qwarn:empty{display:none}
+.wb .qdesk .qrail button{text-align:left}
+.wb .qrail #qtree button{width:100%;margin-bottom:3px}
+.wb .qrail #qtree p{margin:8px 0 3px}
+.wb .qdesk #qcanvas{background:radial-gradient(#303e36 1px,transparent 1px) 0 0/19px 19px}
+.wb .qdesk .qnode{width:220px;height:108px;padding:9px 10px;background:#293932;border:1px solid #627e6c;border-left:4px solid #89bfa4;box-shadow:0 3px 9px #0003;display:block;text-align:left;overflow:hidden;font-size:15px}
+.wb .qdesk .qnode.answer{border-left-color:var(--gold);background:#38392c}
+.wb .qdesk .qnode.later{border-left-color:#acb8d5;border-style:solid}
+.wb .qdesk .qnode small{font-size:13px;font-weight:600;color:#c0e0cb;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-bottom:4px}
+.wb .qdesk .qnode.answer small{color:#eacf85}
+.wb .qdesk .qnode.target{height:68px;border:1px dashed #9fa48f}
+.wb .qdesk .qnode.target span{-webkit-line-clamp:1}
+.wb .qdesk .qnode:is(:focus,.found){border-color:#ffdf94;outline:2px solid #e6bf60}
+.wb .qdesk .qnode.changed small::before{content:'● ';color:#f4cd72}
+.wb .qrail .wbGroup button{width:auto;padding:4px 6px}
+.wb .qdesk #qworld svg text{font:13px "Segoe UI",sans-serif;fill:#edd596;paint-order:stroke;stroke:#171d1b;stroke-width:6px;stroke-linejoin:round}
+.wb .qdesk .wbTree[hidden]{display:none}
+.wb .qdesk .wbTree{overflow-wrap:anywhere}
+.wb .qright label,.wb .eaRight label{display:grid;grid-template-columns:35% 1fr;gap:6px;margin:6px 0;overflow-wrap:anywhere}
+.wb .qdesk .eaRow{gap:5px}
+.wb .ea #tabs span.current{background:#4b4833;border-color:var(--gold)}
+.wb .ea #tabs span.current button{color:#ffdc91}
+.wb .qdesk .wbTop button{white-space:nowrap}
+body.wb #modal:has(.wbFields){width:min(630px,94vw);height:auto}.wb .wbFields{width:100%}.wb .qdesk .wbTop>label{margin:0}.wb .qrail [hidden]{display:none}.wb #content details{border-radius:1px;background:#1f2c27;border-color:var(--line)}.wb .qright button{margin:2px}.wb .wbTop>label>select{max-width:calc(100% - 70px)}
+body.wb #assetBar.wbTop{background:#25322e;overflow:visible;margin:0;padding:7px 9px;border-bottom:2px solid var(--gold);gap:6px;min-height:47px}
+.wb #assetBar #asset{max-width:none!important;color:#f5f2e7}
+.wb #assetBar>label{margin:0;max-width:660px}
+.wb #assetBar #tabRight{margin:0}
+.wb #studioWindow :is(button,input,select,.btn,.wbMenu>summary){font-size:13px;padding:5px 7px}
+.wb #drawing .pane,.wb #fit .pane,.wb #timePane,.wb #timeBar{background:#25322e}
+.wb #drawing .pane{padding:9px}
+.wb #viewBar,.wb #viewBar .seg{display:block;background:transparent;overflow:visible;border:none;padding:0}
+.wb #viewBar .seg{display:flex;flex-flow:row wrap;gap:3px}
+.wb #viewBar .wbGroup{gap:4px;margin-bottom:9px}
+.wb #viewBar button,.wb #pencils button{padding:4px 5px}
+.wb #viewBar .wbGroup:first-child button{padding:4px 6px}
+.wb #toolPane nav>button{flex:auto}
+.wb #pencils{margin:0 0 7px}
+.wb #drawing :is(details,#layerList>div),.wb #strip,.wb #sample{border-radius:1px;background:#1a2520;border-color:#485c53}
+.wb #viewport{background:#171d1b}
+.wb #timeBar :is(button,select){padding:4px 6px;font-size:12px}
+.wb #strip button{padding:2px 4px;font-size:10px;line-height:1.15;background:#263630}
+.wb #strip button.active{background:#453d26;outline:1px solid #dcb75d;color:#ffe299}
+.wb #drawing #strip span small{font-size:10px}
+.wb #timeBar #playBtn{background:#d1ad58;color:#1b201c;border-color:#ebd494;min-width:60px}
+.wb #drawing #layerList label{display:flex;gap:4px;align-items:center;margin:0}
+.wb #drawing #layerList>div{font-size:12px}
+.wb #drawing #layerList button{padding:3px 8px}
+.wbLayers{border-top:1px solid var(--line);margin:12px 0;padding-top:9px}
+.wb #previewPane .wbLayers button{padding:4px 5px}
+.wb :is(#frameMeta,#spec){display:block}
+.wb :is(#frameMeta,#spec,#fprops,#fit .pane) label:not(:has(input[type=checkbox])){display:grid!important;grid-template-columns: minmax(72px,43%) minmax(0,1fr);align-items:center;font-size:13px;gap:5px;margin:4px 0}
+.wb :is(#frameMeta,#spec,#fprops,#fit .pane) input[type=number]{width:100%}
+.wb #fit .pane{width:clamp(235px,21vw,335px)!important;flex-shrink:0}
+.wb #fit h3{margin-top:12px}
+.wb #fit #fitAsset{width:100%}
+.wb .wbFull{display:none}
+body.wb.immersive .wbFull{display:flex;background:var(--panel);gap:5px;padding:5px}
+body.wb.immersive #assetBar.wbTop{display:none}
+body.wb #drawing #pencils button.active{background:#ccaa56;color:#202216;border-color:#f2d579}
+body.wb #drawing #pencils button{font-size:12px;padding:5px 2px}
+body.wb #drawing #pencils button:nth-child(4){grid-column:1/-1}
+body.wb #drawing #pencils button:nth-child(3){grid-column:1/-1}
+body.wb #drawing h3,body.wb #fit h3{font:600 14px/1.35 "Segoe UI",sans-serif}
+body.wb #drawing .wbGroup b{font:600 14px "Segoe UI",sans-serif}
+.wb #toolPane #viewBar .wbGroup:last-child{font-size:12px;gap:4px}
+.wb #toolPane #viewBar .wbGroup input{margin:0 3px 0 0}
+.wb #toolPane #viewBar .wbGroup input[type=color]{padding:1px}
+body.wb #drawing #timeBar #playBtn{background:#33443e;color:#eef6e9;border-color:var(--line)}
+body.wb #drawing[data-mode=animation] #timeBar #playBtn{background:#ccaa56;color:#1b201c}
+.wb #strip button small{color:inherit}
+body.wb .ea .wbTop>label{flex-direction:row;align-items:center;margin:0}
+body.wb .ea #edMain .eaLine label:not(.eaCheck),body.wb .ea #edMain>label:not(.eaCheck){display:grid;grid-template-columns:minmax(85px,21%) minmax(0,1fr);align-items:start;gap:6px;color:#d4dfd6}
+body.wb .ea .eaTree details{padding:5px 7px;margin:4px 0}
+body.wb .ea .eaTree summary{padding:3px}
+.wb .qdesk [inert]{opacity:.55}

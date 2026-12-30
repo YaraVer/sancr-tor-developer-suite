@@ -19,9 +19,10 @@ const QuestDesk=(()=>{
   for(const [k,v] of Object.entries(info.drafts))add('Черновик',k,k,v,'')
   if(!current())sel=items[0].key
  }
- async function open(wiz=false){
+ async function open(wiz=false,returnTo=null){
   if(!state.path)return
   qt=state.app==='SancrText'
+  if(!qt){box?._sizeWatch?.disconnect();SpeechDesk.reset()}
   if(qt){
    if(wiz&&dirty())return say('Сначала сохраните изменения SancrText.',true)
    if($('modal').open)return
@@ -42,11 +43,16 @@ const QuestDesk=(()=>{
    if(i)sel=i.key
   }
   if(qt&&!wiz&&typeof textKey!=='undefined'){let linked=items.find(i=>i.path===textKey||i.path&&textKey.startsWith(i.path.split('/lines/')[0]+'/lines/')||i.kind==='Ветка'&&textKey.startsWith(i.path.slice(0,-5)));if(linked)sel=linked.key}
+  if(!qt&&returnTo){
+   mode='Граф'
+   if(items.some(t=>t.key===returnTo)){sel=returnTo;queryQ=''}
+  }
   focusOnce=false;phase=wiz?1:0;dirtyQ=false;doc=null;pending=null
   paint()
   if(wiz)el('#qfile').click()
  }
  function paint(){
+  box._sizeWatch?.disconnect()
   box.innerHTML='<nav class="qbar">'+(qt?B('← SancrText','exit'):'')+'<strong>'+(phase?'Импорт рукописи':'Сюжетные развилки')+'</strong><span class="qfill"></span>'+(!phase?(qt?'':B('Эпизоды','episodes','sel'))+B('Импорт DOCX','import','go')+B('＋ Квест','newquest')+B('＋ Сцена / ветка','newgroup')+B('↶ Отменить','undo')+B('↷ Вернуть','redo')+B('Флаги','flags')+B('Проверить','validate')+B(qt?'В QuestMaker_ST ↗':'В SancrText ↗','launch'):B('Отмена','cancel'))+'</nav><div class="qwarn" role="alert"></div><div class="stage"></div><div class="qgrid"><aside class="qrail"><div></div></aside><div class="split" data-size="side"></div><section class="qmain"></section><div class="split" data-size="ins"></div><aside class="qright"><div></div></aside></div><div class="split horiz" data-size="bottom"></div><div class="qfoot"></div>'
   for(let k of ['side','ins','bottom'])if(layout[k]!==undefined&&(!phase||layout[k]))resize(k,layout[k])
   for(const grip of els('.split'))grip.onpointerdown=e=>{
@@ -68,14 +74,19 @@ const QuestDesk=(()=>{
   let prev=''
   el('#qtree').innerHTML=items.filter(i=>JSON.stringify(i).toLocaleLowerCase().includes(queryQ.toLocaleLowerCase())).map(i=>{
    let heading=i.kind==='Ветка'?'Эпизод':i.kind,first=prev!==heading;prev=heading
-   return (first?'<p><b>'+h(prev)+'</b></p>':'')+B((i.kind==='Ветка'?'　↳ ':'')+i.id+' · '+i.name,'sel:'+i.key,sel===i.key?'sel':'')
+   return (first?'<p><b>'+h(prev)+'</b></p>':'')+B((i.kind==='Ветка'?'　↳ ':'')+(qt?i.id+' · '+i.name:SpeechDesk.caption(i,info)),'sel:'+i.key,sel===i.key?'sel':'')
   }).join('')
  }
  function draw(){
   let i=current(),v=i.v
+  if(!qt){
+   if(!el('.wbTop'))SpeechDesk.toolbar({box,items,current:i,act,phase,mode,info})
+   else el('.wbTop select').value=i.ep||'E0'
+   el('#wbZoom').hidden=mode!=='Граф'
+  }
   dirtyQ=false;if(!qt)externalDirty=false
   right().innerHTML=title(i.name)+mt(i.kind+' / '+i.id)+card(i.kind==='Эпизод'?h(v.choice.prompt):i.kind==='Ветка'?h(expr(v.when)):h(v.description||i.name))
-  if(i.path)right().innerHTML+=B('Связанный текст ↗','launch')
+  if(i.path)right().innerHTML+=B(qt?'Связанный текст ↗':'В SancrText','launch')
   if(i.kind==='Квест')questForm(v,true)
   else if(i.kind==='Ветка')groupForm(v,true)
   else if(i.kind==='Эпизод')right().innerHTML+=B('Добавить ветку','newgroup')+'<p>Штатные варианты</p>'+v.choice.options.map((o,n)=>'<details><summary>'+h(o.id)+'</summary>'+h(o.label)+card(h(o.outcome))+'<pre>'+h(str({flags:o.flags,flag:o.flag,flagsIf:o.flagsIf,outcomeIf:o.outcomeIf,effects:o.effects}))+'</pre></details>').join('')
@@ -83,11 +94,20 @@ const QuestDesk=(()=>{
   else right().innerHTML+='<pre>'+h(str(v))+'</pre>'
   let rows=v.beats||v.lines||[],answers=v.choice?.options||v.options||Object.entries(v.branches||{}).map(([id,b])=>({id,label:b.title,outcome:b.steps.join('\n')}))
   let cols=answers.map(a=>[a.label||a.text||a.id,expr(a.when)+(a.condition?' · '+a.condition:''),[a.flag,...(a.flags||[]),...(a.flagsIf||[]).map(r=>r.hasFlag+' → '+r.flags)].filter(Boolean).join(', '),a.target||a.to||'По порядку',a.later?.episode||'',a.outcome||a.later?.text||a.outcomeIf?.map(r=>r.outcome).join(' · ')||''])
-  if(mode==='Граф')graph(i,answers,rows)
+  if(mode==='Граф'&&!qt&&i.kind!=='Черновик'){
+   SpeechDesk.graph({i,answers,rows,info,layout,box,saveLayout,act,allow,expr,groups:groups(),eps:eps(),update:n=>{dirtyQ=externalDirty=!!n;flag()}})
+  }else if(mode==='Граф')graph(i,answers,rows)
   else if(mode==='Игрок'){
    simulator(i)
   }else if(mode==='Дерево')main().innerHTML='<div class="pad">'+title(i.name)+rows.map(r=>card(h(r.speaker)+' · '+h(r.text))).join('')+answers.map(a=>'<details open><summary>'+h(a.id+' · '+(a.label||a.text||''))+'</summary><pre>'+h(str(a))+'</pre></details>').join('')+'</div>'
   else main().innerHTML='<div class="pad"><table><tr>'+['Ответ','Условия','Флаги','Цель','Позже','Исход'].map(k=>'<th>'+k+'</th>').join('')+'</tr>'+cols.map(row=>'<tr>'+row.map(x=>'<td>'+h(x)+'</td>').join('')+'</tr>').join('')+'</table></div>'
+  if(!qt){
+   if(mode!=='Граф'&&i.kind==='Диалог'){
+    let raw=el('pre',right());if(raw)right().append(Workbench.advanced(raw))
+   }
+   foot().innerHTML='<b>Связи</b>　Вариантов · '+answers.length+'　 Привязок · '+info.sources+'　'+B('Дополнительно','wbInfo')
+   return
+  }
   foot().innerHTML='<b>Связи</b>　'+h(i.path)+'　·　'+answers.length+' вариантов　·　'+info.sources+' привязок документа'+mt(R.issues.map(x=>x.code+' '+x.found).join(' • '))+(info.issues.length?h(str(info.issues)):'')
  }
  function simulator(i){
@@ -201,15 +221,16 @@ const QuestDesk=(()=>{
   }
   return a
  }
+ const identifier=field=>qt?field:'<details class="wbAdvanced"><summary>Дополнительно</summary>'+field+'</details>'
  const newOption=()=>({id:'answer_'+fresh(),label:'',flags:[]})
  function optionForm(o,n){
-  return '<details class="answerForm card" data-n="'+n+'" '+(!o.label?'open':'')+'><summary>'+h(o.label||'Новый ответ')+'</summary>'+F('ID варианта','id',o.id)+F('Ответ игрока','label',o.label,'area')+F('Необязательная тема ','optional',o.optional,'check')+F('Установить флаги через пробел','flags',(o.flags||[]).join(' '))+condition('Условие показа','when',o.when)+F('Результат','outcome',o.outcome,'area')+F('Прямой маршрут','target',o.target||'',{'':'По порядку',...episodes()})+condition('Условие перехода','jumpIf',o.jumpIf)+F('Отложить до','future',o.later?.episode||'',{'':'Нет',...episodes()})+F('Будущее последствие','delayed',o.later?.text,'area')+condition('Условие события','laterIf',o.later?.when)+'<details><summary>Изменения ресурсов</summary>'+['unity','frost','faith','time','insight'].map(k=>F(k,'ef_'+k,o.effects?.[k]??'')).join('')+'</details><nav>'+B('↑','up')+B('↓','down')+B('Удалить','remove')+'</nav></details>'
+  return '<details class="answerForm card" data-n="'+n+'" '+(!o.label?'open':'')+'><summary>'+h(o.label||'Новый ответ')+'</summary>'+identifier(F('ID варианта','id',o.id))+F('Ответ игрока','label',o.label,'area')+F('Необязательная тема ','optional',o.optional,'check')+F('Установить флаги через пробел','flags',(o.flags||[]).join(' '))+condition('Условие показа','when',o.when)+F('Результат','outcome',o.outcome,'area')+F('Прямой маршрут','target',o.target||'',{'':'По порядку',...episodes()})+condition('Условие перехода','jumpIf',o.jumpIf)+F('Отложить до','future',o.later?.episode||'',{'':'Нет',...episodes()})+F('Будущее последствие','delayed',o.later?.text,'area')+condition('Условие события','laterIf',o.later?.when)+'<details><summary>Изменения ресурсов</summary>'+['unity','frost','faith','time','insight'].map(k=>F(k,'ef_'+k,o.effects?.[k]??'')).join('')+'</details><nav>'+B('↑','up')+B('↓','down')+B('Удалить','remove')+'</nav></details>'
  }
  function beatForm(r,n){return '<div class="beatForm card" data-n="'+n+'">'+F('Говорящий','speaker',r.speaker,role())+F('Общая реплика','text',r.text,'area')+B('↑','up')+B('↓','down')+B('×','remove')+'</div>'}
  function groupForm(g,existing){
   lastForm={g,existing}
   let t=right()
-  t.innerHTML=title(existing?'Сюжетная ветка':'Новая сцена')+mt('Один основной ответ. Дополнительные темы можно пропустить.')+'<div id="baseForm">'+(existing?mt(g.id):F('ID','id',g.id))+F('Вопрос игроку','title',g.title)+F('Флаги чекпоинта','record',(g.checkpoint?.flags||[]).join(' '))+F('Ресурсы чекпоинта','recordRes',(g.checkpoint?.resources||[]).join(' '))+F('Эпизод','episode',g.episode,episodes())+F('Связанный квест','quest',g.quest||'',{'':'Нет',...Object.fromEntries(Object.entries(data().quests).map(([k,v])=>[k,v.title]))})+condition('Доступность','when',g.when)+'</div><div id="beats">'+g.lines.map(beatForm).join('')+'</div>'+B('＋ Реплика','beat')+'<div id="answers">'+g.options.map(optionForm).join('')+'</div>'+B('＋ Ответ','answer')+'<hr><nav>'+B('Проверить и сохранить','savegroup','go')+(existing?B('Удалить ветку','delete'):'')+'</nav>'
+  t.innerHTML=title(existing?'Сюжетная ветка':'Новая сцена')+mt('Один основной ответ. Дополнительные темы можно пропустить.')+'<div id="baseForm">'+identifier((existing?mt(g.id):F('ID','id',g.id)))+F('Вопрос игроку','title',g.title)+F('Флаги чекпоинта','record',(g.checkpoint?.flags||[]).join(' '))+F('Ресурсы чекпоинта','recordRes',(g.checkpoint?.resources||[]).join(' '))+F('Эпизод','episode',g.episode,episodes())+F('Связанный квест','quest',g.quest||'',{'':'Нет',...Object.fromEntries(Object.entries(data().quests).map(([k,v])=>[k,v.title]))})+condition('Доступность','when',g.when)+'</div><div id="beats">'+g.lines.map(beatForm).join('')+'</div>'+B('＋ Реплика','beat')+'<div id="answers">'+g.options.map(optionForm).join('')+'</div>'+B('＋ Ответ','answer')+'<hr><nav>'+B('Проверить и сохранить','savegroup','go')+(existing?B('Удалить ветку','delete'):'')+'</nav>'
   wireConditions(t)
   t.parentNode.scrollTop=0
  }
@@ -237,7 +258,7 @@ const QuestDesk=(()=>{
  }
  const dialogs=()=>Object.fromEntries(Object.entries(scenes()).filter(([k])=>data().scenario[k]))
  function dialogForm(){
-  right().innerHTML=title('Ответ · '+current().id)+'<div id="dlg">'+F('ID ответа','id','link_'+fresh())+F('Ответ игрока','label','', 'area')+F('Необязательный ','optional',false,'check')+F('Целевой диалог','target','',{'':'Назначьте цель',...dialogs()})+'<details><summary>Промежуточная сцена</summary>'+F('ID новой сцены · пусто для прямой связи','scene')+F('Говорящий','speaker','narrator',role())+F('Текст','text','','area')+F('Кнопка продолжения','forward')+'</details></div>'+B('Проверить и сохранить','savedialog','go')
+  right().innerHTML=title(qt?'Ответ · '+current().id:'Новый ответ')+'<div id="dlg">'+identifier(F('ID ответа','id','link_'+fresh()))+F('Ответ игрока','label','', 'area')+F('Необязательный ','optional',false,'check')+F('Целевой диалог','target','',{'':'Назначьте цель',...dialogs()})+'<details><summary>Промежуточная сцена</summary>'+F('ID новой сцены · пусто для прямой связи','scene')+F('Говорящий','speaker','narrator',role())+F('Текст','text','','area')+F('Кнопка продолжения','forward')+'</details></div>'+B('Проверить и сохранить','savedialog','go')
  }
  function goal(v={}){
   return '<div class="goal card">'+F('Цель','text',v.text)+F('Необязательная ','optional',v.optional,'check')+condition('Выполнена','when',v.when)+B('Убрать цель','delgoal')+'</div>'
@@ -247,14 +268,14 @@ const QuestDesk=(()=>{
   let r=v.journalRule||{}
   return '<details id="qjournal"><summary>Игровой журнал</summary>'+F('Включить по флагам ','enable',!!v.journalRule,'check')+mt('Флаги устанавливаются в ответах веток. После последней обязательной цели применяется условие завершения.')+'<div id="rules">'+condition('Доступность','start',r.start)+condition('Завершение','finish',r.finish)+'</div><div id="goals">'+(r.steps||[]).map(goal).join('')+'</div>'+B('＋ Цель','goal')+'</details>'
  }
- function routeForm(id,b){return '<div class="questRoute card">'+F('ID маршрута','id',id)+F('Название','title',b.title)+F('Цели по строкам','steps',b.steps.join('\n'),'area')+'</div>'}
+ function routeForm(id,b){return '<div class="questRoute card">'+identifier(F('ID маршрута','id',id))+F('Название','title',b.title)+F('Цели по строкам','steps',b.steps.join('\n'),'area')+'</div>'}
  function questForm(v,existing){
   if(v.journalRule?.episode){
    right().innerHTML=title(v.title)+mt(v.description)+(qt?mt('Фазы доступны в QuestMaker_ST'):B('Открыть в Эпизодах','episodequest:'+v.id,'go'));return
   }
   lastForm={v,existing}
   const draft=info.drafts[v.id]||{}
-  right().innerHTML=title(existing?'Карточка квеста':'Новый квест')+'<div id="questForm">'+(existing?mt(v.id):F('ID','id',v.id))+F('Название','title',v.title)+F('Описание','description',v.description,'area')+F('Авторская заметка','notes',info.notes[v.id]||'','area')+'</div>'+journalForm(v)+'<div id="routes">'+Object.entries(v.branches||{}).map(([k,r])=>routeForm(k,r)).join('')+'</div>'+B('＋ Маршрут','addroute')+(v.secretEnding?card(h(v.secretEnding.title)+mt(v.secretEnding.requires)):'')+'<details id="plan"><summary>Сценарный план · черновик</summary><p class="warn">Требуется реализация в игровом движке. Эти поля не меняют игровые события.</p>'+Object.entries({start:'Эпизод и сцена старта',goals:'Обязательные этапы',optional:'Дополнительные цели',locks:'Исключающие пути',flags:'Флаги начала, этапов, завершения',requires:'Условия доступности и завершения',items:'Предметы и расходы',npc:'NPC, отношения и диалоги',after:'Бои и события после завершения'}).map(([k,l])=>F(l,k,draft[k]||'','area')).join('')+'</details>'+mt('Штатные маршруты исполняются обработчиками проекта. Для новых квестов настройте условия журнала. Новые маршруты без привязки к событиям остаются описаниями.')+'<nav>'+B('Проверить и сохранить','savequest','go')+'</nav>'
+  right().innerHTML=title(existing?'Карточка квеста':'Новый квест')+'<div id="questForm">'+identifier((existing?mt(v.id):F('ID','id',v.id)))+F('Название','title',v.title)+F('Описание','description',v.description,'area')+F('Авторская заметка','notes',info.notes[v.id]||'','area')+'</div>'+journalForm(v)+'<div id="routes">'+Object.entries(v.branches||{}).map(([k,r])=>routeForm(k,r)).join('')+'</div>'+B('＋ Маршрут','addroute')+(v.secretEnding?card(h(v.secretEnding.title)+mt(v.secretEnding.requires)):'')+'<details id="plan"><summary>Сценарный план · черновик</summary><p class="warn">Требуется реализация в игровом движке. Эти поля не меняют игровые события.</p>'+Object.entries({start:'Эпизод и сцена старта',goals:'Обязательные этапы',optional:'Дополнительные цели',locks:'Исключающие пути',flags:'Флаги начала, этапов, завершения',requires:'Условия доступности и завершения',items:'Предметы и расходы',npc:'NPC, отношения и диалоги',after:'Бои и события после завершения'}).map(([k,l])=>F(l,k,draft[k]||'','area')).join('')+'</details>'+mt('Штатные маршруты исполняются обработчиками проекта. Для новых квестов настройте условия журнала. Новые маршруты без привязки к событиям остаются описаниями.')+'<nav>'+B('Проверить и сохранить','savequest','go')+'</nav>'
   wireConditions(right());right().parentNode.scrollTop=0
  }
  function questOps(){
@@ -367,7 +388,7 @@ const QuestDesk=(()=>{
  }
  function receipt(){
   let done=phase===6
-  rail().innerHTML=title(done?'Записано':phase===4?'Предпросмотр':'Подтверждение')+card(ops.length+' операций\n'+pending.diff.length+' изменений')+ops.map(a=>mt(a.id+' → '+(a.scene||a.type))).join('')+B('Скачать diff','diff')
+  rail().innerHTML=title(done?'Записано':phase===4?'Предпросмотр':'Подтверждение')+card(ops.length+' операций\n'+pending.diff.length+' изменений')+ops.map(a=>mt(a.type==='episodes'?'Изменено полей · '+a.changes.length:a.id+' → '+(a.scene||a.type))).join('')+B('Скачать diff','diff')
   main().innerHTML='<div class="pad">'+(lastAction==='doc'?title('Видимый текст')+ops.filter(a=>!['draft','checkpoint'].includes(a.mode)).map(a=>card(h(a.text.replaceAll('|','\n')))).join(''):'')+title(done?'Фактические изменения':'Изменения проекта')+printDiff(pending.diff)+'</div>'
   right().innerHTML=title('Диагностика')+(pending.issues?.length?'<pre>'+h(str(pending.issues))+'</pre>':card('Блокирующих ошибок нет'))+(done?card('Копия · '+h(pending.backup))+B('К проекту','finish','go')+B('Отменить запись','undo'):phase===4?B('К подтверждению','confirm','go'):F('Согласовано. Создать ZIP и записать изменения ','ok',false,'check')+B('Применить','commit','go'))+'<p>Для Godot после записи потребуется новая генерация проекта.</p>'
   foot().innerHTML=done?mt('Сохранено. Проверьте проект и сохраните резервную копию.'):B('Назад','back')+mt('До применения открытые файлы не изменяются.')
@@ -388,9 +409,36 @@ const QuestDesk=(()=>{
    doc=oldDoc;lastAction=k==='commit'?action:'form';pending=result;setPhase(6)
   }finally{busy=false}
  }
- function editFocus(){el('input,textarea,select',right())?.focus()}
- function allow(){return !dirtyQ||confirm('Оставить несохранённую форму?')}
+ function editFocus(){
+  const fields=els('input,textarea,select',right())
+  const field=qt?fields[0]:fields.find(e=>e.getClientRects().length)
+  field?.focus()
+ }
+ function allow(){
+  if(dirtyQ&&!confirm('Оставить несохранённую форму?'))return false
+  if(!qt){SpeechDesk.reset();dirtyQ=externalDirty=false;flag()}
+  return true
+ }
  async function act(k,b){
+  if(!qt&&!phase){
+   if(k==='wbInfo')return report('Дополнительно',{поле:current().path,связи:info.issues,диагностика:R.issues})
+   if(k==='wbSave'){
+    if(SpeechDesk.count)return preview(SpeechDesk.job())
+    const t=el('#dlg')?'savedialog':el('#baseForm')?'savegroup':el('#questForm')?'savequest':''
+    return t?act(t):banner('Изменений нет')
+   }
+   if((k==='undo'||k==='redo')&&SpeechDesk.historyActive){
+    SpeechDesk.history(k==='redo');draw();return
+   }
+   if(k==='validate'&&SpeechDesk.count){
+    const res=await api('qmPreview',{...auth(),ops:SpeechDesk.job()})
+    return banner(res.issues.length?str(res.issues):'Черновик прошёл проверку.')
+   }
+   if(['flags','dialog','delete'].includes(k)&&SpeechDesk.count)return banner('Сначала сохраните или отмените правки реплик.')
+   if((k==='dialog'||k==='newgroup'||k==='newquest')&&getComputedStyle(box).getPropertyValue('--ins').trim()==='0px')resize('ins',320)
+   if(['savegroup','savequest','savedialog'].includes(k)&&SpeechDesk.count)return banner('Сначала сохраните изменённые реплики через верхнее меню.')
+  }
+  if(!qt&&!phase&&SpeechDesk.count&&['goal','delgoal','addroute','addbeat','addanswer','or','and','drop','delete'].includes(k))return banner('Сначала завершите изменения реплик.')
   if(k.startsWith('episodequest:')&&!qt&&allow())return Episodes46.open('q:'+k.slice(13))
   if(k.startsWith('fields:')&&!qt&&allow()){
    const [,pos,id]=k.split(':')
@@ -398,13 +446,13 @@ const QuestDesk=(()=>{
    document.getElementById('option'+pos)?.scrollIntoView({block:'start'})
    return
   }
-  if(k==='episodes'&&!qt&&allow())return Episodes46.open(current()?.ep?'e:'+current().ep:null)
+  if(k==='episodes'&&!qt&&allow())return Episodes46.open(current()?.kind==='Диалог'?'d:'+current().id:current()?.kind==='Квест'?'q:'+current().id:current()?.ep?'e:'+current().ep:null)
   if(busy)return
   banner('')
   let parts=k.split(':'),a=parts[0],x=parts.slice(1).join(':')
   if(['exit','cancel','sel','mode','newquest','newgroup','import','undo','redo'].includes(a)&&!(phase===3&&['undo','redo'].includes(a))&&!allow())return
   if(a==='exit')return $('modal').close()
-  if(a==='sel'){sel=x;tree();draw();return}
+  if(a==='sel'){sel=x;tree();if(qt)draw();else paint();return}
   if(a==='mode'){mode=x;paint();return}
   if(a==='left'||a==='right'||a==='bottom'){
    let n={left:'side',right:'ins',bottom:'bottom'}[a];resize(n,parseFloat(getComputedStyle(box).getPropertyValue('--'+n))?0:({side:238,ins:336,bottom:95})[n]);saveLayout();return
@@ -418,7 +466,7 @@ const QuestDesk=(()=>{
    if(a==='validate'){const r=await api('qmPreview',{...auth(),ops:el('#baseForm')?[groupOp()]:el('#questForm')?questOps():[]});banner(r.issues.length?str(r.issues):'Граф прошёл проверку · '+groups().length+' групп. ST-LOCKED сохраняется.');return}
    main().innerHTML='<div class="pad">'+title('Словарь флагов')+Object.entries(info.flags).map(([k,v])=>card('<b>'+h(k)+'</b>'+mt('Запись · '+v.write.join(', '))+mt('Чтение · '+v.read.join(', ')))).join('')+'</div>';return
   }
-  if(a==='dialog')return dialogForm()
+  if(a==='dialog'){if(!qt&&dirtyQ&&!allow())return;return dialogForm()}
   if(a==='savedialog')return preview([{type:'dialog',parent:current().id,...vals(el('#dlg'))}])
   if(a==='goal'){el('#goals').insertAdjacentHTML('beforeend',goal());wireConditions(right());dirtyQ=true;return}
   if(a==='delgoal'){b.closest('.goal').remove();dirtyQ=true;return}
@@ -454,6 +502,7 @@ const QuestDesk=(()=>{
   }
   if(a==='import'){if(qt&&dirty())throw Error('Сначала сохраните изменения SancrText.');doc=null;setPhase(1);el('#qfile').click();return}
   if(a==='cancel'||a==='finish'){
+   if(!qt&&a==='cancel'&&ops[0]?.type==='episodes'&&phase>=4&&phase<6)return setPhase(0)
    if(!qt)externalDirty=false
    dirtyQ=false;doc=null;pending=null
    if(qt&&a==='finish'){ $('modal').close();return }
@@ -486,6 +535,7 @@ const QuestDesk=(()=>{
   if(a==='confirm')return setPhase(5)
   if(a==='back'){
    if(phase===5)return setPhase(4)
+   if(!qt&&ops[0]?.type==='episodes')return setPhase(0)
    if(lastAction==='doc')return setPhase(3)
    setPhase(0)
    if(ops[0].type==='group'&&!ops[0].delete)groupForm(ops[0].value,ops[0].existing)
@@ -502,6 +552,8 @@ const QuestDesk=(()=>{
  window.addEventListener('keydown',e=>{
   if(!box?.isConnected||qt&&!$('modal').open||!qt&&$('modal').open)return
   const editing=e.target.matches('input,textarea,select,[contenteditable=true]')
+  if(!qt&&!phase&&e.ctrlKey&&e.code==='KeyS'){e.stopImmediatePropagation();e.preventDefault();act('wbSave').catch(e=>banner(e.message));return}
+  if(!qt&&!phase&&e.key==='F2'&&e.target.closest('#qworld .qnode'))return
   if(editing){if(e.ctrlKey&&['KeyS','Enter','KeyZ','KeyY'].includes(e.code))e.stopImmediatePropagation();return}
   if(phase&&phase!==3&&e.ctrlKey&&['KeyZ','KeyY'].includes(e.code)){e.preventDefault();e.stopImmediatePropagation();return}
   if(!phase&&e.target.closest('#qtree,#qworld')&&['ArrowDown','ArrowUp','ArrowLeft','ArrowRight'].includes(e.key)){
@@ -512,6 +564,7 @@ const QuestDesk=(()=>{
   let k=e.ctrlKey?({KeyS:phase===3?'preview':!phase?(el('#questForm')?'savequest':el('#baseForm')?'savegroup':'validate'):null,KeyZ:'undo',KeyY:'redo',KeyF:'find',Enter:phase===5?'commit':phase===3?'preview':null})[e.code]:({F2:'rename',Delete:!phase?'delete':null,Enter:e.target.tagName!=='BUTTON'?'rename':null})[e.code]
   if(!k)return
   e.stopImmediatePropagation();e.preventDefault()
+  if(k==='find'&&!qt&&!phase&&el('.qrail').clientWidth<30)resize('side',241)
   if(k==='find')el('#qfind,#qsearch')?.focus()
   else if(k==='rename')editFocus()
   else act(k).catch(e=>banner(e.message))

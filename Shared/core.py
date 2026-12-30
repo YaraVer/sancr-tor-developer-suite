@@ -385,7 +385,9 @@ def apply(p,q,app=None):
   if 'maps' in q:
    require('maps' in allowed,'Запись карт недоступна')
    if app=='HTMLRed':domains.geo(d['maps'],q['maps'])
-   safe=mapguard.merge(d['maps'],q['maps'])
+   prior_maps=d['maps']
+   safe=mapguard.merge(prior_maps,q['maps'])
+   if app=='MapEditor':domains.added_passages(d,safe)
    for mid,row in safe.items():
     if not mapguard.same(row,d['maps'].get(mid)):domains.metadata(row,d['maps'].get(mid,{}),assets,{v['id'] for v in d['items']['items']})
    for mid in d['maps'].keys()-safe.keys():
@@ -396,7 +398,8 @@ def apply(p,q,app=None):
   if q.get('routes') or q.get('parents'):
    import episode_tree as tree
    require('maps' in allowed and tree.enabled(p) and app=='MapEditor','Нужен адаптер дерева MapEditor')
-   if q.get('parents'):require('maps' in changed,'Родитель только для новой карты')
+   if q.get('parents'):
+    require(all(type(v)==dict for v in q['parents'].values()) or 'maps' in changed,'Родитель только для новой карты')
    if q.get('routes'):
     domains.doors(d,q['routes'])
     changed.add('transitions')
@@ -423,12 +426,14 @@ def apply(p,q,app=None):
    fn='data/'+k+'.json'
    if d[k]!=load(p/fn):files[fn]=mapguard.encode_native((p/fn).read_bytes(),d[k],sources=q.get('nativeSources')) if k=='maps' else enc(d[k])
   import episode_tree as tree
-  if tree.enabled(p) and changed.intersection(set(tree.OUT)|{'quests'}):
+  if tree.enabled(p) and (changed.intersection(set(tree.OUT)|{'quests'}) or q.get('parents')):
    derived=tree.sync(p,d,changed,q.get('parents'))
    for path,content in derived.items():
     if path.endswith('/map.json') and content and 'maps' in changed:
      mid=json.loads(content)['id']
-     content=mapguard.encode_native((p/'data/maps.json').read_bytes(),d['maps'],mid,sources=q.get('nativeSources'))
+     # A tree move can change just the path. Keep the exact source bytes from sync.
+     if not q.get('parents') or not mapguard.same(prior_maps.get(mid),d['maps'][mid]):
+      content=mapguard.encode_native((p/'data/maps.json').read_bytes(),d['maps'],mid,sources=q.get('nativeSources'))
     if path not in files:files[path]=content
   if 'maps' in changed:
    map_snapshot(p,q.get('mapId'),d['maps'])

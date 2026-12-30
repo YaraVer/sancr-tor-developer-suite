@@ -333,6 +333,50 @@ def delta(p,before,after,flat):
   f='data/'+k+'.json'
   if not (p/f).exists() or read(p/f)!=v:files[f]=enc(v)
  return files
+def edit_locations(d,b,parents):
+ """MapEditor draft. Strings are CP48 new maps. Existing nodes always use the episode command."""
+ from episode_work import editbook
+ def command(k,field,v):
+  path=['book','locations',identity(k)]
+  if field:path.append(field)
+  cmd=dict(p=path,v=v,a='set' if field else 'container')
+  need(editbook(dict(d,book=b),cmd,'/'.join(path)),k+' · неизвестная команда')
+ pending={};edits={}
+ for k,v in parents.items():
+  identity(k)
+  if isinstance(v,str):
+   need(k not in b['locations'] and k in d['maps'],k+' · ожидается новая карта')
+   pending[k]=identity(v)
+  else:
+   need(type(v)==dict and v,k+' · пустая правка')
+   if 'create' in v:
+    need(set(v)=={'create','title'} and k not in b['locations'] and k not in d['maps'],k+' · занятый ID')
+    pending[k]=identity(v['create'])
+   else:
+    need(k in b['locations'] and set(v)<={'parentId','title'},k+' · локация')
+    edits[k]=v
+ # A new room can belong to a group created in the same unsaved draft.
+ while pending:
+  ready=[k for k,parent in pending.items() if parent in b['locations']]
+  need(ready,'Цикл или отсутствующий родитель · '+', '.join(pending))
+  for k in ready:
+   parent=pending.pop(k)
+   if k in d['maps']:
+    b['owners'][k]=b['owners'][parent]
+    b['locations'][k]=location(k,d['maps'][k]['title'],parent,True)
+   else:command(k,None,dict(title=parents[k]['title'],parent=parent))
+ for k,v in edits.items():
+  if 'parentId' in v:
+   parent=identity(v['parentId'])
+   need(parent in b['locations'],k+' · отсутствует родитель '+parent)
+   need(b['owners'][parent]==b['owners'][k],k+' · перенос в другой эпизод запрещён')
+   command(k,'parentId',parent)
+  if 'title' in v:
+   need(k not in d['maps'] or d['maps'][k]['title']==v['title'],k+' · проверьте название карты')
+   command(k,'title',v['title'])
+ for k in b['locations']:locpath(b,k)
+ need(len(set(k.casefold() for k in b['locations']))==len(b['locations']),'Совпадают ID с разным регистром')
+
 def sync(p,d,changed,parents=None):
  old=sources(p);check_cache(p,old)
  data,b=load(old,True);combined={**d,**data}
@@ -350,10 +394,7 @@ def sync(p,d,changed,parents=None):
    loc=b['locations'][mid]
    need(loc==location(mid,oldmap['title'],loc['parentId'],True),mid+' · есть данные локации')
    del b['locations'][mid];del b['owners'][mid]
- for mid,parent in (parents or {}).items():
-  need(mid not in b['locations'] and mid in d['maps'] and parent in b['locations'],mid+' · родитель')
-  b['owners'][mid]=b['owners'][parent]
-  b['locations'][mid]=location(mid,d['maps'][mid]['title'],parent,True)
+ if parents:edit_locations(combined,b,parents)
  if 'transitions' in changed:
   by={(x['sourceMapId'],x['trigger']):x for x in b['transitions'].values()}
   for src,ts in d['transitions'].items():
@@ -368,7 +409,15 @@ def sync(p,d,changed,parents=None):
  if 'interactions' in changed:
   for a in b['interactions'].values():a['interaction']=d['interactions'][a['mapId']][a['objectId']]
  src=render(combined,b,old);flat=project(p,src,d)
- return delta(p,old,src,flat)
+ files=delta(p,old,src,flat)
+ if parents:
+  # Moving an untouched map must not round unknown numbers or change its formatting.
+  prior={v['id']:name for name,v in old.items() if name.endswith('/map.json')}
+  for name,v in src.items():
+   if name.endswith('/map.json') and BASE+name in files:
+    origin=prior.get(v['id'])
+    if origin and old[origin]==v:files[BASE+name]=(p/BASE/origin).read_bytes()
+ return files
 def build(p):
  files=sources(p);check_cache(p,files)
  data=project(p,files,{k:read(p/'data'/(k+'.json')) for k in ('quests','items','characters')})

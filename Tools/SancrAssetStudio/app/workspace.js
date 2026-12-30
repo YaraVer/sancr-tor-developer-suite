@@ -177,7 +177,7 @@ function wheelScale(e){
 }
 function stopPlayback(){
  clearTimeout(timer);timer=0
- if($('playBtn'))$('playBtn').textContent='▶ Пуск'
+ if($('playBtn'))$('playBtn').textContent='Пуск'
 }
 function mode(next,run=false){
  stopPlayback()
@@ -197,7 +197,7 @@ function toggleFocus(){
 function focusStyle(){
  document.body.classList.toggle('immersive',focusMode)
  $('fastTool').value=$('tool').value;$('fastColor').value=$('color').value
- $('fullBtn').textContent=focusMode?'↙ Выйти  Esc':'⛶  Экран'
+ $('fullBtn').textContent=focusMode?'↙ Выйти  Esc':'Экран'
  requestAnimationFrame(()=>{setLayout();resizeViewport()})
 }
 function bindViewport(on){
@@ -283,7 +283,7 @@ function updateStrip(){
 }
 function frameUpdate(el){
  const k=el.id.slice(2),v=+el.value,f={...frames[pos],[k]:v}
- if(!Number.isFinite(v)||!el.value||!['w','h','x','y','dir','ms'].every(key=>Number.isInteger(f[key]))||f.w<=0||f.h<=0||f.x<0||f.y<0||f.x+f.w>layers[0].c.width||f.y+f.h>layers[0].c.height||f.ms<10||f.ms>8192||f.dir<0||f.dir>15){
+ if(!Number.isFinite(v)||!el.value||!ArtDesk.validFrame(f)){
   el.value=frames[pos][k];say('Проверьте границы кадра, ракурс и время.',true);return
  }
  stash(false);frames[pos]=f;frameDirty=true;timeline()
@@ -302,7 +302,7 @@ function installStudio(){
  $('board').insertAdjacentHTML('beforeend','<canvas id="onionView"></canvas>')
  transport.id='transport';ops.id='clipOps'
  transport.children[1].id='playBtn'
- $('playBtn').textContent='▶ Пуск'
+ $('playBtn').textContent='Пуск'
  transport.insertAdjacentHTML('beforeend','<select title="Фильтр направлений для воспроизведения" id="directionFilter" hidden></select>')
  $('directionFilter').onchange=()=>{rangeDir=$('directionFilter').value;if(rangeDir!=='')pos=frames.findIndex(f=>String(f.dir)===rangeDir);timeline()}
  const chosen=[...bar.querySelectorAll('label,#bg')]
@@ -405,6 +405,6 @@ function runAnimation(){
   stepFrame(dir)
   timer=setTimeout(tick,Math.max(12,frames[pos].ms/+$('speed').value))
  }
- $('playBtn').textContent='Ⅱ Пауза'
+ $('playBtn').textContent='Пауза'
  timer=setTimeout(tick,Math.max(12,frames[pos].ms/+$('speed').value))
 }

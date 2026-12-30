@@ -94,6 +94,21 @@ def captions(d,q):
    row[k]=v
 
 
+def check_passage(data,source,key):
+ event=data['interactions'].get(source,{}).get(key)
+ action=event.get('action') if isinstance(event,dict) else None
+ route=data['transitions'].get(source,{}).get(key,{})
+ check((event is None or action=='transition') and not route.get('action'),
+       source+'/'+key+' · переход может заменить сюжетное действие '+str(action or route.get('action') or 'неизвестного типа'))
+
+def added_passages(data,maps):
+ for mid,row in maps.items():
+  before=data['maps'].get(mid,{}).get('editorMeta',{})
+  after=row.get('editorMeta',{})
+  if not mapguard.owned(after):continue
+  for key in after.get('passages',[]):
+   if key not in before.get('passages',[]):check_passage(data,mid,key)
+
 def doors(data,changes):
  """Allow edits only to explicit door properties. Preserve script conditions and opaque fields."""
  import hashlib
@@ -102,6 +117,7 @@ def doors(data,changes):
   for key,r in rows.items():
    path=source+'/'+key
    check(ident(key) and any(o.get('id')==key for o in m['objects']),path+' · нет объекта перехода')
+   check_passage(data,source,key)
    t=data['transitions'].setdefault(source,{}).setdefault(key,dict(source=source,trigger=key))
    check(not t.get('action') and set(r)=={'closed','map','spawn','lock'} and type(r['closed']) is bool,path)
    target=data['maps'][r['map']]

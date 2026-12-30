@@ -1,6 +1,6 @@
 'use strict'
 editor='maps'
-let mid='charles_room',group='objects',idx=-1,grid=true,numbers=false,collisions=false,placing='',mode='select',tab='tree',cat='objects',lib='',filter='',hiddenRows=new Set(),cameraView,drag,brush=1,tileKey='atlas/terrain0.webp',addSide='l',newKind='object',lastCell=[0,0]
+let mid='charles_room',group='objects',idx=-1,grid=false,numbers=false,collisions=false,placing='',mode='select',tab='tree',cat='objects',lib='',filter='',hiddenRows=new Set(),cameraView,drag,brush=1,tileKey='atlas/terrain0.webp',addSide='l',newKind='object',lastCell=[0,0]
 const maps=()=>P.maps||state.data.maps,room=()=>maps()[mid],hasMeta=m=>m.editorMeta?.schema==='sancr.location'&&m.editorMeta.version===1
 function meta(m=room(),write=false){
  if(hasMeta(m))return m.editorMeta
@@ -54,7 +54,7 @@ function rows(g,m=room()){
   const cid=o.characterId||o.actorId||(R.scenery?.actors?.[o.id]?o.id:'')
   return cid?{...o,cid,asset:'@'+cid,width:o.width||80}:o
  })
- if(g==='floor')return [{title:m.style+' · '+Object.keys(meta(m).floor||{}).length+' клеток'}]
+ if(g==='floor')return [{title:'Покрытие · '+Object.keys(meta(m).floor||{}).length+' клеток'}]
  return m[g]||meta(m)[g]||[]
 }
 const sel=()=>rows(group)[idx],visible=(g,i)=>!hiddenRows.has(g+':'+i)
@@ -85,7 +85,8 @@ function at(x,y,z=0,depth=0){
 const visual=a=>!a?'':a.startsWith('@')?actorInfo(a)?.path||'':/^(studio|atlas|props|objects|characters)\//.test(a)?a:a.startsWith('#')?'atlas/'+a.slice(1)+'.png':a==='reagents34'?'props/dungeon/flasks_3_1.png':(state.assets['atlas/room/'+a+'.png']?'atlas/room/':'props/room/')+a+'.png'
 const src=k=>P.images?.[k]||asset(state.data.studio.images?.[k]||k)
 const terrain=m=>['crypt','cellar','hall'].includes(m.style)?1:m.style==='winter'?3:0
-const pinLabel=o=>o.label||o.title||o.id||o.asset||'Коллизия'
+const names49={bed:'Кровать',bedside_cabinet:'Прикроватная тумба',shutter_window:'Окно со ставнями',floor_candlestick:'Напольный подсвечник',wardrobe:'Шкаф',bookshelf:'Книжная полка',chair:'Стул',inn_chair:'Стул',washstand:'Умывальник',room_rug:'Ковёр',room_chest:'Сундук',barrel:'Бочка',crate:'Ящик',writing_desk:'Письменный стол',wall_sconce:'Бра',wall_banner:'Знамя',wooden_door:'Деревянная дверь',beer_cart:'Телега с пивом',stairwell:'Лестница',stone_flight:'Каменная лестница',oak_flight:'Дубовая лестница',reagents34:'Реактивы'}
+const pinLabel=o=>[o.label,o.title,actorInfo(o.asset)?.name,names49[o.asset]].find(t=>/[а-яё]/i.test(t))||o.label||o.title||o.id||o.asset||'Коллизия'
 // Static projection of actual Stage records, independent of the runtime.
 const bedInfo=o=>o?.asset==='bed'?R.scenery?.beds[mid+'/'+o.id]:null
 const actorInfo=a=>a?.startsWith('@')?R.scenery?.actors[a.slice(1)]:null
@@ -99,7 +100,7 @@ function togglePart(key,part){
 function parts(o){
  const info=bedInfo(o)
  if(!info)return ''
- return '<div class="component">'+(info.cid==='celestina'?'<label><input id="restPose" type="checkbox" '+(posePreview?'checked':'')+' onchange="posePreview=this.checked;panel();draw()"> После пролога</label>':'')+info.layers.map((k,i)=>`<button data-part-toggle="${i}" onclick="togglePart('${o.id}',${i})" title="${h(k)}">${partVisible(o.id,i)?'◉':'○'}　${h(['Кровать',state.data.characters[info.cid].name+' · лёжа','Покрывало'][i])}</button>`).join('')+'<small>Один ID · '+h(o.id)+' · слои связаны</small></div>'
+ return '<div class="component">'+(info.cid==='celestina'?'<label><input id="restPose" type="checkbox" '+(posePreview?'checked':'')+' onchange="posePreview=this.checked;panel();draw()"> После пролога</label>':'')+info.layers.map((k,i)=>`<button data-part-toggle="${i}" onclick="togglePart('${o.id}',${i})" title="${h(k)}">${partVisible(o.id,i)?'◉':'○'}　${h(['Кровать',state.data.characters[info.cid].name+' · лёжа','Покрывало'][i])}</button>`).join('')+'<small>Слои связаны</small></div>'
 }
 function composite(o,info){
  const [bed,body,quilt]=info.layers,who=info.cid
@@ -241,7 +242,7 @@ function draw(){
  if(guide48.labels||guide48.anchors)for(let g of ['objects','walls','hero','spawns','planningMarkers'])rows(g).forEach((o,i)=>{
   if(!visible(g,i)||g==='objects'&&!o.asset&&m.walls.some(t=>t.id===o.id))return
   let x=o.x??(o.side==='r'?o.n:-.5),y=o.y??(o.side==='l'?o.n:-.5)
-  html+=`<span class="anchor48" style="${at(x,y,o.z||0,16000)}">${guide48.anchors?'⊕':''}${guide48.labels?'<em>'+h(o.id||pinLabel(o))+'</em>':''}</span>`
+  html+=`<span class="anchor48" style="${at(x,y,o.z||0,16000)}">${guide48.anchors?'⊕':''}${guide48.labels?'<em>'+h(pinLabel(o))+'</em>':''}</span>`
  })
  $('plane').classList.toggle('all48',guide48.frames)
  $('plane').innerHTML=html+battleFigures()+'<div class="guide" id="guide" hidden></div>'
@@ -257,7 +258,7 @@ function choose(g,i){
  }
  group=g;idx=i;mode='select';placing='';tab='tree';draw();if($('right').hidden)foldPanel('right');panel();toolsActive()}
 function changeMode(k){mode=k;placing='';toolsActive();if(['lock','unlock'].includes(k)){collisions=true;$('coll').classList.add('active');draw()}}
-function toolsActive(){document.querySelectorAll('[data-mode]').forEach(n=>n.classList.toggle('active',n.dataset.mode===mode));say(({select:'Выберите объект · тяните за рамку для изменения размера',place:'Поставьте на карту · '+placing,brush:'Кисть · '+tileKey,spawn:'Укажите клетку старта',note:'Укажите место пометки',lock:'Заблокировать свободные клетки',unlock:'Снять нарисованную блокировку'})[mode]||'Укажите клетку')}
+function toolsActive(){document.querySelectorAll('[data-mode]').forEach(n=>n.classList.toggle('active',n.dataset.mode===mode));say(({select:'Выберите объект · тяните за рамку для изменения размера',place:'Поставьте на карту · '+pinLabel({asset:placing}),brush:'Выберите клетки для рисования',spawn:'Укажите клетку старта',note:'Укажите место пометки',lock:'Заблокировать свободные клетки',unlock:'Снять нарисованную блокировку'})[mode]||'Укажите клетку')}
 function brushAction(x,y){
  if(mode==='drop'){tileKey=meta().floor?.[x+','+y]||'atlas/terrain'+terrain(room())+'.webp';changeMode('brush');return}
  if(!['fill','brush','erase','lock','unlock'].includes(mode))return
@@ -288,7 +289,7 @@ function interact(){
  v.onpointerdown=e=>{
   if(e.button!==0||locked())return
   const [x,y]=coord(e),target=e.target.closest('[data-g]'),edge=e.target.dataset.edge
-  if(picking)return back48(x,y)
+  if(picking)return resumePick(x,y)
   if(e.altKey&&inMap(x,y)){update(m=>{m.spawn.splice(0,2,x,y)});return}
   if(mode==='select'&&target){
    let rect=target.getBoundingClientRect(),ar=target.offsetHeight
@@ -321,43 +322,68 @@ function interact(){
   const px=n=>Math.max(1,Math.min(2048,Math.round(n)))
   update((m,o)=>{if(w!==d.w)o.width=px(w);if(e.shiftKey&&!o.height)return;if(ht!==d.h)o.height=px(ht)})
  }
- v.oncontextmenu=e=>{e.preventDefault();let n=e.target.closest('[data-g]');if(n){choose(n.dataset.g,+n.dataset.i);context()}else if(inMap(...coord(e)))noteEditor(...coord(e))}
+ v.oncontextmenu=e=>{e.preventDefault();if(picking)return;let n=e.target.closest('[data-g]');if(n){choose(n.dataset.g,+n.dataset.i);context()}else if(inMap(...coord(e)))noteEditor(...coord(e))}
 }
 function chooseRoom(k){
+ if(!Object.hasOwn(maps(),k))return
  mid=k;idx=-1;group='objects';tab='tree';hiddenRows.clear();filter='';mode='select';placing='';drag=null;refreshMap();cameraView.fit()
 }
 function refreshMap(){
- if(!room())mid=Object.keys(maps())[0]
- $('mapList').innerHTML=Object.entries(maps()).map(([k,v])=>`<option value="${h(k)}" ${k===mid?'selected':''}>${h(v.title||k)}</option>`).join('')
- $('caption').textContent=room().title+'   ·   '+room().w+' × '+room().h
- $('saveMap').disabled=locked();$('compat').textContent=locked()?'Только чтение':'Native · '+R.manifest.projectVersion
- $('saveMap').textContent=dirty()?'Сохранить •':'Сохранить ▾'
+ if(!room()){mid=Object.keys(maps())[0];group='objects';idx=-1}
+ $('mapList').textContent=(room().title||mid)
+ $('caption').textContent=room().title+' · '+room().w+' × '+room().h
+ $('saveMap').disabled=locked()
+ $('objProps').disabled=!sel()
+ $('undo49').disabled=!undo.length;$('redo49').disabled=!redo.length
+ $('saveMap').textContent=locked()?'Только чтение':dirty()?'Сохранить • ▾':'Сохранить ▾'
  panel();draw();if(cameraView?.auto)cameraView.fit()
- $('logPane').textContent='История · '+undo.length+' действий　'+(P.maps?diff(state.data.maps,P.maps,'/maps').map(s=>s.split('\\n')[0]).join('   '):'')
+ $('logPane').textContent='История · '+undo.length+' действий　'+'\n'+[...diff(state.data.maps,maps(),'/maps'),...diff({},P.parents||{},'/locations'),...diff({},P.routes||{},'/transitions')].join('\n')
+
 }
 function panel(){
- const md=meta(),o=sel(),selArt=o&&['objects','walls'].includes(group)
- $('right').innerHTML=`<div class="headrow"><button onclick="switchTab('tree')" class="${tab==='tree'?'active':''}">Локация (объекты)</button><button onclick="switchTab('lib')" class="${tab==='lib'?'active':''}" title="Библиотека">▦</button><button onclick="foldPanel('right')" aria-label="Закрыть панель">×</button></div>`
+ const adv=$('more49')?.open, scroll=$('right').scrollTop
+ $('objProps').disabled=!sel()
+ $('right').innerHTML=`<div class="headrow"><button onclick="switchTab('tree')" class="${tab==='tree'?'active':''}">Локация (объекты)</button><button onclick="foldPanel('right')" aria-label="Закрыть панель">×</button></div>`
  if(tab==='lib'){
   $('right').innerHTML+=`<b>Библиотека</b><input class="full" placeholder="Имя или путь" id="libSearch" value="${h(lib)}"><div id="lib" class="thumbs"></div>`
   $('libSearch').oninput=e=>{lib=e.target.value;library()};library();return
  }
- $('right').innerHTML+=`<section id="selected">${o?'<b>'+h(pinLabel(o))+'</b>':''}
- ${o?'<nav><button onclick="properties()">Свойства</button>'+(group==='objects'&&o.asset?'<button onclick="contents()">Содержимое</button>':'')+'<button onclick="context()">•••</button></nav>':''}</section>
- <input id="treeFilter" placeholder="Найти в локации" value="${h(filter)}" oninput="filter=this.value;tree()"><div id="tree"></div>`
- tree();if(o)inspect48(o)
+ $('right').innerHTML+=`<div id="tree"></div><details id="more49" ${adv||filter?'open':''}><summary>Дополнительно</summary>
+ <input id="treeFilter" placeholder="Найти в локации" value="${h(filter)}" oninput="filter=this.value;tree()">
+ ${isBattle()?'':`<label><input id="stagePose" type="checkbox" ${posePreview?'checked':''} onchange="posePreview=this.checked;panel();draw()"> После отдыха Селестины</label>`}
+ ${sel()?'<pre>'+h(str(rawRows(group,room())[idx]))+'</pre>':''}</details>`
+ tree();$('right').scrollTop=scroll
 }
 function switchTab(t){if($('right').hidden)foldPanel('right');tab=t;panel()}
+let expanded={objects:true}
 function tree(){
- let html=spawnNotes()+(!isBattle()?'<label><input id="stagePose" type="checkbox" '+(posePreview?'checked':'')+' onchange="posePreview=this.checked;panel();draw()"> После отдыха Селестины</label>':'')
+ let html=spawnNotes()
  for(let [g,name] of Object.entries({floor:'Пол',walls:'Стены',objects:'Объекты',hero:'Старт',spawns:'Точки появления',planningMarkers:'Пометки'})){
-  let entries=rows(g).map((o,i)=>[o,i]).filter(([o])=>(str(o)+' '+str(bedInfo(o))+' '+(actorInfo(o.asset)?.name||'')).toLowerCase().includes(filter.toLowerCase()))
-  let list=entries.map(([o,i])=>`<div class="treeRow" data-row="${g}:${i}"><button title="Видимость" onclick="toggleRow('${g}',${i})">${visible(g,i)?'◉':'○'}</button><button title="${h(o.id||o.asset)}" class="${group===g&&idx===i?'active':''}" onclick="choose('${g}',${i})" oncontextmenu="event.preventDefault();choose('${g}',${i});context()">${meta().passages?.includes(o.id)||state.data.transitions?.[mid]?.[o.id]?'↗ ':''}${h(pinLabel(o))}</button></div>${bedInfo(o)&&group===g&&idx===i?parts(o):''}`).join('')
-  html+=`<details ${g!=='walls'||group===g||filter?'open':''}><summary>${name} · ${entries.length}</summary>${list}</details>`
+  let entries=rows(g).map((o,i)=>[o,i]).filter(([o])=>(pinLabel(o)+' '+str(o)+' '+str(bedInfo(o))+' '+(actorInfo(o.asset)?.name||'')).toLowerCase().includes(filter.toLowerCase()))
+  let list=entries.map(([o,i])=>{
+   const active=group===g&&idx===i
+   const can=!['hero','floor'].includes(g)
+   const linked=g==='objects'&&!o.asset&&o.id&&room().walls.some(w=>w.id===o.id)
+   const seen=linked?visible('walls',room().walls.findIndex(w=>w.id===o.id)):visible(g,i)
+   return `<div class="treeRow" data-row="${g}:${i}" oncontextmenu="event.preventDefault();choose('${g}',${i});context()">
+    <button title="Видимость" onclick="toggleRow('${g}',${i})">${seen?'◉':'○'}</button>
+    <button title="${h(pinLabel(o))}" class="entry ${active?'active':''}" onclick="choose('${g}',${i});properties()">${h(pinLabel(o))}</button>
+    ${can?`<button title="Выше" onclick="group='${g}';idx=${i};order(-1)" ${i?'':'disabled'}>↑</button><button title="Ниже" onclick="group='${g}';idx=${i};order(1)" ${i+1<rows(g).length?'':'disabled'}>↓</button><button title="Удалить" onclick="choose('${g}',${i});removeObj()">×</button>`:''}</div>${bedInfo(o)&&active?parts(o):''}`
+  }).join('')
+  html+=`<details data-section="${g}" ${expanded[g]||group===g&&idx>=0||filter?'open':''}><summary>${name} · ${entries.length}</summary>${list}</details>`
  }
  $('tree').innerHTML=html
+ for(const d of $('tree').querySelectorAll('details'))d.ontoggle=()=>{if(d.isConnected&&!filter)expanded[d.dataset.section]=d.open}
 }
-function toggleRow(g,i){let k=g+':'+i;if(hiddenRows.has(k))hiddenRows.delete(k);else hiddenRows.add(k);tree();draw()}
+function toggleRow(g,i){
+ let o=rows(g)[i]
+ if(g==='objects'&&!o.asset&&o.id){
+  const n=room().walls.findIndex(w=>w.id===o.id)
+  if(n>=0)return toggleRow('walls',n)
+ }
+ let k=g+':'+i;if(hiddenRows.has(k))hiddenRows.delete(k);else hiddenRows.add(k);tree();draw()
+}
+
 function order(dir){
  if(!rows(group)[idx+dir]||['floor','hero'].includes(group))return
  hiddenRows.clear();update((m,o)=>{let a=rawRows(group,m);a.splice(idx+dir,0,a.splice(idx,1)[0]);idx+=dir})
@@ -371,6 +397,7 @@ function context(){
 }
 function removeObj(){
  let id=sel().id
+ if(id&&(meta().containers?.[id]?.length||meta().planningMarkers?.some(v=>v.objectId===id)))return report('Связанный объект','Сначала перенесите содержимое или пометку.')
  if(['objects','walls'].includes(group)&&id&&!meta().authored?.includes(id))return report('Связанный ID',id+' · сначала перенесите связи в кодовом инструменте.')
  if(id&&(P.routes?.[mid]?.[id]||state.data.transitions[mid]?.[id]))return report('Переход','Объект участвует в переходе')
  if(!confirm('Удалить выбранный элемент?'))return
@@ -390,19 +417,23 @@ function validID(key,ids){if(!/^[a-zA-Z0-9_][\w.-]{0,95}$/.test(key)||key in Obj
 function dialog(title,form,fn,other=[]){
  popup(title,form+'<p class="bad" id="warning"></p>',[['Применить',()=>{try{fn();$('modal').close()}catch(e){if($('warning'))$('warning').textContent=e.message;else fail(e)}}],...other])
 }
-function roomForm(fresh=false){
+function roomForm(fresh=false,parent=mid){
  const m=room(),id=fresh?uid('room'):mid
  let ops=[]
- if(!fresh&&meta().created)ops.push(['Удалить локацию',()=>{if(confirm('Удалить '+mid+' из черновика?')){change(p=>{if(p.parents)delete p.parents[mid];if(p.routes)delete p.routes[mid];delete (p.maps??=clone(state.data.maps))[mid];mid=Object.keys(p.maps)[0]});$('modal').close();chooseRoom(mid)}}])
- dialog(fresh?'Добавить локацию':'Размеры и оформление',`${fresh?field('newId','ID',id)+(R.locations?'<label>Родитель<select id="parent48">'+destinations(Object.keys(R.locations),mid)+'</select></label>':''):h(id)} ${field('roomTitle','Название',fresh?'':m.title)}<p>${numeric('w','Ширина X',m.w)}${numeric('h','Длина Y',m.h)}${numeric('tile','Тайл',m.tile)}${numeric('wallH','Высота стен',m.wallHeight||160)} <label>Стиль<select id="style">${opt([...new Set(Object.values(state.data.maps).map(x=>x.style))],m.style)}</select></label></p>${fresh?'':m.spawn.map((v,i)=>numeric('s'+i,['Старт X','Старт Y','Ракурс'][i],v)).join('')}`,()=>{
-  const key=fresh?val('newId'):mid;if(fresh)validID(key,Object.keys(maps()))
+ if(!fresh&&meta().created)ops.push(['Удалить локацию',()=>{if(Object.values(nodes()).some(l=>l.parent===mid)||Object.keys(routesOf(mid)).length||Object.keys(maps()).some(k=>Object.values(routesOf(k)).some(t=>t.map===mid)))return alert('Карта связана с дочерней локацией или переходом.')
+ if(confirm('Удалить '+mid+' из черновика?')){change(p=>{if(p.parents)delete p.parents[mid];if(p.routes)delete p.routes[mid];delete (p.maps??=clone(state.data.maps))[mid];mid=Object.keys(p.maps)[0]});$('modal').close();chooseRoom(mid)}}])
+ dialog(fresh?'Добавить локацию':'Размеры и оформление',`${fresh?field('newId','ID',id)+(R.locations?'<label>Родитель<select id="parent48">'+destinations(Object.keys(nodes()),parent)+'</select></label>':''):h(id)} ${field('roomTitle','Название',fresh?'':m.title)}<p>${numeric('w','Ширина X',m.w)}${numeric('h','Длина Y',m.h)}${numeric('tile','Тайл',m.tile)}${numeric('wallH','Высота стен',m.wallHeight||160)} <label>Стиль<select id="style">${opt([...new Set(Object.values(state.data.maps).map(x=>x.style))],m.style)}</select></label></p>${fresh?'':m.spawn.map((v,i)=>numeric('s'+i,['Старт X','Старт Y','Ракурс'][i],v)).join('')}`,()=>{
+  const key=fresh?val('newId'):mid;if(fresh)validID(key,Object.keys(nodes()))
   let data={id:key,title:val('roomTitle'),w:num('w'),h:num('h'),style:val('style'),tile:num('tile'),spawn:fresh?[0,0,1]:[num('s0'),num('s1'),num('s2')]}
   if(num('wallH')!==160||m.wallHeight)data.wallHeight=num('wallH')
   if(!data.title||![data.w,data.h].every(n=>Number.isInteger(n)&&n>0&&n<=512))throw Error('Название и размеры 1–512')
   if(fresh){
    change(p=>{if($('parent48'))(p.parents??={})[key]=val('parent48');(p.maps??=clone(state.data.maps))[key]={...data,objects:[],walls:[],editorMeta:{schema:'sancr.location',version:1,created:true}}})
    chooseRoom(key)
-  }else update(m=>Object.assign(m,data))
+  }else change(p=>{
+    Object.assign((p.maps??=clone(state.data.maps))[mid],data)
+    if(R.locations?.[mid]&&m.title!==data.title)recordNode(p,mid,{title:data.title})
+   })
  },ops)
 }
 function spawnEditor(x,y,i=-1){marker('spawns',x,y,i)}
@@ -423,31 +454,175 @@ function marker(g,x,y,i,id=''){
   changeMode('select')
  });$('mkid').readOnly=i>=0
 }
+function storyAction(k,id){
+ const action=state.data.interactions?.[k]?.[id]?.action
+ return routesOf(k)[id]?.action||(action&&action!=='transition'?action:'')
+}
 function properties(){
- let o=sel()
- if(group==='floor'||group==='hero')return roomForm()
+ const o=sel(),m=room()
+ if(!o)return
+ if(locked())return diagnose()
+ if(group==='floor')return roomForm()
  if(group==='spawns')return spawnEditor(o.x,o.y,idx)
  if(group==='planningMarkers')return noteEditor(o.x,o.y,idx)
- let wall=group==='walls',nums=wall?['n','z','width']:['x','y','z','width']
- const initial={pivotX:.5,pivotY:1,dir:1}
- if(!wall&&o.asset)nums.push('angle','pivotX','pivotY','depthOffset')
- if(actorInfo(o.asset)?.sheet)nums.push('dir')
- dialog('Свойства · '+(o.id||o.asset),field('label','Подпись',o.label)+`<p>${nums.map(k=>numeric('q'+k,({width:'Ширина',n:'Позиция',angle:'Угол °',depthOffset:'Глубина',dir:'Направление 0–3'})[k]||k,o[k]??initial[k]??0)).join('')}${wall?'<select id="side">'+opt(['l','r'],o.side)+'</select>':'<label><input id="solid" type="checkbox" '+(o.solid!==false?'checked':'')+'> Коллизия</label>'}</p>${wall?'':'Занятые клетки<textarea id="cells">'+h(o.cells?str(o.cells):'')+'</textarea>'}<label><input id="pass" type="checkbox" ${meta().passages?.includes(o.id)?'checked':''}> Объект перехода</label><p>${h(str(state.data.transitions?.[mid]?.[o.id]||'Условия в правой панели'))}</p>`,()=>{
-  update((m,r)=>{
-   if((r.label||'')!==val('label'))r.label=val('label')
-   for(let k of nums)if(num('q'+k)!==(r[k]??initial[k]??0)){
-    if(k==='dir'&&![0,1,2,3].includes(num('qdir')))throw Error('Направление должно быть от 0 до 3')
-    if(k==='x'||k==='y')position(r,num('qx'),num('qy'))
-    else r[k]=num('q'+k)
+ const wall=group==='walls',hero=group==='hero',route=routesOf(mid)[o.id]
+ const trigger=o.id&&m.objects.some(t=>t.id===o.id)
+ const protectedAction=storyAction(mid,o.id)
+ const canDoor=!hero&&trigger&&!protectedAction
+ const gate=route||canDoor&&(meta().passages?.includes(o.id)||/door|stairs|flight/.test(o.asset))
+ let fields=[],initial={}
+ function add(k,title,v,min,max,step=1){
+  initial[k]=v
+  let attrs=`min="${min}" max="${max}" step="${step}" value="${v}" data-geo="${k}"`
+  fields.push(`<label class="dim48">${title}<input id="q${k}" type="number" required ${attrs}><input aria-label="${title}" type="range" ${attrs}></label>`)
+ }
+ if(wall)add('n','Вдоль стены',o.n,0,(o.side==='r'?m.w:m.h)-.01,.01)
+ else for(const k of ['x','y'])add(k,k.toUpperCase(),o[k],hero?0:-.5,(k==='x'?m.w:m.h)-(hero?1:.01),hero?1:.01)
+ if(hero||actorInfo(o.asset)?.sheet)add('dir','Ракурс',o.dir??1,0,3)
+ if(!hero){
+  add('z','Высота Z',o.z||0,-64,64,.01)
+  if(o.asset){
+   add('width','Ширина',o.width,1,2048,.1)
+   add('height','Высота',o.height||document.querySelector('.art.pick')?.offsetHeight||o.width,1,2048,.1)
+   add('angle','Угол °',o.angle||0,-360,360,.1)
+   add('depthOffset','Глубина',o.depthOffset||0,-2048,2048)
+   add('pivotX','Якорь X',o.pivotX??.5,-2,2,.01);add('pivotY','Якорь Y',o.pivotY??1,-2,2,.01)
+  }
+ }
+ const extra=hero?'':(wall?'<label>Сторона<select id="side"><option value="l">Левая</option><option value="r">Правая</option></select></label>':
+ `<label><input id="solid" type="checkbox" ${o.solid!==false?'checked':''}> Коллизия</label>`)+
+ `<label><input id="pass" type="checkbox" ${protectedAction?'disabled':''} ${meta().passages?.includes(o.id)?'checked':''}> Объект перехода</label>
+ ${o.asset?`<label><input id="flip48" type="checkbox" ${o.flip?'checked':''}> Отразить</label>`:''}`
+ const doorHelp=protectedAction?'Переход заменил бы сюжетное действие · '+h(protectedAction):'Сначала отметьте объект перехода и нажмите «Применить».'
+ const door=canDoor?`${route?routeNote(route):'<label><input type="checkbox" id="assign49"> Назначить переход</label>'}${door48(route)}
+ <button id="pairFrom49">Соединить проходом</button>`:doorHelp
+ popup('Свойства объекта',`<section id="selected">
+ <div class="identity49"><label>ID <input readonly value="${h(o.id||'')}"></label>${hero?h(pinLabel(o)):field('label','Название',o.label||'')}</div>
+ ${hero?'':section48('Переход',door,!!gate)}
+ ${section48('Геометрия объекта','<div class="dims49">'+fields.join('')+'</div><nav>'+extra+'</nav>',!gate)}
+ ${section48('Дополнительно',(!hero&&!wall?'Занятые клетки<textarea id="cells">'+h(o.cells?str(o.cells):'')+'</textarea>':'')+'<pre>'+h(str(o))+'</pre>')}
+ ${section48('Действия',h(state.data.interactions?.[mid]?.[o.id]?.action||'Нет сценарного действия')+'<nav><button id="acts49">Операции с объектом</button>'+(group==='objects'&&o.asset?'<button id="stock49">Содержимое</button>':'')+'</nav>')}
+ <p id="warning" class="bad"></p></section>`,[['Применить',commit]])
+ if(!hero)$('label').placeholder=pinLabel(o)
+ let changedDoor=false
+ const f=$('door48'),a=f?.elements
+ function updateGeometry(mm){
+  const r=rawRows(group,mm)[idx]
+  for(const [k,v] of Object.entries(initial)){
+   const n=$('q'+k)
+   if(+n.value===v&&n.value!=='')continue
+   if(!n.checkValidity())throw Error('Проверьте геометрию · '+k)
+   if(hero)mm.spawn[['x','y','dir'].indexOf(k)]=+n.value
+   else if(k==='x'||k==='y')position(r,num('qx'),num('qy'))
+   else r[k]=+n.value
+  }
+  if(hero)return
+  if(wall&&(r.side!==val('side')||r.n!==o.n)){r.side=val('side');syncWall(mm,r)}
+  if($('flip48')&&!!o.flip!==$('flip48').checked)r.flip=$('flip48').checked
+  if((o.label||'')!==$('label').value)r.label=$('label').value
+  if(!wall){
+   if((o.solid!==false)!==$('solid').checked)r.solid=$('solid').checked
+   if($('cells').value!==(o.cells?str(o.cells):'')){
+    if(val('cells')){
+     const cs=JSON.parse(val('cells'))
+     if(!Array.isArray(cs)||!cs.every(pt=>Array.isArray(pt)&&pt.length===2&&pt.every(Number.isInteger)&&inMap(...pt)))throw Error('Проверьте занятые клетки')
+     r.cells=cs
+    }else delete r.cells
    }
-   if(wall){r.side=val('side');syncWall(m,r)}
-   else{if((r.solid!==false)!==$('solid').checked)r.solid=$('solid').checked
-    if(val('cells'))r.cells=JSON.parse(val('cells'));else delete r.cells}
-   if($('pass').checked){ensureId(m,r);let a=meta(m,true).passages??=[];if(!a.includes(r.id))a.push(r.id)}
-   else if(meta(m).passages?.includes(r.id))meta(m).passages=meta(m).passages.filter(k=>k!==r.id)
-  })
- })
+  }
+  if(protectedAction)return
+  if($('pass').checked&&!meta(mm).passages?.includes(r.id)){
+   ensureId(mm,r);(meta(mm,true).passages??=[]).push(r.id)
+   if(wall&&!mm.objects.some(t=>t.id===r.id)){
+    mm.objects.push({id:r.id,label:r.label||'',asset:'',width:0,z:0,x:0,y:0,solid:false,flip:false})
+    syncWall(mm,r)
+   }
+  }else if(!$('pass').checked&&meta(mm).passages?.includes(r.id))meta(mm).passages=meta(mm).passages.filter(k=>k!==r.id)
+ }
+ function preview(){
+  const prior=P
+  try{
+   const mm=clone(m);updateGeometry(mm)
+   P={...P,maps:{...maps(),[mid]:mm}};draw()
+   $('warning').textContent=''
+   if($('qheight')&&!o.height&&+$('qheight').value===initial.height){
+    const h=document.querySelector('.art.pick')?.offsetHeight
+    if(h){initial.height=h;for(let n of document.querySelectorAll('[data-geo=height]'))n.value=h}
+   }
+  }catch(e){$('warning').textContent=e.message}
+  finally{P=prior}
+ }
+ for(const n of document.querySelectorAll('[data-geo]'))n.oninput=()=>{
+  if(n.value!=='')for(const el of document.querySelectorAll('[data-geo="'+n.dataset.geo+'"]'))if(n!==el)el.value=n.value
+  preview()
+ }
+ if(wall){
+  $('side').value=o.side
+  $('side').onchange=()=>{for(const n of document.querySelectorAll('[data-geo=n]'))n.max=(val('side')==='r'?m.w:m.h)-.01;preview()}
+ }
+ if($('flip48'))$('flip48').onchange=preview
+ function leave(fn){
+  if([...$('selected').querySelectorAll('input:not([type=range]),select,textarea')].some(n=>n.dataset.initial49!==controlValue(n))&&!confirm('Закрыть свойства без применения правок?'))return
+  draw();fn()
+ }
+ function controlValue(n){return /checkbox|radio/.test(n.type)?String(n.checked):n.value}
+ $('acts49').onclick=()=>leave(context)
+ if($('stock49'))$('stock49').onclick=()=>leave(contents)
+ if(f){
+  function opts(){
+   f.hidden=!route&&!$('assign49').checked
+   a.locked.disabled=a.closed.checked;$('keyset').hidden=!a.locked.checked||a.closed.checked
+  }
+  f.oninput=()=>changedDoor=true
+  a.closed.onchange=()=>{if(a.closed.checked)a.locked.checked=false;opts()}
+  a.locked.onchange=opts;opts()
+  if(!route)$('assign49').onchange=opts
+  a.targetMap.onchange=()=>{changedDoor=true;maps()[a.targetMap.value].spawn.forEach((v,i)=>a['s'+i].value=v)}
+  $('go48').onclick=()=>leave(()=>goRoom(a.targetMap.value))
+  $('pick48').onclick=()=>pickCell(a.targetMap.value,(x,y)=>{a.s0.value=x;a.s1.value=y;changedDoor=true})
+  $('pairFrom49').onclick=()=>leave(()=>connectDoors(o.id))
+ }
+ for(let n of $('selected').querySelectorAll('input,select,textarea'))n.dataset.initial49=controlValue(n)
+ function commit(){
+  try{
+   const mm=clone(m);updateGeometry(mm)
+   let r=null
+   if(f&&(route?changedDoor:$('assign49').checked)){
+    const map=a.targetMap.value,spawn=[0,1,2].map(i=>+a['s'+i].value),[x,y,d]=spawn
+    if(!f.reportValidity()||!available48(maps()[map],x,y)||d>3)throw Error('Проверьте клетку, выход с неё и ракурс.')
+    const lock=a.locked.checked?{item:a.namedItem('item').value,keep:a.keep.value==='yes',consume:a.consume.checked,text:a.message.value}:null
+    if(lock&&!lock.text.trim())throw Error('Введите сообщение о ключе')
+    r={map,spawn,closed:a.closed.checked,lock}
+   }
+   const edit=p=>{
+    if(str(mm)!==str(m))(p.maps??=clone(state.data.maps))[mid]=mm
+    if(r)((p.routes??={})[mid]??={})[o.id]=r
+   }
+   if(r)return checkedChange(edit,()=>$('modal').close())
+   change(edit);$('modal').close()
+  }catch(e){$('warning').textContent=e.message}
+ }
 }
+function pickCell(target,accept){
+ picking={mid,group,idx,accept,scroll:$('modal').scrollTop}
+ $('modal').close();chooseRoom(target)
+ $('left').inert=$('right').inert=document.querySelector('.mbar').inert=true
+ say('Укажите свободную клетку. Esc — вернуться без изменения точки.')
+}
+function resumePick(x,y){
+ if(x!==undefined&&!available48(room(),x,y))return say('Клетка занята, изолирована или вне карты.',true)
+ const p=picking;picking=null
+ $('left').inert=$('right').inert=document.querySelector('.mbar').inert=false
+ chooseRoom(p.mid);choose(p.group,p.idx)
+ $('modal').showModal();$('modal').scrollTop=p.scroll
+ if(x!==undefined)p.accept(x,y)
+}
+addEventListener('keydown',e=>{
+ if(picking&&e.ctrlKey&&['KeyZ','KeyS','KeyY'].includes(e.code)){e.preventDefault();e.stopImmediatePropagation()}
+},true)
+$('modal').addEventListener('close',()=>{if($('selected')&&$('plane')&&!picking)draw()})
+
+
 function ensureId(m,o){
  if(o.id)return o.id
  let id=uid('obj');o.id=id;(meta(m,true).authored??=[]).push(id);return id
@@ -514,7 +689,7 @@ function tagGroup(){
  say('Добавлено в группу · '+s)
 }
 function foldPanel(id){
- let t=$(id);t.hidden=!t.hidden;$(id+'Split').hidden=t.hidden
+ let t=$(id);t.hidden=!t.hidden;$(id+'Split').hidden=t.hidden;$(id+'Return').hidden=!t.hidden
 }
 function splitter(id){
  let side=$(id),s=$(id+'Split')
@@ -526,7 +701,7 @@ function splitter(id){
  s.ondblclick=()=>side.style.width=''
 }
 function fileMenu(){
- popup('Файл',`<p>${h(state.path)}</p><nav><button onclick="$('modal').close();connect()">Открыть папку проекта</button><button onclick="$('modal').close();api('pick',{folder:false}).then(p=>p&&connect(p))">Открыть index.html</button><button onclick="$('modal').close();refresh(true)">Перечитать</button></nav><h3>Импорт/Экспорт</h3><nav><label class="btn">Открыть Native JSON<input id="importNative" type="file" hidden accept=".json" onchange="importMap(this.files[0])"></label><button onclick="nativeExport()">Экспорт</button><a target="_blank" rel="noopener" href="tile/editor.html">Tilemap / Legacy ↗</a></nav>`,[['Восстановить',restoreMap],['Выгрузить патч',exportPatch],['Резервная копия',zipProject],['Диагностика',diagnose]])
+ popup('Файл',`<h3>О проекте</h3><b>Native · ${h(R.manifest.projectVersion)}　${h(R.status)}</b><p>${h(state.path)}</p><nav><button onclick="$('modal').close();connect()">Открыть папку проекта</button><button onclick="$('modal').close();api('pick',{folder:false}).then(p=>p&&connect(p))">Открыть index.html</button><button onclick="$('modal').close();refresh(true)">Перечитать</button></nav><h3>Импорт/Экспорт</h3><nav><label class="btn">Открыть Native JSON<input id="importNative" type="file" hidden accept=".json" onchange="importMap(this.files[0])"></label><button onclick="nativeExport()">Экспорт</button><a target="_blank" rel="noopener" href="tile/editor.html">Tilemap / Legacy ↗</a></nav>`,[['Диагностика',diagnose]])
 }
 async function importMap(f){
  try{
@@ -538,15 +713,28 @@ async function importMap(f){
   if(!found&&!hasMeta(v))v.editorMeta={schema:'sancr.location',version:1,created:true,authored:[...v.objects,...v.walls].map(o=>o.id).filter(Boolean)}
   await api('nativeCheck',{raw,id:key,revision:R.revision,map:v})
   popup('Изменения Native · '+key,'<pre>'+h(diff(maps()[key],v).join('\n')||'Поля совпадают')+'</pre>',[['Открыть в черновике',()=>{
-   if(diff(maps()[key],v).length)change(p=>{(p.maps??=clone(state.data.maps))[key]=v;if(!found)(p.nativeSources??={})[key]=raw})
+   if(diff(maps()[key],v).length)change(p=>{(p.maps??=clone(state.data.maps))[key]=v;if(!found)(p.nativeSources??={})[key]=raw;else if(R.locations?.[key]&&v.title!==state.data.maps[key]?.title)recordNode(p,key,{title:v.title})})
    $('modal').close();chooseRoom(key)
   }]])
  }catch(err){report('Только просмотр · '+f.name,err.message+'\n'+await f.text())}
 }
-function keysHelp(){report('Клавиши и мышь','Колесо — масштаб под курсором. Space + мышь или средняя кнопка — панорама.\nCtrl+0 — вписать, Ctrl +/− — масштаб. Tab — панели.\nВыбор и перетаскивание — перемещение. Маркеры рамки — размер, Shift сохраняет пропорции.\nAlt + клик — старт героя. Правая кнопка — меню или пометка.\nCtrl+Z / Ctrl+Y — отменить / вернуть. Ctrl+S — сравнить и сохранить.\nВытяните нижнюю границу карты вверх для просмотра списка изменений.')}
+function saveMenu(){
+ popup('Сохранить','<p>Сначала проверьте изменения. Для записи потребуется отдельное подтверждение.</p>',[
+  [dirty()?'Сравнить и сохранить':'Сохранить без изменений',()=>{$('modal').close();saveMap()}],
+  ['Восстановить',restoreMap],['Выгрузить патч',exportPatch],['Резервная копия',()=>{$('modal').close();zipProject()}]])
+}
+function keysHelp(){report('Клавиши и мышь','Колесо — масштаб под курсором. Space + мышь или средняя кнопка — панорама.\nCtrl+0 — вписать, Ctrl +/− — масштаб. Tab — панели.\nВыбор и перетаскивание — перемещение. Маркеры рамки — размер, Shift сохраняет пропорции.\nAlt + клик — старт героя. Правая кнопка — меню или пометка. Имя в списке — свойства. Применить меняет черновик.\\nЛокации — дерево комнат. Соединить проходом — два направления с отдельными условиями.\nCtrl+Z / Ctrl+Y или Ctrl+Shift+Z — отменить / вернуть. Ctrl+S — сравнить и сохранить.\nВытяните нижнюю границу карты вверх для просмотра списка изменений.')}
 function toolbar(){
  let actions=a=>Object.entries(a).map(([k,t])=>`<button data-mode="${k}" onclick="changeMode('${k}')">${t}</button>`).join('')
- return `<b>Рисование</b><nav>${actions({brush:'Кисть',erase:'Ластик',fill:'Заливка',drop:'Пипетка'})}</nav><b>Объекты</b><nav>${actions({select:'Выбрать',spawn:'Старт',note:'Пометка'})}<button onclick="switchTab('lib')">Добавить</button></nav><b>Сетка</b><nav>${actions({lock:'Заблокировать',unlock:'Разблокировать'})}</nav><label>Размер кисти <input id="brush" type="number" min="1" max="12" value="${brush}" onchange="brush=Math.max(1,Math.min(12,Math.floor(+this.value)))"></label>
+ return `<nav class="zoom49">${viewKeys()}</nav>
+ <nav><button id="undo49" onclick="historyStep(false)">Отменить</button><button id="redo49" onclick="historyStep(true)">Вернуть</button></nav>
+ <b>Рисование</b><nav>${actions({brush:'Кисть',erase:'Ластик',fill:'Заливка',drop:'Пипетка'})}</nav>
+ <label>Размер кисти <input id="brush" type="number" min="1" max="12" value="${brush}" onchange="brush=Math.max(1,Math.min(12,Math.floor(+this.value)))"></label>
+ <b>Объекты</b><nav>${actions({select:'Выбрать',spawn:'Старт',note:'Пометка'})}<button onclick="switchTab('lib')">Добавить</button>
+ <button id="objProps" onclick="properties()">Свойства</button><button onclick="locations()">Локации</button><button onclick="connectDoors()">Соединить проходом</button></nav>
+ <b>Сетка</b><nav>${actions({lock:'Заблокировать',unlock:'Разблокировать'})}
+ <button onclick="gridSettings()">Сетка и XY</button><button id="coll" class="${collisions?'active':''}" onclick="collisions=!collisions;this.classList.toggle('active',collisions);draw()">Блоки</button></nav>
+ <b>Вид</b><nav><button onclick="foldPanel('left')">Инструменты</button><button onclick="foldPanel('right')">Список</button><button onclick="switchTab('lib')">Библиотека</button></nav>
  <b>Ассеты</b><nav><label class="btn">Выбрать папку<input type="file" webkitdirectory hidden onchange="loadFolder(this.files)"></label><button onclick="api('state').then(v=>{if(v.report.revision!==R.revision)return say('Изменилась версия проекта. Выгрузите патч и перечитайте проект.',true);state.assets=v.assets;R.scenery=v.report.scenery;library();draw()})">Обновить</button><button onclick="tagGroup()">+ Группа</button><label class="btn">+ PNG<input type="file" accept="image/png,image/webp" hidden onchange="addPNG(this.files[0])"></label>
  <select id="cat" class="full" onchange="cat=this.value;lib='';library()"><option value="objects">Объекты</option><option value="characters">Персонажи</option><option value="props">Предметы сцены</option><option value="floor">Пол</option><option value="walls">Стены · декор</option><option value="paintWall">Покрытие стен</option><option value="doors">Двери и проходы</option><option value="items">Предметы</option></select></nav><div class="thumbs" id="palette"></div>`
 }
@@ -554,9 +742,10 @@ start=()=>{
  if(!R.writable.includes('maps')||!state.data.maps)return rawMapView()
  if(!maps()[mid])mid=Object.keys(maps())[0]
  posePreview=false;partsHidden.clear();walkFrame=0;cat='objects';tags={};lib='';tab='tree';drag=null;mode='select';idx=-1
- root.innerHTML=`<div class="mbar"><button onclick="fileMenu()">Файл ▾</button><button onclick="gridSettings()">Сетка координат</button><button onclick="roomForm()">Размеры</button>Локация <select id="mapList" onchange="chooseRoom(this.value)"></select><button onclick="roomForm(true)">＋ Добавить локацию</button><button id="saveMap" onclick="saveMap()">Сохранить ▾</button><button onclick="keysHelp()">Клавиши ▾</button><button onclick="keysHelp()">?</button><button id="compat" onclick="diagnose()"></button></div>
- <div class="mlayout"><aside id="left" class="mtools">${toolbar()}</aside><div class="msplit" id="leftSplit"></div>
- <section class="mworkspace"><div id="bar2"><button onclick="foldPanel('left')" title="Инструменты">◧</button><button onclick="historyStep(false)">↶</button><button onclick="historyStep(true)">↷</button><span id="caption"></span><button onclick="grid=!grid;draw()" title="Сетка">▦</button><button onclick="numbers=!numbers;draw()">XY</button><button id="coll" onclick="collisions=!collisions;this.classList.toggle('active',collisions);draw()">Блоки</button>${viewKeys()}<button onclick="foldPanel('right')" title="Структура">◨</button></div><div id="view"><div id="plane"></div></div><div id="shelf"></div><div id="logPane" hidden></div></section><div class="msplit" id="rightSplit"></div><aside class="mtree" id="right"></aside></div>`
+ root.innerHTML=`<div class="mbar"><button onclick="fileMenu()">Файл ▾</button><button onclick="roomForm()">Размеры</button>Локация <button id="mapList" onclick="locations()"></button><button onclick="roomForm(true)">+ Добавить локацию</button><button id="saveMap" onclick="saveMenu()">Сохранить ▾</button><button onclick="keysHelp()">Клавиши ▾</button><button onclick="keysHelp()">?</button></div>
+ <div class="mlayout"><button id="leftReturn" hidden onclick="foldPanel('left')">Инструменты</button><aside id="left" class="mtools">${toolbar()}</aside><div class="msplit" id="leftSplit"></div>
+ <section class="mworkspace"><div id="view"><div id="plane"></div></div><div id="shelf"></div><div id="logPane" hidden></div></section><div class="msplit" id="rightSplit"></div><aside class="mtree" id="right"></aside><button id="rightReturn" hidden onclick="foldPanel('right')">Список</button></div>`
+ if(!$('caption'))$('msg').insertAdjacentHTML('beforebegin','<span id="caption"></span>')
  if(!$('coords')){$('msg').insertAdjacentHTML('beforebegin','<span id="coords">X —　Y —　Z —</span>')}
  splitter('left');splitter('right')
  let shelf=$('shelf')
@@ -567,14 +756,14 @@ start=()=>{
   if(Object.hasOwn(maps(),roomId)){mid=roomId;group='objects';idx=objectId?room().objects.findIndex(o=>o.id===objectId):-1}
   R.focus=''
  }
- interact();refreshMap();library();toolsActive();cameraView.fit()
+ $('undo49').parentNode.append($('viewScale'));picking=null;filter='';hiddenRows.clear();interact();refreshMap();library();toolsActive();cameraView.fit()
 }
 afterChange=()=>{refreshMap();library()}
 addEventListener('keydown',e=>{
  if($('modal').open||e.target.closest('input,textarea,select')||!$('view'))return
- if(e.key==='Escape'&&picking)return back48()
+ if(e.key==='Escape'&&picking){e.preventDefault();return resumePick()}
  if(e.key==='Escape')changeMode('select')
- if(e.key==='Tab'&&!e.shiftKey&&e.target===document.body){e.preventDefault();foldPanel('left');foldPanel('right')}
+ if(e.key==='Tab'&&!e.shiftKey&&e.target===document.body){e.preventDefault();foldPanel('left');if($('right').hidden!==$('left').hidden)foldPanel('right')}
  if(e.ctrlKey&&e.code==='KeyS'&&!dirty())saveMap()
 })
 
@@ -586,7 +775,7 @@ async function addPNG(f){
  if(Object.values(state.assets).some(v=>v.hash===k.slice(7,-4))||P.images?.[k])return say('Дубликат ресурса',true)
  let a=ctx.getImageData(0,0,c.width,c.height).data
  if(!confirm(c.width+' × '+c.height+' · '+(a.some((v,i)=>i%4===3&&v<255)?'есть прозрачность':'непрозрачный')+'. Подготовить копию PNG?'))return
- change(p=>(p.images??={})[k]=src);placing=k;library()
+ change(p=>(p.images??={})[k]=src);placing=k;mode='place';library();toolsActive()
 }
 async function rawMapView(){
  const raw=await api('mapsRaw');let j
@@ -614,7 +803,9 @@ async function restoreMap(){
   const file=$('version').value
   const m=file?await api('mapVersion',{file,id:mid}):state.data.maps[mid]
   const rows=diff(room(),m)
-  popup('Восстановить '+mid,'<pre>'+h(rows.join('\n')||'Значения совпадают')+'</pre>',rows.length?[['Вернуть в черновик',()=>{change(p=>{(p.maps??=clone(state.data.maps))[mid]=clone(m)});$('modal').close()}]]:[])
+  popup('Восстановить '+mid,'<pre>'+h(rows.join('\n')||'Значения совпадают')+'</pre>',rows.length?[['Вернуть в черновик',()=>{change(p=>{(p.maps??=clone(state.data.maps))[mid]=clone(m)
+   if(p.parents?.[mid]?.title&&R.locations?.[mid])recordNode(p,mid,{title:m.title})
+  });$('modal').close()}]]:[])
  }]])
 }
 function converted(){
@@ -662,73 +853,153 @@ function axes48(m){
  return '<svg class="xyz">'+[['X',m.w,0,0,'#ff968b'],['Y',0,m.h,0,'#9bffc6'],['Z',0,0,(m.wallHeight||160)/48,'#98cfff']].map(([k,x,y,z,c])=>{
  let [a,b]=xy(x,y,z);return `<line x2="${a}" y2="${b}" stroke="${c}" stroke-width="2"/><text x="${a}" y="${b}" fill="${c}">${k}</text>`}).join('')+'</svg>'
 }
-function locationName(k){
- const a=[],ls=R.locations||{},seen=new Set()
- let v=k
- while(v&&!seen.has(v)){seen.add(v);a.unshift(maps()[v]?.title||ls[v]?.title||v);v=ls[v]?.parent||P.parents?.[v]}
- const info=ls[k]||ls[P.parents?.[k]]
- return (info?.episode||'')+(info?.draft?' · черновик':'')+' / '+a.join(' / ')+' · '+k
+// R.locations is the projection of episode-files. P.parents holds draft edits only.
+function nodes(p=P){
+ const all=clone(R.locations||{}),ms=p.maps||state.data.maps
+ for(const k of Object.keys(state.data.maps))if(!ms[k])delete all[k]
+ for(const [k,v] of Object.entries(p.parents||{})){
+  if(typeof v==='string'||v.create)all[k]={parent:typeof v==='string'?v:v.create,title:v.title}
+  else if(all[k]){if(v.parentId)all[k].parent=v.parentId;if(v.title)all[k].title=v.title}
+ }
+ for(const [k,m] of Object.entries(ms)){
+  const a=all[k]??={parent:all.outskirts?'outskirts':null}
+  if(!a.title||m.title!==state.data.maps[k]?.title)a.title=m.title
+ }
+ for(const a of Object.values(all)){
+  let v=a,seen=new Set()
+  while(v&&!v.episode&&!seen.has(v)){seen.add(v);v=all[v.parent]}
+  if(v){a.episode=v.episode;a.draft=v.draft}
+ }
+ return all
 }
+function locationName(k,ls=nodes()){
+ const a=[],seen=new Set()
+ for(let v=k;v&&!seen.has(v);v=ls[v]?.parent){seen.add(v);a.unshift(ls[v]?.title||v)}
+ return (ls[k]?.episode?ls[k].episode+(ls[k].draft?' · черновик':'')+' / ':'')+a.join(' / ')
+}
+function recordNode(p,k,fields){
+ let all=p.parents??={},rec=all[k]
+ if(typeof rec==='string'||!R.locations[k]&&!rec){if(fields.parentId)all[k]=fields.parentId;return}
+ if(rec?.create){if(fields.parentId)rec.create=fields.parentId;if(fields.title)rec.title=fields.title;return}
+ rec=all[k]??={}
+ for(let [field,v] of Object.entries(fields)){
+  if(R.locations[k][field==='parentId'?'parent':field]===v)delete rec[field]
+  else rec[field]=v
+ }
+ if(!Object.keys(rec).length)delete all[k]
+ if(!Object.keys(all).length)delete p.parents
+}
+const routesOf=k=>({...state.data.transitions[k],...Object.fromEntries(Object.entries(P.routes?.[k]||{}).map(([id,t])=>[id,{...state.data.transitions[k]?.[id],...t}]))})
+const goRoom=k=>{$('modal').close();chooseRoom(k)}
+function hierarchy(ls,selected,allowed=null){
+ function branch(k){
+  let l=ls[k],kids=Object.keys(ls).filter(i=>ls[i].parent===k)
+  let pick=`<button data-node="${h(k)}" class="${k===selected?'active':''}" ${allowed&&!allowed(k)?'disabled':''}>${h(l.title||k)}</button>`
+  return kids.length?`<details open><summary>${pick}</summary>${kids.map(branch).join('')}</details>`:'<div class="leaf">'+pick+'</div>'
+ }
+ return Object.keys(ls).filter(k=>!ls[k].parent).map(k=>'<b>Эпизод '+h(ls[k].episode||'')+(ls[k].draft?' · черновик':'')+'</b>'+branch(k)).join('')
+}
+function locations(k=mid){
+ const ls=nodes(),l=ls[k],children=Object.keys(ls).filter(i=>ls[i].parent===k)
+ const links=Object.entries(routesOf(k)), a=maps()[k]
+ popup('Локации',`<div class="split49"><div class="branch49" id="nodes49">${hierarchy(ls,k)}</div>
+ <section><label>Быстрый выбор карты<select id="quick49"><option value="">Выберите карту</option>${destinations(Object.keys(maps()),'')}</select></label>
+ <h3>${h(l.title)}</h3><p>${l.parent?'Внутри · '+h(ls[l.parent].title):'Корневая локация'}</p>
+ <nav id="child49">${children.map(i=>`<button data-id="${h(i)}">${h(ls[i].title)}</button>`).join('')}</nav>
+ <nav>${a?'<button id="open49">Открыть карту</button>':''}<button id="new49">Карта внутри</button>
+ ${R.locations?`<button id="sub49">Дочерняя локация</button><button id="rename49">Переименовать</button>
+ <button id="nest49" ${l.parent?'':'disabled'}>Вложить в…</button><button id="up49" ${ls[l.parent]?.parent?'':'disabled'}>Убрать из группы</button>`:''}</nav>
+ ${a?`<h3>Проходы</h3><div id="links49">${links.map(([id,t])=>`<button data-to="${h(t.map)}" ${t.map?'':'disabled'}>${h(doorName(k,id))} → ${h(ls[t.map]?.title||'сценарное ограничение')}</button>`).join('')||'Пока нет проходов'}</div><button id="link49">Соединить проходом</button>`:''}
+ <details><summary>Дополнительно</summary>ID · ${h(k)}<br>${h(locationName(k,ls))}</details></section></div>`)
+ $('quick49').onchange=e=>{if(e.target.value)goRoom(e.target.value)}
+ $('nodes49').onclick=e=>{
+  const id=e.target.dataset.node;if(!id)return
+  e.preventDefault()
+  if(maps()[id])return goRoom(id)
+  if(id===k&&e.target.closest('details')){let d=e.target.closest('details');d.open=!d.open;return}
+  locations(id)
+ }
+ $('nodes49').querySelector('.active')?.scrollIntoView({block:'nearest'})
+ $('child49').onclick=e=>{let id=e.target.dataset.id;if(id)maps()[id]?goRoom(id):locations(id)}
+ $('new49').onclick=()=>roomForm(true,k)
+ if(a){
+  $('open49').onclick=()=>goRoom(k)
+  $('links49').onclick=e=>{if(e.target.dataset.to)goRoom(e.target.dataset.to)}
+  $('link49').onclick=()=>{if(k!==mid)chooseRoom(k);connectDoors()}
+ }
+ if(!R.locations)return
+ $('sub49').onclick=()=>nodeForm(k,true)
+ $('rename49').onclick=()=>nodeForm(k,false)
+ $('nest49').onclick=()=>nest(k)
+ $('up49').onclick=()=>nest(k,ls[l.parent].parent)
+}
+async function checkedChange(edit,done){
+ const draft=clone(P),base=P,anchor=$('warning')
+ if(!anchor||anchor.dataset.busy)return
+ anchor.dataset.busy='1';anchor.textContent='Проверка связей…'
+ const controls=[...$('modal').querySelectorAll('button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled)')]
+ // Keep the validated snapshot stable until the read-only request returns.
+ const hold=()=>{for(const n of controls)n.disabled=true}
+ try{
+  edit(draft);hold()
+  await api('mapPreflight',{revision:R.revision,maps:draft.maps,parents:draft.parents,routes:draft.routes})
+  if(!anchor.isConnected||!$('modal').open||P!==base)return
+  change(p=>{for(const k of Object.keys(p))delete p[k];Object.assign(p,draft)});done()
+ }catch(err){anchor.textContent=err.message}finally{
+  for(const n of controls)n.disabled=false
+  delete anchor.dataset.busy
+ }
+}
+function nodeForm(k,create){
+ const old=nodes()[k]
+ popup(create?'Дочерняя локация':'Переименовать',field('locTitle','Название',create?'':old.title)+(create?field('locId','Новый ID',uid('group')):'')+'<p class="bad" id="warning"></p>',[['Применить',()=>{
+  let t=val('locTitle'),id=create?val('locId'):k
+  checkedChange(p=>{
+   if(!t)throw Error('Введите название')
+   if(create){validID(id,Object.keys(nodes()));(p.parents??={})[id]={create:k,title:t}}
+   else{
+    if(maps()[k])(p.maps??=clone(state.data.maps))[k].title=t
+    recordNode(p,k,{title:t})
+   }
+  },()=>locations(id))
+ }]])
+}
+function nest(k,up){
+ const ls=nodes(),l=ls[k]
+ let target=up
+ function allowed(i){
+  if(l.episode!==ls[i].episode||i===l.parent)return false
+  for(let n=i;n;n=ls[n].parent)if(n===k)return false
+  return true
+ }
+ popup(up?'Убрать из группы':'Вложить в…',`<p>${h(locationName(k,ls))}</p>
+ ${up?'Карта и её содержимое останутся в проекте.':'<div id="nestTree" class="branch49">'+hierarchy(ls,k,allowed)+'</div>'}
+ <p id="after49"></p>Переместится вся ветвь в том же эпизоде. Проходы, события и квесты сохранятся.<p class="bad" id="warning"></p>`,[['Применить',()=>{
+  if(!target||!allowed(target))return
+  const to=target
+  checkedChange(p=>recordNode(p,k,{parentId:to}),()=>locations(k))
+ }]])
+ function preview(){
+  $('after49').textContent=target?'После · '+locationName(target,ls)+' / '+l.title:'Выберите нового родителя'
+  $('dialogNav').firstChild.disabled=!target
+ }
+ if(!up)$('nestTree').onclick=e=>{
+  const id=e.target.dataset.node
+  if(!id||!allowed(id))return
+  e.preventDefault();target=id
+  $('nestTree').querySelector('.active')?.classList.remove('active');e.target.classList.add('active');preview()
+ }
+ preview()
+}
+
 function destinations(ids,current){
- return ids.map(k=>`<option value="${h(k)}" ${k===current?'selected':''}>${h(locationName(k))}</option>`).join('')
+ const ls=nodes()
+ return ids.map(k=>`<option value="${h(k)}" ${k===current?'selected':''}>${h(locationName(k,ls))}</option>`).join('')
 }
 function section48(title,content,expanded=false){
  return `<details ${expanded?'open':''}><summary>${title}</summary>${content}</details>`
 }
-function inspect48(o){
- const el=$('selected'),m=room(),wall=group==='walls',hero=group==='hero',art=wall||group==='objects'
- const g=[],add=(k,t,v,lo,hi,step=1)=>{
-  const attrs=`min="${lo}" max="${hi}" step="${step}" value="${v}" data-geo="${k}"`
-  g.push(`<label class="dim48">${t}<input aria-label="${t}" type="number" ${attrs}><input aria-label="Ползунок · ${t}" type="range" ${attrs}></label>`)
- }
- if(group!=='floor'){
-  if(wall)add('n',o.side==='r'?'X':'Y',o.n,0,(o.side==='r'?m.w:m.h)-.01,.01)
-  else for(let k of ['x','y'])add(k,k.toUpperCase(),o[k],art?-.5:0,(k==='x'?m.w:m.h)-(art?.01:1),art?.01:1)
-  if(hero||actorInfo(o.asset)?.sheet&&art)add('dir','Ракурс',o.dir??1,0,3)
-  if(art){
-   add('z','Высота Z',o.z||0,-64,64,.01)
-   if(o.asset){
-    add('width','Ширина',o.width,1,2048,.1)
-    add('height','Высота',o.height||document.querySelector('.art.pick')?.offsetHeight||o.width,1,2048,.1)
-    add('angle','Угол °',o.angle||0,-360,360,.1)
-    add('depthOffset','Глубина',o.depthOffset||0,-2048,2048)
-    add('pivotX','Якорь X',o.pivotX??.5,-2,2,.01);add('pivotY','Якорь Y',o.pivotY??1,-2,2,.01)
-    g.push(`<label><input id="flip48" type="checkbox" ${o.flip?'checked':''} onchange="setProp('flip',this.checked)"> Разворот</label>`)
-   }
-  }
- }
- const route=P.routes?.[mid]?.[o.id]||state.data.transitions[mid]?.[o.id]
- const gate=art&&o.id&&(route||meta().passages?.includes(o.id)||/door|stairs/.test(o.asset))
- let buttons=el.querySelector('nav')?.outerHTML||''
- el.innerHTML=`<b>${h(pinLabel(o))}</b>`+section48('Основные сведения',h([o.id,o.asset].filter(Boolean).join(' · '))+buttons,true)+
- (g.length?section48('Геометрия объекта',g.join(''),!gate):'')+
- (art?section48('Переход',route?.action?'Сценарное ограничение · '+h(route.action):!o.id||!m.objects.some(x=>x.id===o.id)?'Для прохода нужен объект с ID на карте.':door48(route),!!gate):'')+
- section48('Действия',h(state.data.interactions?.[mid]?.[o.id]?.action||'Нет сценарного действия')+'<nav><button onclick="context()">Операции с объектом</button></nav>')+
- section48('Дополнительные свойства','<pre>'+h(str(rawRows(group,m)[idx]||o))+'</pre>')
- el.querySelectorAll('[data-geo]').forEach(n=>{
-  let before
-  n.oninput=()=>{
-   if(!n.value||!n.validity.valid||locked())return
-   const k=n.dataset.geo,v=+n.value
-   const applyGeo=p=>{
-    const mm=(p.maps??=clone(state.data.maps))[mid],row=rawRows(group,mm)[idx]
-    if(hero)mm.spawn[['x','y','dir'].indexOf(k)]=v
-    else if(k==='x'||k==='y')position(row,k==='x'?v:row.x,k==='y'?v:row.y)
-    else{row[k]=v;if(k==='n')syncWall(mm,row)}
-   }
-   if(!before){before=clone(P);change(applyGeo,false)}
-   else {applyGeo(P);flag()}
-   el.querySelectorAll('[data-geo="'+k+'"]').forEach(x=>{if(n!==x)x.value=n.value})
-   draw()
-   if(k==='width'&&!sel().height)el.querySelectorAll('[data-geo=height]').forEach(x=>x.value=document.querySelector('.art.pick')?.offsetHeight||sel().width)
-   $('saveMap').textContent='Сохранить •';el.querySelector('pre').textContent=str(rawRows(group,room())[idx]||sel())
-  }
-  n.onchange=()=>{before=null;if(!n.validity.valid||!n.value)panel()}
- })
- const f=$('door48')
- if(f)bindDoor(f)
- $('right').scrollTop=0
-}
+
 function syncWall(m,o){
  const left=o.side==='l'
  if('x' in o){o.x=left?-.5:o.n;o.y=left?o.n:-.5}
@@ -737,7 +1008,7 @@ function syncWall(m,o){
 }
 function door48(r){
  const l=r?.lock,k=r?.map||mid,sp=r?.spawn||maps()[k].spawn
- return `<form id="door48">
+ return `<form id="door48" onsubmit="event.preventDefault()">
  <label><input name="closed" type="checkbox" ${r?.closed?'checked':''}> Дверь закрыта</label>
  <label><input name="locked" type="checkbox" ${l?'checked':''}> Заперто</label>
  <div id="keyset"><label>Ключ<select name="item">${items().map(t=>`<option value="${h(t.id)}" ${t.id===l?.item?'selected':''}>${h(t.name||t.title||t.id)} · ${h(t.id)}</option>`).join('')}</select></label>
@@ -748,42 +1019,103 @@ function door48(r){
  <label>Целевая карта<select name="targetMap">${destinations(Object.keys(maps()),k)}</select></label>
  ${['X','Y','Ракурс'].map((name,i)=>`<label>${name} <input type="number" min="0" required name="s${i}" value="${sp[i]}"></label>`).join('')}
  <nav><button type="button" id="pick48">Указать на карте</button><button type="button" id="go48">Перейти туда</button></nav>
- <small id="doorStatus"></small><button class="primary">Применить переход</button></form>`
+ <small id="doorStatus"></small></form>`
 }
-function bindDoor(f){
- const a=f.elements
- function opts(){a.locked.disabled=a.closed.checked;$('keyset').hidden=!a.locked.checked||a.closed.checked}
- a.closed.onchange=()=>{if(a.closed.checked)a.locked.checked=false;opts()};a.locked.onchange=opts;opts()
- a.targetMap.onchange=()=>maps()[a.targetMap.value].spawn.forEach((v,i)=>a['s'+i].value=v)
- $('go48').onclick=()=>chooseRoom(a.targetMap.value)
- $('pick48').onclick=()=>{
-  picking={mid,group,idx,data:new FormData(f)}
-  chooseRoom(a.targetMap.value);$('caption').textContent='Кликните по свободной клетке · Esc — отмена'
- }
- f.onsubmit=e=>{
-  e.preventDefault()
-  const map=a.targetMap.value,spawn=[0,1,2].map(i=>+a['s'+i].value),[x,y,d]=spawn
-  if(!available48(maps()[map],x,y)||d>3){$('doorStatus').textContent='Проверьте границы, коллизии и направление';return}
-  const lock=a.locked.checked?{item:a.namedItem('item').value,keep:a.keep.value==='yes',consume:a.consume.checked,text:a.message.value}:null
-  const id=sel().id
-  change(p=>{((p.routes??={})[mid]??={})[id]={map,spawn,closed:a.closed.checked,lock}})
-  say('Переход в списке изменений. Сохраните после сверки.')
- }
-}
+
 function available48(m,x,y){
  const free=(x,y)=>x>=0&&y>=0&&x<m.w&&y<m.h&&!m.objects.some(o=>o.solid!==false&&(o.cells||[[o.x,o.y]]).some(([a,b])=>x===a&&y===b))
  return free(x,y)&&[[1,0],[0,1],[-1,0],[0,-1]].some(([dx,dy])=>free(x+dx,y+dy))
 }
-function back48(x,y){
- let p=picking
- if(x!==undefined&&(mid!==p.data.get('targetMap')||!available48(room(),x,y)))return say('Выберите свободную клетку целевой карты')
- picking=null;chooseRoom(p.mid);choose(p.group,p.idx)
- const f=$('door48');if(!f)return
- for(let el of f.elements)if(el.name){
-  if(el.type==='checkbox')el.checked=p.data.has(el.name)
-  else if(el.type==='radio')el.checked=p.data.get(el.name)===el.value
-  else el.value=p.data.get(el.name)
- }
- if(x!==undefined){f.elements.s0.value=x;f.elements.s1.value=y}
- f.elements.locked.onchange();f.closest('details').open=true;f.scrollIntoView({block:'nearest'})
+function doorName(k,id){
+ const o=maps()[k].objects.find(o=>o.id===id)
+ return o?pinLabel(o):id
 }
+function routeNote(t){
+ if(!t)return 'Новый проход'
+ return `<p class="routeNote">${h([t.closed?'Закрыто':'',t.action?'Сценарий · '+t.action:'',t.require?'Требуется · '+t.require:'',t.setFlag?'Устанавливается · '+t.setFlag:'',t.lock?'Ключ · '+t.lock.item:''].filter(Boolean).join('　')||'Без дополнительных условий')}</p>`
+}
+function triggers(k){
+ const m=maps()[k],r=routesOf(k)
+ return m.objects.filter(o=>o.id&&!storyAction(k,o.id)&&(r[o.id]||meta(m).passages?.includes(o.id)||/door|stairs|flight|stairwell|gate/.test(o.asset||o.id)||m.walls.some(w=>w.id===o.id&&/door|stairs|flight/.test(w.asset))))
+}
+function connectDoors(first=sel()?.id){
+ const left=mid,ls=nodes(),options=k=>triggers(k).map(o=>`<option value="${h(o.id)}">${h(pinLabel(o))} · ${h(o.id)}</option>`).join('')
+ if(!R.locations||!triggers(left).length)return report('Соединить проходом','Выберите дверь, лестницу или отметьте «Объект перехода» в свойствах и примените.')
+ const targets=Object.keys(maps()).filter(k=>k!==left&&triggers(k).length)
+ if(!targets.length)return report('Соединить проходом','Нужна вторая карта с проходом.')
+ const coords=i=>`<div class="points49">${['X','Y','Ракурс'].map((name,j)=>`<label>${name}<input required type="number" min="0" id="pt${i}${j}"></label>`).join('')}</div>
+ <button id="point${i}">Указать на карте</button> <div id="state${i}"></div>`
+ popup('Соединить проходом',`<div class="split49 pair49"><section>
+ <h3>${h(ls[left].title)}</h3><label>Проход здесь<select id="sourceDoor">${options(left)}</select></label>
+ <h4>Куда вернётся герой</h4>${coords(0)}</section>
+ <section><label>Целевая карта<select id="dest49">${destinations(targets,'')}</select></label>
+ <label>Обратный переход через<select id="destDoor"></select></label><h4>Куда попадёт герой</h4>${coords(1)}</section></div>
+ <p id="routePreview"></p><small>Существующие условия сохранятся отдельно для каждой стороны. Новые проходы будут без замка.</small><p class="bad" id="warning"></p>`,[['Соединить туда и обратно',applyPair],['Открыть цель',()=>goRoom(to.value)]])
+ const from=$('sourceDoor'),to=$('dest49'),back=$('destDoor')
+ if(first&&triggers(left).some(o=>o.id===first))from.value=first
+ function resetFrom(){
+  const target=routesOf(left)[from.value]?.map
+  if(targets.includes(target))to.value=target
+  resetTarget()
+ }
+ function resetTarget(){
+  back.innerHTML=options(to.value)
+  const match=triggers(to.value).find(o=>routesOf(to.value)[o.id]?.map===left)
+  if(match)back.value=match.id
+  setup()
+ }
+ function sides(){
+  return [[to.value,back.value,left],[left,from.value,to.value]]
+ }
+ function setup(){
+  sides().forEach(([k,key,dest],i)=>{
+   const current=routesOf(k)[key],m=maps()[dest],p=current?.spawn||m.spawn
+   const entry=m.objects.find(o=>o.id===(i?back.value:from.value))
+   let suggest=p
+   if(!current&&entry){
+    const x=Math.round(entry.x),y=Math.round(entry.y)
+    suggest=[[x,y+1,2],[x+1,y,3],[x,y-1,0],[x-1,y,1]].find(([u,v])=>available48(m,u,v))||p
+   }
+   for(let j=0;j<3;j++){
+    const n=$('pt'+i+j);n.max=[m.w-1,m.h-1,3][j];n.value=suggest[j];n.disabled=!!current;n.oninput=check
+   }
+   const b=$('point'+i);b.disabled=!!current
+   b.onclick=()=>pickCell(dest,(x,y)=>{$('pt'+i+0).value=x;$('pt'+i+1).value=y;check()})
+   $('state'+i).innerHTML=(current?'Существующий переход · '+h(ls[current.map]?.title||'ограничение'):'')+routeNote(current)
+  })
+  check()
+ }
+ function plan(){
+  const rows=[]
+  sides().forEach(([k,key,dest],i)=>{
+   const t=routesOf(k)[key],path=ls[k].title+' / '+doorName(k,key)
+   if(!key||storyAction(k,key))throw Error(path+' · нужно выбрать проход без сюжетного действия')
+   if(t?.action||t?.closed||t&&t.map!==dest)throw Error(path+' · закрыт или ведёт в другое место. Проверьте раздел «Переход» в свойствах.')
+   const spawn=[0,1,2].map(j=>{
+    const n=$('pt'+i+j)
+    if(!n.disabled&&!n.validity.valid)throw Error(path+' · проверьте координаты и ракурс')
+    return +n.value
+   })
+   if(!available48(maps()[dest],spawn[0],spawn[1])||!Number.isInteger(spawn[2])||spawn[2]<0||spawn[2]>3)throw Error(path+' · точка занята, изолирована или вне карты')
+   if(!t){
+    rows.push([k,key,{map:dest,spawn,closed:false,lock:null}])
+   }
+  })
+  return rows
+ }
+ function check(){
+  const btn=$('dialogNav').firstChild;btn.disabled=true
+  $('routePreview').textContent=ls[left].title+' / '+doorName(left,from.value)+' ↔ '+ls[to.value].title+' / '+doorName(to.value,back.value)
+  try{
+   const n=plan().length
+   $('warning').textContent=n?'':'Оба направления уже существуют.'
+   btn.disabled=!n
+  }catch(e){$('warning').textContent=e.message}
+ }
+ function applyPair(){
+  const rows=plan()
+  if(rows.length)checkedChange(p=>{for(let [k,id,t] of rows)((p.routes??={})[k]??={})[id]=t},()=>{$('modal').close();say('Проход проверен. Для записи выберите «Сохранить».')})
+ }
+ from.onchange=resetFrom;to.onchange=resetTarget;back.onchange=setup;resetFrom()
+}
+

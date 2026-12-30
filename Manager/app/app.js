@@ -1,7 +1,7 @@
 const apps={
  SancrText:['01','Тексты и диалоги','Реплики, подписи и ссылки глоссария. В игре — F8.','scenario'],
  HTMLRed:['02','Геометрия','Настройте геометрию существующих объектов поверх работающей игры.','maps'],
- MapEditor:['03','Карты','Создавайте статичные локации, проходы и пометки. Legacy доступен отдельно.','maps'],
+ MapEditor:['03','Карты','Создавайте статичные локации, проходы и пометки. <span tabindex="0" data-help="legacy">Legacy</span> доступен отдельно.','maps'],
  SancrAssetStudio:['04','Графика и анимации','Правьте листы и кадры на большом холсте, собирайте клипы и примеряйте экипировку.','studio'],
  SancrKit:['05','Сборка и сравнение','Запускайте проверки, сравнивайте версии и переносите текст.','build'],
  SancrGodot:['06','Перенос в Godot','Проверьте сценарий, откройте сцены или экспортируйте игру для Windows x64.','godot'],
@@ -25,7 +25,7 @@ async function tests(){
 async function register(){
  const v=await api('register');popup('Подключение исходной 3.4','<pre>'+h(str(v))+'</pre>',[['Сделать копию и подключить',async()=>{let res=await api('register',{revision:R.revision,confirm:true});await refresh();report('Миграция',res)}]])
 }
-async function plugins(){
+async function adapters(){
  popup('Адаптеры',`<p>Скопируйте декларативный JSON в Shared/adapters, проверьте источник и SHA-256. Включение действует после перепроверки. Изменённый файл не получает доверие автоматически.</p><nav><button onclick="openPath('adapters')">Открыть каталог</button><button onclick="refresh().then(plugins)">Перечитать</button></nav><pre>${h(str(R.adapter))}</pre>${state.plugins.map((v,i)=>`<details open><summary>${h(v.file)}</summary><pre>${h(str(v))}</pre><button ${v.error?'disabled':''} onclick="toggle(${i})">${v.enabled?'Отключить':'Включить'}</button></details>`).join('')}`)
 }
 async function toggle(i){
@@ -39,10 +39,10 @@ async function restore(){
 async function openGodot(){await api('godot',{job:'open',revision:R.revision})}
 start=()=>{
  let ops=R.operations
- root.innerHTML=`<div class="pad"><section class="card" style="border-top:2px solid #ba995f"><div class="row"><div class="grow"><div class="eyebrow">РАБОЧИЙ ПРОЕКТ　 /　 ${h(R.manifest.projectId||'—')}</div><h1>Крипты Санкр-Тор　<span style="color:#86cabc">${h(R.manifest.projectVersion)}</span></h1></div><button onclick="plugins()">Адаптеры</button><button onclick="diagnose()">Диагностика проекта · ${R.issues.length}</button></div>
+ root.innerHTML=`<div class="pad"><section class="card" style="border-top:2px solid #ba995f"><div class="row"><div class="grow"><div class="eyebrow">РАБОЧИЙ ПРОЕКТ　 /　 ${h(R.manifest.projectId||'—')}</div><h1>Крипты Санкр-Тор　<span style="color:#86cabc">${h(R.manifest.projectVersion)}</span></h1></div><button data-help="adapters" onclick="adapters()">Адаптеры</button><button onclick="diagnose()">Диагностика проекта · ${R.issues.length}</button></div>
  <nav><input class="grow" id="path" value="${h(state.path)}" placeholder="Путь к папке проекта"><button id="browse" onclick="connect()">Обзор…</button><button id="attach" onclick="if($('path').value)connect($('path').value)">Подключить</button><button id="detach" onclick="connect('')">Отключить</button></nav><div role="status" id="browseNote" aria-live="polite"></div>
  <nav><button class="primary" onclick="openPath('game')" ${ops.Preview?'':'disabled'}>▶　Запустить игру</button><button onclick="checkedCommand(build)" ${ops['Сборка']?'':'disabled'}>Собрать HTML</button><button onclick="tests()" ${ops['Сборка']?'':'disabled'}>Проверить проект</button><button onclick="verifySuite()">Сверить комплект</button><button onclick="zipProject().then(()=>refresh())">Создать ZIP-копию</button><button onclick="openPath('folder')">Папка проекта</button><button onclick="openPath('logs')">Журналы</button><button onclick="checkedCommand(openGodot)" ${state.godot&&ops.Godot?'':'disabled'}>Godot Editor</button>${ops['Регистрация']?'<button onclick="register()">Подключить Bridge 1</button>':''}</nav>
- ${R.issues.slice(0,2).map(i=>`<div class="muted"><b>${h(i.code)}</b>　${h(i.found)}. ${h(i.action)}</div>`).join('')}</section>
+ ${R.issues.slice(0,2).map(i=>`<div class="muted"><b ${i.code==='ST-LOCKED'?'data-help="locked" tabindex="0"':''}>${h(i.code)}</b>　<span ${i.code==='ST-LOCKED'&&String(i.found).includes('!ancestor_memory')?'data-help="action" tabindex="0"':''}>${h(i.found)}. ${h(i.action)}</span></div>`).join('')}</section>
  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(350px,100%),1fr))">${Object.entries(apps).map(([a,[n,t,d,k]])=>`<article class="card" style="display:flex;flex-direction:column"><div class="row"><div class="grow eyebrow">${n}　 /　 ${a}</div><span class="${R.blocked.includes(k)||!state.tools[a]?'bad':'good'}">${!state.tools[a]?'Нет файла':R.blocked.includes(k)?'Ограничения':'EXE ✓'}</span></div><h3 style="margin-top:8px">${t}</h3><div class="grow muted">${d}</div><nav><button onclick="launch('${a}')" ${state.tools[a]?'':'disabled'}>Открыть ${a}　↗</button></nav></article>`).join('')}</div>
  ${gitPanel48()}<div class="grid" style="margin-top:12px"><section class="card"><h3>Восстановление</h3><nav><select id="archives">${opt(state.backups)}</select><button onclick="restore()" ${state.backups.length?'':'disabled'}>В новую папку</button><button onclick="openPath('backups')">Архивы</button></nav></section><section class="card"><h3>Последние операции</h3>${['build','tests'].map((k,i)=>'<div>'+['Сборка','Проверки'][i]+' · '+h(state.last[k]?.project===state.path?state.last[k].date+' '+state.last[k].result.slice(0,85):'пока не запускались в Manager')+'</div>').join('')}<div class="muted">Node · ${state.node?'найден':'отсутствует'}　 Godot · ${state.godot?'найден':'укажите путь в SancrGodot'}</div></section></div></div>`
 }
@@ -101,7 +101,7 @@ async function browseProject(requested){
 let syncBusy48=false
 function gitPanel48(){
  return `<details class="card" id="gitPanel"><summary style="cursor:pointer;font-size:19px;color:#edcf89">GitHub · проекты HTML и Godot</summary>
- <p>Для Windows установите Git for Windows с Git Credential Manager. Вход выполняется в браузере на этом компьютере. Пароли и токены сюда вводить не нужно.</p>
+ <p>Эта панель работает только при установленном Git for Windows: без него нельзя ни сравнить, ни отправить изменения. Git Credential Manager входит в его стандартную установку. Вход выполняется в браузере, пароли и токены сюда вводить не нужно. Остальные инструменты работают без Git.</p>
  <nav><button onclick="github48('html','login')">Войти в GitHub</button>
  <input id="gitUser" placeholder="Имя автора коммита"><input id="gitMail" type="email" placeholder="Email автора">
  <input id="gitMsg" class="grow" placeholder="Описание изменений для публикации"></nav>

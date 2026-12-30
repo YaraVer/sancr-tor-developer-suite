@@ -19,10 +19,6 @@ body.MapEditor{font:14px/1.35 "Segoe UI",sans-serif;background:#191e1c;--line:#4
 .msplit:hover,#shelf:hover{background:#c9a754}
 .mworkspace{display:flex;flex:1;flex-direction:column;min-width:0;min-height:0}
 #shelf{height:4px;cursor:row-resize;background:#1f2c26}
-#bar2{display:flex;gap:4px;align-items:center;background:#1e2925;min-height:29px;padding:2px 6px}
-#bar2 #caption{flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#bar2 #viewScale{font-size:12px;color:#a6c2b6;min-width:40px}
-.MapEditor #root #bar2 button{padding:1px 6px;font-size:13px}
 #view{flex:1;position:relative;overflow:hidden;isolation:isolate;touch-action:none;user-select:none;cursor:crosshair;background:#171c1a}
 #plane{position:absolute;transform-origin:0 0;left:0;top:0;width:0;height:0}
 #plane>*{position:absolute}
@@ -109,13 +105,71 @@ body>header{display:none!important}
 .anchor48 em{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);font:12px sans-serif;background:#101917d9;padding:2px 4px}
 #plane .xyz{overflow:visible;pointer-events:none;width:1px;height:1px;z-index:11000;font:bold 17px sans-serif}
 #plane.all48 :is(.art,.pin):not(.pick){outline:1px solid #8fc4ffc9}
-#selected details{padding:5px;margin:6px 0;background:#1a2824;border:1px solid #41584e}
-#selected summary{cursor:pointer;color:#ecd796}
-#selected label{display:block;margin:6px 0;font-size:13px}
-#selected label.dim48{display:grid;grid-template-columns:1fr 85px;align-items:center}
-#selected input[type=range]{grid-column:1/-1;width:100%;accent-color:#e3c16e;padding:0}
-#selected input:not([type=checkbox],[type=radio]),#selected select{width:100%;min-width:0;padding:4px}
-#selected nav{flex-wrap:wrap}
-#selected pre{white-space:pre-wrap;overflow-wrap:anywhere}
-#selected input:invalid,#doorStatus{color:#ffa493}
-#keyset[hidden]{display:none}
+/* CP49. One static canvas, with property changes confined to the dialog. */
+.MapEditor #root [hidden],.MapEditor #modal [hidden]{display:none!important}
+.MapEditor #root .mbar{flex-wrap:nowrap;overflow-x:auto;flex-shrink:0}
+.MapEditor #root #mapList{display:flex;justify-content:space-between;text-align:left;overflow:hidden;text-overflow:ellipsis;min-width:9em}
+.MapEditor #mapList::after{content:""}
+.MapEditor #root .mtools :is(button,input,select,.btn){font-size:13px;padding:4px 6px}
+.MapEditor #root .mtools b{margin:8px 0 3px}
+.MapEditor #root .mtools nav{margin:2px 0 6px;gap:4px}
+.MapEditor #root .mtools .zoom49 button{padding:4px 5px}
+#viewScale{font-size:12px;margin-left:auto}
+#caption{max-width:30vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#leftReturn,#rightReturn{writing-mode:vertical-rl;letter-spacing:1px}
+.MapEditor #right #tree .treeRow button{padding:3px;flex:none;text-align:center;min-width:19px}
+.MapEditor #right #tree .treeRow .entry{flex:1;min-width:0;text-align:left}
+.MapEditor #right .headrow button:first-child{flex:1;text-align:left}
+.MapEditor #right pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.MapEditor #right #treeFilter{width:100%;margin:5px 0}
+.MapEditor #root .mtree summary{cursor:pointer;padding:5px 0}
+.MapEditor #root #logPane{white-space:pre-wrap;overflow:auto;padding:6px;overflow-wrap:anywhere}
+.MapEditor #modal{width:min(92vw,850px);padding:16px 19px;border-radius:3px;background:#22312d;border:1px solid #ac9253;box-shadow:0 12px 60px #0008}
+.MapEditor #modal::backdrop{background:#07100d8a}
+.MapEditor #modal h2,.MapEditor #modal h3,.MapEditor #modal h4{font-family:inherit;color:#f0d99c;margin:5px 0 10px}
+.MapEditor #modal h2{font-size:19px;border-bottom:1px solid #586858;padding-bottom:10px}
+.MapEditor #modal :is(button,input,select,textarea,.btn){background:#354740;color:#f3f5ef;border:1px solid #546960;border-radius:2px;padding:5px 8px;max-width:100%;min-width:0}
+.MapEditor #modal :is(input,textarea,select){background:#182421;accent-color:#dbb35e}
+.MapEditor #modal button:hover{border-color:#d6b668;background:#445950}
+.MapEditor #modal #dialogNav{position:sticky;bottom:-16px;background:#22312d;border-top:1px solid #51635b;padding:12px 0 14px;margin-top:12px;z-index:3}
+.MapEditor #modal #dialogNav button:first-child,.MapEditor #modal button.active{background:#d6b665;color:#211d15;border-color:#e0c989}
+.MapEditor #modal details{margin:8px 0;border-radius:2px;background:#1a2824;border:1px solid #41584e;padding:8px}
+.MapEditor #modal summary{cursor:pointer;color:#ecd796}
+.MapEditor #modal pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.MapEditor #modal nav{gap:5px;margin:6px 0}
+.MapEditor #modal input[type=number]{max-width:100px}
+.MapEditor #selected label,.MapEditor .split49 label{font-size:13px;display:block;margin:5px 0}
+#selected .identity49,.dims49,.split49{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 18px}
+#selected .identity49 input,#selected select,.split49 select{width:100%}
+#selected .dim48{display:grid!important;grid-template-columns:1fr 85px;align-items:center}
+.MapEditor #selected .dim48 input[type=range]{grid-column:1/-1;width:100%;padding:0}
+.MapEditor #selected #door48>label{display:inline-block;margin:5px 10px 6px 0;max-width:100%}
+#selected #door48 label:has(select){display:block}
+#selected #keyset{background:#273932;padding:5px 10px}
+#selected #keyset input[name=message]{width:100%}
+.MapEditor #modal .branch49{overflow:auto;max-height:56vh;background:#17241f;padding:9px}
+.MapEditor #modal .branch49 details{padding:0 0 0 13px;border:0;margin:0;background:none}
+.MapEditor #modal .branch49 summary{padding:0}
+.MapEditor #modal .branch49 button{margin:2px 0;border-color:transparent;text-align:left;padding:4px 6px;overflow-wrap:anywhere}
+.branch49 b{display:block;color:#ecd796;margin-top:6px}
+.branch49 .leaf{padding-left:30px}
+#links49{display:grid;gap:4px;margin:5px 0 12px;max-height:110px;overflow:auto}
+#links49 button{text-align:left}
+.pair49>section{background:#192723;padding:12px;border:1px solid #495d52}
+.pair49 h3{min-height:54px}
+.points49{display:flex;gap:5px;flex-wrap:wrap}
+.points49 input{display:block}
+.routeNote{color:#c6dccd;font-size:13px;overflow-wrap:anywhere}
+.MapEditor #modal input:invalid,.MapEditor #warning{color:#ffb3a5}
+.MapEditor #modal #warning{position:sticky;bottom:47px;margin:0;background:#22312d}
+.MapEditor #modal #warning:not(:empty){padding:8px}
+@media(max-width:850px){.split49,.dims49{grid-template-columns:1fr}}
+
+.MapEditor #selected #door48>label:has(select){display:block;width:100%}
+.MapEditor #selected #door48 input[type=number]{margin-left:5px;width:74px}
+.MapEditor #root .mtools :is(button,input,select,.btn){padding:3px 5px}
+.MapEditor #root .mtree{padding:7px}
+.MapEditor #root .mtree summary{padding:4px 0}
+.MapEditor #root .treeRow{gap:2px}
+.MapEditor #root #more49{padding:6px;border-radius:1px;background:#1a2824}
+.MapEditor #root .mbar #mapList::after{content:"▾"}
