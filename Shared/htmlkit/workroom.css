@@ -1,0 +1,51 @@
+#frame:has(#atlas){overflow:hidden;position:relative}
+#atlas{display:block;width:100%;height:100%;position:absolute;inset:0;touch-action:none;cursor:crosshair}
+#work.cartography:not(.full){grid-template-areas:'tools world list';grid-template-columns:clamp(195px,18%,285px) minmax(0,1fr) clamp(215px,22%,360px)}
+.cartography:not(.full) #left{grid-area:list}
+.cartography:not(.full) #world{grid-area:world}
+.cartography:not(.full) #right{grid-area:tools}
+#planTools{padding:0 0 10px;margin-bottom:8px;border-bottom:1px solid #53675f}
+#planTools nav{margin:7px 0}
+#planTools button{padding:5px 8px;font-size:13px;width:auto;margin:0}
+#planTools button+button{margin-left:2px}
+#work.artFull{grid-template-columns:1fr}
+#work.artFull aside{display:none}
+#work.artFull #world>nav{padding:2px 6px}
+#work.artFull #world>nav button{font-size:12px;padding:3px 7px}
+#reading button{text-align:left;width:100%;margin:2px 0;padding:10px 12px;font-size:16px;background:#1f2c29;color:#f0e2c6;border-color:#374742}
+#reading button:hover,#reading button.primary{border-color:#d5b057;color:#f7d275}
+#reading h3{margin:18px 0 8px}
+#chain>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr) minmax(0,1fr);align-items:center;margin-bottom:16px;gap:17px}
+#chain span,#chain button{overflow-wrap:anywhere;white-space:normal;display:block;width:100%;text-align:left;border-radius:4px;padding:9px}
+#chain span{position:relative;border:1px solid #435b55;border-left:3px solid #75c4ad;background:#1a2e2c;font:13px/1.35 Consolas,monospace}
+#chain span:last-child{border-left-color:#d5b057}
+#chain span::after{position:absolute;content:'→';top:calc(50% - 10px);color:#89cdbb;right:-16px}
+#chain span:last-child::after{right:auto;left:-18px}
+#chain button+button{color:#a7d8c6;background:#233531;font-size:12px;margin-top:3px}
+#manage .available{display:grid;grid-template-columns:repeat(auto-fit,minmax(184px,1fr));gap:10px}
+#manage article{margin:0;display:flex;flex-direction:column;align-items:flex-start}
+#manage article h3{flex:1}
+#operations{margin:14px 0 20px}
+#pictures button{margin:4px}
+#world nav button.primary{color:#141c18}
+#work #frame{min-height:80px}
+#frame:has(#artdesk){overflow:hidden}
+#desk{border-color:#d9b056}
+@media(max-width:1050px){#work.cartography:not(.full){grid-template-columns:178px minmax(0,1fr) 197px}#frame>div{padding:12px}#world>nav{gap:3px}#world>nav button{padding:3px 5px}}
+
+#work.hubView{display:block}
+#work.hubView #world{height:100%}
+#work.hubView aside,#work.hubView #world>nav{display:none}
+#work.hubView #frame{background:#121c22}
+#work.hubView #manage{max-width:1280px;padding:24px 4vw}
+#manage .available{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+#manage article{padding:21px;background:#1a262e;border:1px solid #38474e;border-top:2px solid #bc9d65}
+#manage article h3{font:23px Georgia,serif;color:#e3c588}
+#manage article button,#projectPath button{background:#26353e}
+#manage #operations{margin:12px 0 24px}
+#projectPath input{background:#10181d;flex:1}
+#projectPath button{padding:8px 14px}
+#searchAll{flex:1}
+#matches{max-height:36vh;overflow:auto}
+#matches pre{margin:4px 0}
+

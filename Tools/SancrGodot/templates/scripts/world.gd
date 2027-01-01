@@ -471,6 +471,7 @@ func render():
   draw_fight()
   return
  clear_actions()
+ model.stock.draw_on(self)
  player=actor(model.who,Model.iso(model.tile.x,model.tile.y),model.heading)
  player.z_index=Model.depth(model.tile.x,model.tile.y)
  tip.text="  Щелчок по клетке или объекту"
@@ -715,6 +716,46 @@ func _unhandled_input(e):
    break
  await walk_to(target)
 
+func field_open(id):
+ var o=model.stock.current(model,id)
+ if not o:return
+ var window=AcceptDialog.new()
+ window.title=o.title
+ window.exclusive=true
+ window.get_ok_button().text="Закрыть"
+ window.confirmed.connect(window.queue_free)
+ window.canceled.connect(window.queue_free)
+ var scroll=ScrollContainer.new()
+ scroll.custom_minimum_size=Vector2(420,215)
+ var list=VBoxContainer.new()
+ scroll.add_child(list)
+ window.add_child(scroll)
+ add_child(window)
+ if not o.once and not model.stock.remaining(o):model.stock.ledger.objects.erase(id)
+ fill_field(list,o,window)
+ window.popup_centered()
+
+func fill_field(list,o,window):
+ for node in list.get_children():
+  list.remove_child(node)
+  node.queue_free()
+ var rest=model.stock.remaining(o)
+ if not rest:pack_ui.label(list,o.empty)
+ for row in rest:
+  var title="Золото" if row.item=="$gold" else model.item_defs[row.item].name
+  pack_ui.label(list,title+" × "+str(int(row.qty)))
+  for n in ([1,row.qty] if row.qty>1 else [1]):
+   pack_ui.button(list,"Взять" if n==1 else "Взять все",field_take.bind(list,o,window,row.id,n))
+
+func field_take(list,o,window,key,n):
+ if not window.visible or not model.stock.take(model,o.id,key,n):
+  bottom.text="Нет места или содержимое изменилось."
+  return
+ render()
+ if has_method("autosave"):call("autosave")
+ if o.kind=="pickup" and not model.stock.remaining(o):window.queue_free()
+ else:fill_field(list,o,window)
+
 func follow_step(_pt,_dir):return true
 func route_members():return []
 func walk_to(target):
@@ -743,6 +784,9 @@ func walk_to(target):
    tip.text="Укажите Шарля"
    return
   armed=""
+  if target.get("stock51"):
+   field_open(id)
+   return
   var k=model.use(id)
   render()
   dialogue(k)

@@ -7,12 +7,8 @@ import project_picker
 import argparse,webbrowser,secrets,mimetypes,time,threading,traceback
 from urllib.parse import urlparse,unquote
 from http.server import ThreadingHTTPServer,BaseHTTPRequestHandler
-CFG=HOME/'Manager/config.json'
-def config():
- try:return load(CFG)
- except OSError:return {}
-def remember(k,v):
- cfg=config();cfg[k]=v;atomic(CFG,enc(cfg))
+import active_project as suite
+from active_project import config,remember
 def resolve(s):
  return (HOME/s).resolve()
 def execute(app,p):
@@ -44,9 +40,76 @@ class Session:
  def __init__(self,app,p):
   self.app=app;self.p=p;self.pick_lock=threading.Lock();self.candidate=None;self.last=time.monotonic();self.busy=0
   self.closing=False
- def command(self,q):
+  self.selection=suite.current()
+  self.web=bool(p and (p/'devsuite.project.json').is_file())
+  self.window=secrets.token_hex(12)
+ def follow(self):
+  self.selection=suite.current()
+  root=self.selection['root']
+  self.p=resolve(root) if root else None
+  self.web=self.selection['kind']=='html'
+  self.focus='';self.candidate=None
+  self.projects={}
+  self.window=secrets.token_hex(12)
+ def open_html(self,q):
+  import html_projects
+  auto=q.get('automatic')
+  if auto:
+   require(self.web and self.p==Path(q['root']).resolve(),'Окно проекта устарело.')
+   require((self.p/'devsuite.project.json').is_file(),'Папка активного HTML-проекта недоступна. Выберите распакованную папку или вернитесь к Native через «Файл».')
+  result=html_projects.handle(self,q)
+  if auto:
+   if self.selection['kind']=='html' and self.p==Path(self.selection['root']):
+    require(self.selection['id']==result['project']['id'],'В этой папке теперь другая игра. Откройте её вручную для подтверждения.')
+  else:
+   self.selection=suite.activate(result,self.selection['key'])
+   self.p=Path(result['path']);self.web=True;self.candidate=None
+   self.focus=''
+  return dict(result,selection=self.selection['key'])
+ def command(self,q,attachment=None):
   p=self.p;op=q['op']
+  if op=='suiteStatus':return suite.current()
+  if op=='suiteNative':
+   self.selection=suite.native(self.selection['key'])
+   return True
+  if op=='webHome':
+   return dict(app=self.app,root=str(p) if self.web and p else '',active=self.selection['kind']=='html',pending=getattr(self,'pendingImport',''),broken=self.web and not p)
+  if op in ('webLocate','webNative'):
+   target=resolve(q['path'])
+   info=suite.locate(target)
+   if op=='webLocate' and info:return info
+   if target.is_file() and target.name in ('sancr-project.json','index.html'):target=target.parent
+   is_native=not info and (target/'sancr-project.json').is_file()
+   if op=='webLocate':return dict(kind='native',path=str(target)) if is_native else None
+   require(is_native,'Выберите корень Native')
+   probe=project_picker.probe(target)
+   require(probe['ok'],probe['message'])
+   self.selection=suite.native(self.selection['key'],target.relative_to(HOME).as_posix() if target.is_relative_to(HOME) else str(target))
+   return True
+  if op=='webManagerPick':
+   require(self.app=='Manager','Выбор папки в Manager')
+   require(self.pick_lock.acquire(False),'Диалог уже открыт')
+   try:return project_picker.pick(p,config().get('lastFolder'))
+   finally:self.pick_lock.release()
+  if op=='webOpen':return self.open_html(q)
+  if op=='studioLayout' and self.web:q=dict(q,action='studioLayout');op='webStudio'
+  if op=='webStudio':
+   import studio_io
+   require(q.get('action') in ('studioDecode','studioEncode','studioLayout'),'Команда студии')
+   return studio_io.handle(dict(q,op=q['action']),suite.SETTINGS/'html-studio'/sha(enc(str(p)))[:32])
+  if op=='webLaunch':
+   current=suite.current()
+   require(self.web and current['kind']=='html' and current['key']==self.selection['key'] and p==Path(current['root']),'Сначала перейдите к активному проекту.')
+   require(q.get('token') in getattr(self,'projects',{}),'Откройте проект заново')
+   root,identity,_,_=self.projects[q['token']]
+   require(root==p and identity==current['id'] and (p/'devsuite.project.json').is_file(),'Проект изменился. Откройте его заново.')
+   a=q['app'];require(tools().get(a),'Нет приложения')
+   return subprocess.Popen(execute(a,p),cwd=HOME).pid
+  if op.startswith('web'):
+   import html_projects
+   return html_projects.handle(self,q,attachment)
   if op=='managerGit':
+   require(not self.web,'Публикация Native не применяется к HTML-проекту.')
    require(self.app=='Manager','Доступно только в Manager')
    import github_sync
    if q['mode']=='folders':
@@ -59,6 +122,7 @@ class Session:
   if op=='idle':
    self.last=time.monotonic()-115
    return True
+  if self.web or p and (p/'devsuite.project.json').is_file():raise ValueError('У HTML-проекта отдельный редактор')
   if self.app=='SancrKit':
    if op=='kitClose':
     require(self.busy<=1,'Дождитесь окончания операции перед закрытием.')
@@ -77,6 +141,10 @@ class Session:
   if op=='pick':return pick(q.get('folder',True))
   if op=='probeFolder' and self.app=='Manager':
    root=resolve(q['path'])
+   info=suite.locate(root)
+   if info:
+    if info['kind']=='import':self.pendingImport=info['path']
+    return info
    if root.name=='index.html' and root.is_file():root=root.parent
    result=project_picker.probe(root)
    if root.is_dir():remember('lastFolder',str(root))
@@ -85,16 +153,25 @@ class Session:
    root=q['path']
    if root:
     new=resolve(root)
+    info=suite.locate(new)
+    if info and info['kind']=='html':
+     self.open_html(dict(op='webOpen',root=info['path']))
+     return dict(kind='html')
+    if info and info['kind']=='import':
+     self.pendingImport=info['path']
+     return dict(kind='import')
+    if info and info['kind']=='children':raise ValueError(info['message'])
     if new.is_file() and new.name=='index.html':new=new.parent
     require(new.is_dir(),'Укажите папку с исходниками')
     if self.app=='Manager':
      info=project_picker.probe(new)
      require(info['ok'],info['message'])
      self.candidate=info
+    self.selection=suite.native(self.selection['key'],new.relative_to(HOME).as_posix() if new.is_relative_to(HOME) else str(new))
     self.p=new
-    remember('project',new.relative_to(HOME).as_posix() if new.is_relative_to(HOME) else str(new))
-   else:self.p=None;remember('project','')
-   return True
+   else:
+    self.selection=suite.native(self.selection['key'],'');self.p=None
+   return dict(kind='native',key=self.selection['key'])
   if op=='state':
    if self.app=='Manager' and q.get('quick') and p and self.candidate and str(p)==self.candidate['path']:
     r,d,a=project_picker.quick_status(self.candidate),{},{}
@@ -116,6 +193,8 @@ class Session:
    if self.app=='MapEditor' and p and r.get('scenery'):
     import map_assets
     r['scenery']['roles']=map_assets.spawn_roles(p)
+    import inventory51
+    if 'items' in d and 'maps' in d:r['local51']=inventory51.local(p,{a['id']:a for a in d['items']['items']if a['id']!='gold'},d['maps'],a)
    if self.app=='MapEditor':
     r['focus']=getattr(self,'focus','')
     import episode_tree as tree
@@ -167,6 +246,7 @@ class Session:
    import studio_io
    return studio_io.handle(q)
   if op=='launch':
+   require(suite.current()['key']==self.selection['key'],'Выбран другой проект. Дождитесь переключения.')
    a=q['app'];require(not WIN or tools().get(a),'Отсутствует приложение или интерфейс')
    return subprocess.Popen(execute(a,p),cwd=HOME).pid
   if self.app=='MapEditor' and op=='mapPreflight':
@@ -248,6 +328,10 @@ class Session:
 class Handler(BaseHTTPRequestHandler):
  def log_message(self,*args):pass
  def reply(self,b,typ='application/json',code=200):
+  if typ.startswith('text/html') and self.route() in ('','project.html'):
+   s=self.bound
+   tag=f'<script src="suite.js" data-key="{s.selection["key"]}" data-window="{s.window}"></script>'
+   b=b.replace(b'</body>',tag.encode()+b'</body>')
   self.send_response(code)
   self.send_header('Content-Type',typ)
   self.send_header('Cache-Control','no-store')
@@ -255,18 +339,59 @@ class Handler(BaseHTTPRequestHandler):
   self.send_header('X-Content-Type-Options','nosniff')
   self.send_header('Content-Length',str(len(b)))
   if typ.startswith('text/html'):
-   self.send_header('Content-Security-Policy',"default-src 'self'; connect-src 'self' data:; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; frame-src 'self' blob:; frame-ancestors 'self'; object-src 'none'; base-uri 'none'; media-src data: blob:")
+   self.send_header('Content-Security-Policy',"default-src 'self'; connect-src 'self' data:; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; frame-src 'self' blob:" + (" http://127.0.0.1:*" if getattr(self,'webui',False) else "") + "; frame-ancestors 'self'; object-src 'none'; base-uri 'none'; media-src data: blob:")
   self.end_headers();self.wfile.write(b)
  def route(self):
   s=self.server
   require(self.headers.get('Host')==s.netloc and self.path.startswith(s.prefix),'Нет доступа')
-  return unquote(urlparse(self.path).path[len(s.prefix):])
+  path=unquote(urlparse(self.path).path[len(s.prefix):])
+  self.bound=s.session
+  if path.startswith('window-'):
+   token,_,path=path.partition('/')
+   self.bound=s.windows[token]
+  return path
+ def separate_editor(self,session):
+  # MapEditor's File menu opens a second tab on the same origin. Give it
+  # its own binding so an unsaved Native map can still use the original API.
+  srv=self.server
+  token='window-'+secrets.token_urlsafe(20)
+  with srv.windows_lock:
+   for old,tab in list(srv.windows.items()):
+    if not tab.busy and time.monotonic()-tab.last>3600:
+     if hasattr(tab,'viewer'):tab.viewer.shutdown();tab.viewer.server_close()
+     del srv.windows[old]
+   child=Session(session.app,session.p)
+   child.focus='';child.pendingImport=getattr(session,'pendingImport','')
+   srv.windows[token]=child
+  self.send_response(303)
+  self.send_header('Location',srv.prefix+token+'/project.html')
+  self.send_header('Cache-Control','no-store')
+  self.end_headers()
  def do_GET(self):
   try:
-   k=self.route();s=self.server.session
+   k=self.route();s=self.bound
+   if k=='project.html' and s.app=='MapEditor' and not s.web and self.server.session is s:
+    return self.separate_editor(s)
    ui=HERE/'ui'
+   if not k and urlparse(self.path).query=='follow=1':s.follow()
+   if k in ('workroom.js','artlink.js','workroom.css','studio_bridge.js'):
+    return self.reply((HERE/'htmlkit'/k).read_bytes(),'text/css' if k.endswith('.css') else 'text/javascript')
+   if k=='artdesk.html':
+    page=read(ui/'index.html').replace('src="app.js"','src="art-app.js"')
+    tail='<link rel="stylesheet" href="art-workspace.css"><link rel="stylesheet" href="workbench.css"><script src="workbench.js"></script><script src="art-workspace.js"></script><script src="art-desk.js"></script><script src="studio_bridge.js"></script>'
+    return self.reply(page.replace('</body>',tail+'</body>').encode(),'text/html; charset=utf-8')
+   if k in ('art-app.js','art-desk.js','art-workspace.js','art-workspace.css','workbench.js','workbench.css','viewport.js','ui.css','core.js'):
+    f=(HOME/'Tools/SancrAssetStudio/app'/k[4:]) if k.startswith('art-') else ui/k
+    return self.reply(f.read_bytes(),'text/css' if k.endswith('.css') else 'text/javascript')
+   if k=='suite.js':return self.reply((ui/k).read_bytes(),'text/javascript')
    folder=HOME/('Manager' if s.app=='Manager' else 'Tools/'+s.app)/'app'
    files={'':ui/'index.html','ui.css':ui/'ui.css','core.js':ui/'core.js','app.js':folder/'app.js','game.html':(s.p or DEFAULT)/'index.html','legacy.html':next((HOME/'legacy').glob('SancrText*.html')),'viewport.js':ui/'viewport.js'}
+   if k in ('project.html','project.js','project.css','stock51.js') or (not k and s.web):
+    require(s.app in VER['tools'],'Неизвестный инструмент')
+    k=k or 'project.html'
+    self.webui=True
+    return self.reply((HERE/'htmlkit'/k).read_bytes(),{'.js':'text/javascript','.html':'text/html; charset=utf-8','.css':'text/css'}[Path(k).suffix])
+   if s.web or s.p and (s.p/'devsuite.project.json').is_file():raise ValueError('Проект изолирован')
    desk=''
    if s.app in ('Manager','QuestMaker_ST','MapEditor'):
     files['hints.js']=ui/'hints.js'
@@ -286,6 +411,9 @@ class Handler(BaseHTTPRequestHandler):
      return self.reply(page.replace('</body>','<script src="quest.js"></script>'+desk+'</body>').encode(),'text/html; charset=utf-8')
    if s.app=='QuestMaker_ST':files['episodes.css']=folder/'episodes.css'
    if s.app in ('MapEditor','HTMLRed','SancrText'):
+    if s.app=='MapEditor':
+     desk+='<script src="stock51.js"></script><script src="native_ui.js"></script>'
+     files['native_ui.js']=HERE/'htmlkit/native_ui.js'
     files.update({'editor.css':folder/'editor.css'})
     if not k:return self.reply(read(files['']).replace('<body>','<link rel="stylesheet" href="editor.css"><body class="'+s.app+'">').replace('</body>',desk+'</body>').encode(),'text/html; charset=utf-8')
     if k=='game.html':
@@ -312,24 +440,45 @@ class Handler(BaseHTTPRequestHandler):
   except (BrokenPipeError,ConnectionResetError):pass
   except Exception:self.reply(b'{}',code=404)
  def do_POST(self):
-  s=self.server.session;s.busy+=1
+  master=self.server.session;master.busy+=1;s=master
   try:
    require(self.route()=='api' and self.headers.get('Origin')=='http://'+self.server.netloc and self.headers.get('X-Sancr')=='1','Нет доступа')
-   n=int(self.headers['Content-Length']);require(0<n<50000000,'Слишком большой запрос')
-   q=json.loads(self.rfile.read(n))
-   s.last=time.monotonic()
-   try:res=s.command(q)
+   s=self.bound
+   if s is not master:s.busy+=1
+   window=self.headers.get('X-Sancr-Window')
+   require(not window or window==s.window,'Эта вкладка устарела. Сохраните локальный патч и откройте проект заново.')
+   n=int(self.headers['Content-Length']);attachment=None
+   if 'X-Sancr-File' in self.headers:
+    import html_projects
+    require(self.headers.get_content_type()=='application/octet-stream','Неверный тип файла')
+    offset=int(self.headers['X-Sancr-File'])
+    require(0<offset<=65536 and 0<n-offset<=html_projects.LIMIT,'Файл пуст или больше 150 МБ')
+    q=json.loads(self.rfile.read(offset))
+    require(q.get('op') in ('webPlan','webImport','webRecheck','webUpdate'),'Недопустимая операция для файла')
+    attachment=self.rfile.read(n-offset)
+    require(len(attachment)==n-offset,'Файл прочитан не полностью. Выберите его заново.')
+   else:
+    require(0<n<50000000,'Слишком большой запрос')
+    q=json.loads(self.rfile.read(n))
+   master.last=s.last=time.monotonic()
+   try:res=s.command(q,attachment) if attachment is not None else s.command(q)
    except Exception as e:
     if q.get('op')!='ping':
      (LOG/'errors.log').open('a',encoding='utf8').write(now()+' '+str(q.get('op'))+' '+str(e)[:1000]+'\n')
     raise
    self.reply(enc({'value':res}))
   except Exception as e:self.reply(enc({'error':str(e) or repr(e)}),code=400)
-  finally:s.busy-=1
+  finally:
+   if s is not master:s.busy-=1
+   master.busy-=1
 def serve(a):
- p=a.project if a.project!=None else config().get('project',DEFAULT.name)
+ if a.headless and os.environ.get('SANCR_TEST_SETTINGS'):
+  suite.SETTINGS=Path(os.environ['SANCR_TEST_SETTINGS']).resolve()
+ p=a.project
  s=ThreadingHTTPServer(('127.0.0.1',0),Handler)
+ s.windows={};s.windows_lock=threading.Lock()
  s.session=Session(a.app,resolve(p) if p else None);s.netloc='127.0.0.1:'+str(s.server_port);s.prefix='/'+secrets.token_urlsafe(24)+'/'
+ if a.project is None and not a.self_test:s.session.follow()
  s.session.focus=a.focus
  url='http://'+s.netloc+s.prefix
  if a.self_test:

@@ -1,0 +1,278 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "stock51",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "variants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,95}$"
+          },
+          "area": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,95}$"
+              },
+              {
+                "enum": [
+                  0,
+                  1
+                ]
+              }
+            ]
+          },
+          "baseId": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,95}$"
+          },
+          "overrides": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "image": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "damage": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 999
+              },
+              "defense": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 999
+              },
+              "a": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 999
+              },
+              "d": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 999
+              },
+              "h": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 999
+              },
+              "author": {
+                "type": "string"
+              },
+              "pages": {
+                "type": "string"
+              },
+              "readFlag": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,95}$"
+                  },
+                  {
+                    "const": ""
+                  }
+                ]
+              },
+              "craftFlag": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,95}$"
+                  },
+                  {
+                    "const": ""
+                  }
+                ]
+              },
+              "recipe": {
+                "type": "object",
+                "properties": {
+                  "need": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,95}$"
+                  },
+                  "result": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,95}$"
+                  },
+                  "amount": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 999
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "need",
+                  "result",
+                  "amount"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "required": []
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "area",
+          "baseId",
+          "overrides"
+        ]
+      }
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,95}$"
+          },
+          "area": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,95}$"
+              },
+              {
+                "enum": [
+                  0,
+                  1
+                ]
+              }
+            ]
+          },
+          "kind": {
+            "enum": [
+              "pickup",
+              "container"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "x": {
+            "type": "number",
+            "minimum": 0
+          },
+          "y": {
+            "type": "number",
+            "minimum": 0
+          },
+          "z": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 20
+          },
+          "require": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,95}$"
+              },
+              {
+                "const": ""
+              }
+            ]
+          },
+          "setFlag": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,95}$"
+              },
+              {
+                "const": ""
+              }
+            ]
+          },
+          "empty": {
+            "type": "string"
+          },
+          "gold": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 999
+          },
+          "noImage": {
+            "type": "boolean"
+          },
+          "once": {
+            "type": "boolean"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,95}$"
+                },
+                "item": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,95}$"
+                },
+                "qty": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 999
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "item",
+                "qty"
+              ]
+            }
+          },
+          "bind": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,95}$"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "area",
+          "kind",
+          "title",
+          "x",
+          "y",
+          "z",
+          "require",
+          "setFlag",
+          "empty",
+          "gold",
+          "noImage",
+          "once",
+          "rows"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "variants",
+    "objects"
+  ]
+}

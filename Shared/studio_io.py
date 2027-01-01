@@ -2,10 +2,10 @@
 from core import *
 import zlib
 ROOT=HERE/'StudioUser'
-def handle(q):
+def handle(q,layout_root=ROOT):
  op=q['op']
  if op=='studioLayout':
-  f=ROOT/'layout.json'
+  f=layout_root/'layout.json'
   if 'layout' in q:
    o=q['layout']
    require(isinstance(o,dict) and len(enc(o))<8192 and o.get('schema')==1,'Настройки интерфейса')

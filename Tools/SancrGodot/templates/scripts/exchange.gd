@@ -67,6 +67,7 @@ static func parse(text,checkpoint=false):
  for k in ["mapId","activeCharacter","flags","inventory","resources","seen","visit","quests","player","rpg"]:
   if not s.has(k):return {}
   snap[k]=s[k].duplicate(true) if s[k] is Dictionary else s[k]
+ if s.has("stock51"):snap.stock51=s.stock51
  snap.tags=s.story.tags
  if not s.story.get("flags") is Dictionary:return {}
  for scene in m.graph.values():
@@ -152,7 +153,10 @@ static func encode(native_state):
    if not States.copy_equal(source.get(k),native_state.get(k,source.get(k))):
     if not source.get(k) and not native_state.get(k):continue
     same=false
+  if not States.copy_equal(source.get("stock51",{}),m.stock.ledger):same=false
   if same:return base
+ if source.get("stock51") and not m.stock.ledger:return ""
+ if not States.copy_equal(source.get("stock51",{}),m.stock.ledger) and (native_state.get("battle") or source.get("battle") or native_state.flags.get("campaignStarted") or source.get("beforeCampaign")):return ""
  if native_state.flags.get("campaignStarted") and (not source or source.mapId=="fork"):return fork_origin(native_state)
  if source.get("mapId") in Episodes.IDS and source.get("phase") not in ["final","ending"]:
   return chapter_chain(native_state,source,base)
@@ -242,6 +246,7 @@ static func encode(native_state):
    g.school.xp=p.school
    g.spells.fire.xp=p.spell
    g.spells.fire.boost=p.boost
+ if m.stock.ledger:s.stock51=m.stock.ledger
  for id in m.item_defs:s.inventory[id]=m.bag.get(id,0)
  s.pack.items=m.carried.duplicate(true)
  for it in s.pack.items:

@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "left": 205,
-  "right": 237,
+  "right": 236,
   "bottom": 125,
   "hideLeft": false,
   "hideRight": false,
-  "hideBottom": true,
+  "hideBottom": false,
   "tool": "Карандаш",
   "color": "#000000",
   "brush": 1,
@@ -15,5 +15,5 @@
   "onion": false,
   "speed": "1",
   "fit": false,
-  "zoom": 1.4467592592592595
+  "zoom": 7.464959999999998
 }

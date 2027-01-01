@@ -18,6 +18,7 @@ def audit(p):
    name=Path(k).stem
    dest='scripts/model.gd' if '/systems/' in k or name in ['state','iso'] else 'scripts/world.gd'
    if name in ['opponents','combat','magic','priest','progression']:dest='scripts/combat.gd'
+   if name in ('stock51','transfer51'):dest='scripts/stock51.gd'
    if name=='store':dest='scripts/storage.gd'
    if name in ('view','input','windows','conversation','party','episodes','study','tooltip','profile'):dest='scripts/game.gd'
    if name=='windows':dest='ui/desk.gd'
@@ -28,7 +29,11 @@ def audit(p):
    if name in ('grid','draughts','research'):dest='scripts/'+{'grid':'grid','draughts':'stones','research':'study'}[name]+'.gd'
    links.append(dict(file=k,target=dest,status='ручная сверка',dependencies={term:s.count(term) for term in ['document','S.','D.','localStorage','animate(','@keyframes','Audio','innerHTML'] if term in s}))
   elif k.startswith(('data/','assets/')):links.append(dict(file=k,target=k,status='копирование',sha256=sha(f.read_bytes())))
- return dict(templateRevision=template_revision(),revision=r['revision'],project=r['manifest'],target='4.8',maps={k:dict(objects=len(v['objects']),walls=len(v['walls']),spawn=v['spawn']) for k,v in d['maps'].items()},sourceFiles={f:sum(1 for x in (p/f).rglob('*') if x.is_file()) for f in ['src','assets','styles','data','tests','docs']},html=sha((p/'index.html').read_bytes()),mapping=links,remaining=['Проверить больше игровых маршрутов с разными начальными условиями и сочетаниями боевых эффектов','Доработать подробности профиля, анимации, эффекты и редкие состояния интерфейса','Проверить смену снаряжения между боями и длинные продолжения в HTML после вытеснения журнала','Проверить новую сборку игры в Windows'],warnings=['Native сохраняется без изменения. Визуальный слой стен, пола, кровати и костюмов воспроизведён частично. Переходы с неперенесёнными условиями могут отличаться.','Тайл Legacy загружается отдельным скриптом.'])
+ result=dict(templateRevision=template_revision(),revision=r['revision'],project=r['manifest'],target='4.8',maps={k:dict(objects=len(v['objects']),walls=len(v['walls']),spawn=v['spawn']) for k,v in d['maps'].items()},sourceFiles={f:sum(1 for x in (p/f).rglob('*') if x.is_file()) for f in ['src','assets','styles','data','tests','docs']},html=sha((p/'index.html').read_bytes()),mapping=links,remaining=['Проверить больше игровых маршрутов с разными начальными условиями и сочетаниями боевых эффектов','Доработать подробности профиля, анимации, эффекты и редкие состояния интерфейса','Проверить смену снаряжения между боями и длинные продолжения в HTML после вытеснения журнала','Проверить новую сборку игры в Windows'],warnings=['Native сохраняется без изменения. Визуальный слой стен, пола, кровати и костюмов воспроизведён частично. Переходы с неперенесёнными условиями могут отличаться.','Тайл Legacy загружается отдельным скриптом.'])
+ if 'stock51' in d:
+  result['warnings'].append('Предметы v1 · частичный перенос. Подбор и остатки в обычной локации, текст и простой рецепт. Выдача внутри боя и обмен изменёнными остатками в эпизодах не подтверждены.')
+  result['itemsContract']=1
+ return result
 def glossary(p,d):
  # Stage 3.4 literal only. Never execute code from a selected project.
  import ast

@@ -39,7 +39,7 @@ async function restore(){
 async function openGodot(){await api('godot',{job:'open',revision:R.revision})}
 start=()=>{
  let ops=R.operations
- root.innerHTML=`<div class="pad"><section class="card" style="border-top:2px solid #ba995f"><div class="row"><div class="grow"><div class="eyebrow">РАБОЧИЙ ПРОЕКТ　 /　 ${h(R.manifest.projectId||'—')}</div><h1>Крипты Санкр-Тор　<span style="color:#86cabc">${h(R.manifest.projectVersion)}</span></h1></div><button data-help="adapters" onclick="adapters()">Адаптеры</button><button onclick="diagnose()">Диагностика проекта · ${R.issues.length}</button></div>
+ root.innerHTML=`<div class="pad"><section class="card" style="border-top:2px solid #ba995f"><div class="row"><div class="grow"><div class="eyebrow">РАБОЧИЙ ПРОЕКТ　 /　 ${h(R.manifest.projectId||'—')}</div><h1>Крипты Санкр-Тор　<span style="color:#86cabc">${h(R.manifest.projectVersion)}</span></h1></div><button onclick="location.href='project.html'">HTML-проекты</button><button data-help="adapters"  onclick="adapters()">Адаптеры</button><button onclick="diagnose()">Диагностика проекта · ${R.issues.length}</button></div>
  <nav><input class="grow" id="path" value="${h(state.path)}" placeholder="Путь к папке проекта"><button id="browse" onclick="connect()">Обзор…</button><button id="attach" onclick="if($('path').value)connect($('path').value)">Подключить</button><button id="detach" onclick="connect('')">Отключить</button></nav><div role="status" id="browseNote" aria-live="polite"></div>
  <nav><button class="primary" onclick="openPath('game')" ${ops.Preview?'':'disabled'}>▶　Запустить игру</button><button onclick="checkedCommand(build)" ${ops['Сборка']?'':'disabled'}>Собрать HTML</button><button onclick="tests()" ${ops['Сборка']?'':'disabled'}>Проверить проект</button><button onclick="verifySuite()">Сверить комплект</button><button onclick="zipProject().then(()=>refresh())">Создать ZIP-копию</button><button onclick="openPath('folder')">Папка проекта</button><button onclick="openPath('logs')">Журналы</button><button onclick="checkedCommand(openGodot)" ${state.godot&&ops.Godot?'':'disabled'}>Godot Editor</button>${ops['Регистрация']?'<button onclick="register()">Подключить Bridge 1</button>':''}</nav>
  ${R.issues.slice(0,2).map(i=>`<div class="muted"><b ${i.code==='ST-LOCKED'?'data-help="locked" tabindex="0"':''}>${h(i.code)}</b>　<span ${i.code==='ST-LOCKED'&&String(i.found).includes('!ancestor_memory')?'data-help="action" tabindex="0"':''}>${h(i.found)}. ${h(i.action)}</span></div>`).join('')}</section>
@@ -88,11 +88,22 @@ async function browseProject(requested){
   $('path').title=requested
   locationStatus('Проверка… Ищем паспорт и файлы корня проекта.')
   const result=await api('probeFolder',{path:requested})
+  if(result.kind==='import'){
+   location.href='project.html#import-folder'
+   return
+  }
+  if(result.kind==='html'){
+   locationStatus('Проверяю HTML-проект…')
+   await api('connect',{path:result.path})
+   location.replace('./?follow=1')
+   return
+  }
   if(!result.ok){
    locationStatus('Manager · '+result.path+' · '+result.message,true,result.children)
    return
   }
-  await api('connect',{path:result.path})
+  const linked=await api('connect',{path:result.path})
+  window.SuiteLink?.accept(linked.key)
   await refresh(false,true)
   locationStatus(result.message,!result.usable)
  }catch(e){locationStatus('Manager · '+(requested||'Обзор')+' · '+e.message+' Проверьте путь, доступ и паспорт проекта.',true)}

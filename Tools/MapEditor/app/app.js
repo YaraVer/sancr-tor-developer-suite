@@ -245,7 +245,7 @@ function draw(){
   html+=`<span class="anchor48" style="${at(x,y,o.z||0,16000)}">${guide48.anchors?'⊕':''}${guide48.labels?'<em>'+h(pinLabel(o))+'</em>':''}</span>`
  })
  $('plane').classList.toggle('all48',guide48.frames)
- $('plane').innerHTML=html+battleFigures()+'<div class="guide" id="guide" hidden></div>'
+ $('plane').innerHTML=html+battleFigures()+stockArt51()+'<div class="guide" id="guide" hidden></div>'
 }
 function fitBounds(){const m=room(),w=(m.w+m.h)*48,z=m.wallHeight||160
  return {x:(m.w-m.h)*24,y:(m.w+m.h-2)*12-z/2,width:w+52,height:w/2+z+42}}
@@ -257,7 +257,7 @@ function choose(g,i){
   if(w!==-1){g='walls';i=w}
  }
  group=g;idx=i;mode='select';placing='';tab='tree';draw();if($('right').hidden)foldPanel('right');panel();toolsActive()}
-function changeMode(k){mode=k;placing='';toolsActive();if(['lock','unlock'].includes(k)){collisions=true;$('coll').classList.add('active');draw()}}
+function changeMode(k){if(k!=='loot51'){$('ghost51')?.remove();stroke51=null}mode=k;placing='';toolsActive();if(['lock','unlock'].includes(k)){collisions=true;$('coll').classList.add('active');draw()}}
 function toolsActive(){document.querySelectorAll('[data-mode]').forEach(n=>n.classList.toggle('active',n.dataset.mode===mode));say(({select:'Выберите объект · тяните за рамку для изменения размера',place:'Поставьте на карту · '+pinLabel({asset:placing}),brush:'Выберите клетки для рисования',spawn:'Укажите клетку старта',note:'Укажите место пометки',lock:'Заблокировать свободные клетки',unlock:'Снять нарисованную блокировку'})[mode]||'Укажите клетку')}
 function brushAction(x,y){
  if(mode==='drop'){tileKey=meta().floor?.[x+','+y]||'atlas/terrain'+terrain(room())+'.webp';changeMode('brush');return}
@@ -290,6 +290,11 @@ function interact(){
   if(e.button!==0||locked())return
   const [x,y]=coord(e),target=e.target.closest('[data-g]'),edge=e.target.dataset.edge
   if(picking)return resumePick(x,y)
+  const item51=e.target.closest('[data-stock]')
+  if(item51&&mode==='select')return stockTools51().edit(item51.dataset.stock)
+  if(mode==='loot51'&&inMap(x,y)){
+   stroke51=new Map();stroke51.origin=[x,y];paint51(x,y);v.setPointerCapture(e.pointerId);return
+  }
   if(e.altKey&&inMap(x,y)){update(m=>{m.spawn.splice(0,2,x,y)});return}
   if(mode==='select'&&target){
    let rect=target.getBoundingClientRect(),ar=target.offsetHeight
@@ -307,10 +312,17 @@ function interact(){
  v.onpointermove=e=>{
   let [x,y]=coord(e);lastCell=[x,y];$('coords').textContent='X '+x+'　Y '+y+'　Z '+(sel()?.z||0)
   $('guide').hidden=!inMap(x,y);$('guide').style.cssText=at(x,y,0,9000)
+  if(stroke51&&inMap(x,y))paint51(x,y)
+  if(mode==='loot51')ghost51(x,y)
   if(drag?.painting&&inMap(x,y)&&String(drag.pt)!==String([x,y])){brushAction(x,y);drag.pt=[x,y];if(drag.undo>=0)undo.splice(drag.undo+1)}
  }
- v.onpointercancel=()=>{drag=null}
+ v.onpointercancel=()=>{drag=null;stroke51=null}
  v.onpointerup=e=>{
+  if(stroke51){
+   let placed=[...stroke51.values()];stroke51=null
+   if(placed.length)stockChange51(s=>s.objects.push(...placed))
+   return
+  }
   let d=drag;drag=null
   if(!d||d.painting||Math.hypot(d.u-e.clientX,d.v-e.clientY)<3)return
   let [x,y]=coord(e)
@@ -372,7 +384,9 @@ function tree(){
   }).join('')
   html+=`<details data-section="${g}" ${expanded[g]||group===g&&idx>=0||filter?'open':''}><summary>${name} · ${entries.length}</summary>${list}</details>`
  }
- $('tree').innerHTML=html
+ $('tree').innerHTML=html+stockList51()
+ for(const b of $('tree').querySelectorAll('[data-edit51]'))b.onclick=()=>stockTools51().edit(b.dataset.edit51)
+ for(const b of $('tree').querySelectorAll('[data-toggle51]'))b.onclick=()=>{let k='stock/'+b.dataset.toggle51;hiddenRows.has(k)?hiddenRows.delete(k):hiddenRows.add(k);draw();tree()}
  for(const d of $('tree').querySelectorAll('details'))d.ontoggle=()=>{if(d.isConnected&&!filter)expanded[d.dataset.section]=d.open}
 }
 function toggleRow(g,i){
@@ -630,10 +644,10 @@ function ensureId(m,o){
 function contents(){
  const o=sel(),a=meta().containers?.[o.id]||[]
  function alter(fn){update((m,v)=>{let id=ensureId(m,v);fn((meta(m,true).containers??={})[id]??=[])});contents()}
- popup('Содержимое · '+pinLabel(o),`<p>Предметы привязаны к ID объекта. Выдачу игроку определяет обработчик.</p><div id="stock">${a.map((v,i)=>`<nav>${h(items().find(t=>t.id===v.itemId)?.name)} × ${v.qty} <button data-id="${i}" data-op="-1">↑</button><button data-id="${i}" data-op="1">↓</button><button data-id="${i}" data-op="0">Удалить</button></nav>`).join('')}</div><select id="itemId">${items().map(t=>`<option value="${h(t.id)}">${h(t.name)} · ${h(t.id)}</option>`).join('')}</select> ${numeric('qty','Количество',1)}`,[['Добавить предмет',()=>{let qty=num('qty'),itemId=val('itemId');if(Number.isInteger(qty)&&qty>0)alter(arr=>arr.push({itemId,qty}))}],['Создать предмет',()=>itemForm()],['Свойства предмета',()=>itemForm(val('itemId'))]])
+ popup('Содержимое · '+pinLabel(o),`<p>Предметы привязаны к ID объекта. Выдачу игроку определяет обработчик.</p><div id="stock">${a.map((v,i)=>`<nav>${h(items().find(t=>t.id===v.itemId)?.name)} × ${v.qty} <button data-id="${i}" data-op="-1">↑</button><button data-id="${i}" data-op="1">↓</button><button data-id="${i}" data-op="0">Удалить</button></nav>`).join('')}</div><select id="itemId">${items().map(t=>`<option value="${h(t.id)}">${h(t.name)} · ${h(t.id)}</option>`).join('')}</select> ${numeric('qty','Количество',1)}`,[['Добавить предмет',()=>{let qty=num('qty'),itemId=val('itemId');if(Number.isInteger(qty)&&qty>0)alter(arr=>arr.push({itemId,qty}))}],['Создать предмет',()=>itemForm()],['Свойства предмета',()=>itemForm(val('itemId'))],...(o.id&&meta().authored?.includes(o.id)?[['Игровой контейнер',bindStock51]]:[])])
  $('stock').onclick=e=>{let i=+e.target.dataset.id,k=+e.target.dataset.op;if(Number.isInteger(i))alter(arr=>{if(!k)arr.splice(i,1);else if(arr[i+k])arr.splice(i+k,0,arr.splice(i,1)[0])})}
 }
-function itemForm(key){
+function itemForm(key,fromLibrary=false){
  let o=items().find(a=>a.id===key)||{id:uid('item'),category:'#materials',image:'assets/ui/stock/healing_potion.png'}
  let icons=Object.keys(state.assets).filter(k=>k.endsWith('.png')).map(k=>'assets/'+k)
  dialog('Предмет · data/items.json',field('iid','ID',o.id)+field('iname','Название',o.name)+field('icon','Значок',o.icon)+`<textarea id="idesc" placeholder="Описание">${h(o.description)}</textarea><select id="icategory">${opt(Object.keys(state.data.interface.tabs).filter(k=>k.startsWith('#')),o.category)}</select><label><input id="stack" type="checkbox" ${o.stackable?'checked':''}> Стопка</label> <span>Размер в Stage 3.4 · 1 × 1</span><p><select id="image">${opt(icons,o.image)}</select></p><details><summary>Механика · только чтение</summary><pre>${h(str(o))}</pre></details>`,()=>{
@@ -642,7 +656,7 @@ function itemForm(key){
   if(!v.name||!v.category||id==='gold')throw Error('Проверьте название и категорию. Золото ведёт игровая система.')
   if(key)for(let k in v)if(v[k]===(o[k]??(k==='stackable'?false:'')))delete v[k]
   change(p=>{(p.items??={})[id]={...p.items?.[id],...v}})
-  setTimeout(()=>{contents();$('itemId').value=id})
+  setTimeout(()=>{if(fromLibrary)return openStock51();contents();$('itemId').value=id})
  });$('iid').readOnly=!!key
 }
 
@@ -701,7 +715,7 @@ function splitter(id){
  s.ondblclick=()=>side.style.width=''
 }
 function fileMenu(){
- popup('Файл',`<h3>О проекте</h3><b>Native · ${h(R.manifest.projectVersion)}　${h(R.status)}</b><p>${h(state.path)}</p><nav><button onclick="$('modal').close();connect()">Открыть папку проекта</button><button onclick="$('modal').close();api('pick',{folder:false}).then(p=>p&&connect(p))">Открыть index.html</button><button onclick="$('modal').close();refresh(true)">Перечитать</button></nav><h3>Импорт/Экспорт</h3><nav><label class="btn">Открыть Native JSON<input id="importNative" type="file" hidden accept=".json" onchange="importMap(this.files[0])"></label><button onclick="nativeExport()">Экспорт</button><a target="_blank" rel="noopener" href="tile/editor.html">Tilemap / Legacy ↗</a></nav>`,[['Диагностика',diagnose]])
+ popup('Файл',`<h3>О проекте</h3><b>Native · ${h(R.manifest.projectVersion)}　${h(R.status)}</b><p>${h(state.path)}</p><nav><button onclick="$('modal').close();connect()">Открыть папку проекта</button><button onclick="$('modal').close();api('pick',{folder:false}).then(p=>p&&connect(p))">Открыть index.html</button><button onclick="$('modal').close();refresh(true)">Перечитать</button></nav><h3>Импорт/Экспорт</h3><nav><a target="_blank" rel="noopener" href="project.html">Отдельный HTML-проект</a><label class="btn">Открыть Native JSON<input id="importNative" type="file" hidden accept=".json" onchange="importMap(this.files[0])"></label><button onclick="nativeExport()">Экспорт</button><a target="_blank" rel="noopener" href="tile/editor.html">Tilemap / Legacy ↗</a></nav>`,[['Диагностика',diagnose]])
 }
 async function importMap(f){
  try{
@@ -728,6 +742,8 @@ function toolbar(){
  let actions=a=>Object.entries(a).map(([k,t])=>`<button data-mode="${k}" onclick="changeMode('${k}')">${t}</button>`).join('')
  return `<nav class="zoom49">${viewKeys()}</nav>
  <nav><button id="undo49" onclick="historyStep(false)">Отменить</button><button id="redo49" onclick="historyStep(true)">Вернуть</button></nav>
+ <nav><button id="stockLibrary51" onclick="openStock51()">Предметы</button><button onclick="newContainer51()">Контейнер</button></nav>
+ <label>Шаг предметов <input type="number" value="1" min="1" max="12" id="step51"></label>
  <b>Рисование</b><nav>${actions({brush:'Кисть',erase:'Ластик',fill:'Заливка',drop:'Пипетка'})}</nav>
  <label>Размер кисти <input id="brush" type="number" min="1" max="12" value="${brush}" onchange="brush=Math.max(1,Math.min(12,Math.floor(+this.value)))"></label>
  <b>Объекты</b><nav>${actions({select:'Выбрать',spawn:'Старт',note:'Пометка'})}<button onclick="switchTab('lib')">Добавить</button>

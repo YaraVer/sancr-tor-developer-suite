@@ -1,6 +1,6 @@
-# Санкр-Тор · DeveloperSuite CP50
+# Санкр-Тор · DeveloperSuite CP51.3
 
-30 декабря 2026 года · Stage 3.4
+31 декабря 2026 года · Stage 3.4
 
 Комплект разработки и игры «Санкр-Тор»: мастерская `Manager.exe`, семь инструментов,
 эталонная HTML-игра, данные и ассеты, нативная сборка Godot 4.8 для Windows.
@@ -8,7 +8,7 @@
 ## С чего начать
 
 - `START_RU.txt` — краткая инструкция по запуску и составу комплекта.
-- `CP50_REPORT.md` — отчёт о проверках CP50, границах приёмки и ограничениях.
+- `CP51_REPORT.md` — отчёт о проверках CP51, границах приёмки и ограничениях.
 - `CONTINUATION_STATE.md` — контрольная точка и следующая операция.
 - `WINDOWS_ACCEPTANCE.md` — приёмка на Windows x64, включая проверку игры.
 - `Sancr-Tor_Stage_3_4/index.html` — эталонная HTML-игра; `Sancr-Tor_Stage_3_4/` — исходники и данные.
@@ -16,6 +16,15 @@
 
 Целостность поставки проверяется по `SUITE_SHA256SUMS.txt` (манифест пересчитан по фактическому составу CP50).
 Версии инструментов зафиксированы в `VERSION.json`.
+
+## Что изменилось в CP51.3
+
+Поддержка внешних HTML-проектов в Manager и семи инструментах: общий выбор активного проекта
+(`Manager/active-html.json`, `Shared/html_projects.py`, `Shared/active_project.py`), общий модуль
+`Shared/htmlkit/` для анализа и редактирования, предметный контракт (`Shared/inventory51.py`,
+`Shared/schemas/stock51.json`, `Shared/schemas/html-changes51.json`), перенос остатков между HTML и Godot,
+новые проверки в `tests/`. Версии инструментов обновлены в `VERSION.json` (toolVersion 1.5.4).
+Подробности — в `CP51_REPORT.md`, `WORK_LOG.md` и `CONTINUATION_STATE.md`.
 
 ## Что изменилось в CP50
 
@@ -45,7 +54,7 @@ python3 tests/cp50_graph.py
 
 Тот же файл публикуется как вложение релиза через **GitHub Actions**:
 - workflow: `.github/workflows/release-sancrtor.yml` (срабатывает на тег `v*` или вручную),
-- последний релиз: https://github.com/YaraVer/sancr-tor-developer-suite/releases/tag/v1.0.0.
+- релиз CP51.3: https://github.com/YaraVer/sancr-tor-developer-suite/releases/tag/v1.1.0.
 
 Рядом с `SancrTor.exe` оставьте `SancrTor.pck` и сохраните дерево папок
 (аудио читается из `Sancr-Tor_Stage_3_4/assets/audio`). Полная структура PE/PCK,

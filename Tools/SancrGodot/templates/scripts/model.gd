@@ -3,6 +3,7 @@ extends RefCounted
 const steps = [Vector2i.RIGHT,Vector2i.DOWN,Vector2i.LEFT,Vector2i.UP]
 const Grid=preload("res://scripts/grid.gd")
 const Stones=preload("res://scripts/stones.gd")
+var stock=preload("res://scripts/stock51.gd").new()
 var origin=""
 # Consecutive chapter exits and actual moves since the last exit.
 const Branches=preload("res://scripts/branches.gd")
@@ -97,6 +98,7 @@ func _init():
   if item.get("initial",0)>0:
    if item.id=="gold":bag.gold=int(item.initial)
    else:grant(item.id,int(item.initial))
+ stock.setup(self)
  enter(area)
  var rules=read_data("tactics")
  for id in rules.heroes:
@@ -465,6 +467,7 @@ func equip(uid,slot,hero=""):
 
 func snapshot():
  var state={"mode":"play","htmlSource":origin,"visited":visited,"heading":heading,"journey":journey,"trail":trail,"rpg":paths.state,"stones":stones,"progress":progress,"visit":visit,"mapId":area,"player":{"x":tile.x,"y":tile.y},"activeCharacter":who,"flags":flags,"inventory":bag,"seen":seen,"episodeIndex":episode_index,"tags":tags,"resources":resources,"quests":quests,"journal":journal,"pack":{"items":carried,"serial":serial},"history":history,"previous":previous,"transcript":transcript}.duplicate(true)
+ if stock.ledger:state.stock51=stock.ledger.duplicate(true)
  if branches:state.branches=branches.duplicate(true)
  if pack_ops:state.packOps=pack_ops.duplicate(true)
  return state
@@ -551,6 +554,7 @@ func restore(s):
  if heading< -1 or heading>3:return false
  if not s.get("packOps",[]) is Array:return false
  pack_ops=s.get("packOps",[]).duplicate(true)
+ if not stock.valid(s.get("stock51",{})):return false
  if not s.get("branches",{}) is Dictionary:return false
  branches=s.get("branches",{}).duplicate(true)
  for row in branches.values():
@@ -565,6 +569,7 @@ func restore(s):
  area=s.mapId
  tile=p
  who=s.activeCharacter
+ stock.ledger=s.get("stock51",{}).duplicate(true)
  flags=s.flags
  bag=s.inventory
  seen=s.seen

@@ -212,6 +212,13 @@ def inspect(p):
        a='characters/pixel/'+i+'_'+pose+'.png';b=assets[a];require((b['w'],b['h'])==wh,a)
     if k=='studio':validate_studio(x,data,assets)
    check(k,extra)
+  if (p/'data/stock51.json').is_file():
+   try:
+    import inventory51
+    data['stock51']=inventory51.native(p,data['items'],data['maps'],assets)
+   except Exception as e:
+    issue('maps','ST-STOCK','data/stock51.json',str(e),'Схема 1','Проверьте варианты и ссылки на карты.')
+    blocked.update(('items','godot','project'))
   try:
    s=snapshot(p/'index.html')
    require('tools-bridge.js' in read(p/'src/modules.txt') and 'SancrToolsBridge' in read(p/'src/tools-bridge.js') and s['info']['bridgeApiVersion']==m['bridgeApiVersion'],'Нет ожидаемого контракта HTML')
@@ -422,6 +429,13 @@ def apply(p,q,app=None):
     rows.insert(i+1,{'speaker':op['speaker'],'text':op['text']})
    else:raise ValueError('Операция')
    changed.add('scenario')
+  if 'stock51' in q:
+   require(app=='MapEditor' and {'maps','items'}<=set(allowed),'Запись библиотеки недоступна')
+   import inventory51
+   inventory51.write_native(p,q['stock51'],d,assets,files)
+  if 'stock51' in d and 'stock51' not in q and changed&{'maps','items'}:
+   import inventory51
+   inventory51.native(p,d['items'],d['maps'],assets)
   for k in changed:
    fn='data/'+k+'.json'
    if d[k]!=load(p/fn):files[fn]=mapguard.encode_native((p/fn).read_bytes(),d[k],sources=q.get('nativeSources')) if k=='maps' else enc(d[k])

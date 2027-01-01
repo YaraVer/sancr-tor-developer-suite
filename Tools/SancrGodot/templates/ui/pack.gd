@@ -191,6 +191,9 @@ func inventory(m):
  if selected:
   var d=m.item_defs[selected.id]
   label(footer,d.name)
+  if can_edit and selected.owner!="chest" and not w.fight.battle and m.stock.defs:
+   if d.get("pages"):button(footer,"Перечитать" if m.stock.ledger.get("read",{}).get(d.id) else "Читать",stock_action.bind(selected.uid,"read"))
+   if d.has("recipe"):button(footer,"Изготовить",stock_action.bind(selected.uid,"craft"))
   if can_edit and selected.owner!="chest":
    if selected.slot:button(footer,"Снять",w.wear.bind(chosen,""))
    else:
@@ -210,6 +213,23 @@ func inventory(m):
  else:
   label(footer,"Выберите предмет. Наведите указатель для описания.")
   if can_edit and not m.flags.get("kit34") and not w.in_study():button(footer,"Комплект для примерки",w.give_kit)
+func stock_action(uid,action):
+ if w.fight.battle:return
+ var text=w.model.stock.use(w.model,uid,action)
+ if not text:return
+ if w.has_method("autosave"):w.autosave()
+ redraw()
+ var window=AcceptDialog.new()
+ window.title="Предмет"
+ var copy=RichTextLabel.new()
+ copy.text=text
+ copy.custom_minimum_size=Vector2(480,290)
+ window.add_child(copy)
+ window.confirmed.connect(window.queue_free)
+ window.canceled.connect(window.queue_free)
+ add_child(window)
+ window.popup_centered()
+
 func change_row(i):
  row=i
  pick=0

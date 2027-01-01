@@ -3,7 +3,7 @@ import re,json,copy
 import mapguard
 from pathlib import Path
 BASE={'op','confirm','revision','build'}
-SCOPES={'SancrKit':{'text'},'MapEditor':{'parents','routes','maps','mapId','items','images','nativeSources'},
+SCOPES={'SancrKit':{'text'},'MapEditor':{'stock51','parents','routes','maps','mapId','items','images','nativeSources'},
         'HTMLRed':{'maps','mapId'},'SancrText':{'text','lines','captions'},
         'SancrAssetStudio':{'studio','images'}}
 GEO={'x','y','n','z','angle','width','height','pivotX','pivotY','depthOffset','flip','solid','cells','asset','dir'}

@@ -7,7 +7,11 @@ function fail(e){say(e.message||e,true)}
 onunhandledrejection=e=>{fail(e.reason);console.error(e.reason)}
 window.addEventListener('error',e=>fail(e.message))
 async function api(op,q={}){
- const r=await fetch('api',{method:'POST',headers:{'Content-Type':'application/json','X-Sancr':'1'},body:JSON.stringify({op,...q})})
+ const done=window.SuiteLink?.begin()
+ try{return await callNative(op,q)}finally{done?.()}
+}
+async function callNative(op,q){
+ const r=await fetch('api',{method:'POST',headers:{'Content-Type':'application/json','X-Sancr':'1',...window.SuiteLink?.headers()},body:JSON.stringify({op,...q})})
  const v=await r.json();if(v.error)throw Error(v.error);return v.value
 }
 setInterval(()=>api('ping').catch(()=>say('Связь потеряна. Выгрузите патч перед закрытием.',true)),20000)
@@ -68,6 +72,10 @@ async function save(){
   let prev=state.data.transitions[src]?.[id]||{}
   lines.push(...diff(Object.fromEntries(Object.keys(route).map(k=>[k,prev[k]])),route,'/transitions/'+src+'/'+id))
  }
+ if(P.stock51){
+  lines.push(...diff(state.data.stock51||{schemaVersion:1,objects:[],variants:[]},P.stock51,'/stock51'))
+  if(!state.data.stock51)lines.push('Подключить предметы к HTML этой копии · data/stock51.json, tools/build.py, tools/stock_compile51.py, src/inventory/stock51.js и transfer51.js. Для Godot требуется отдельная проверка.')
+ }
  if(P.parents)lines.push(...diff({},P.parents,'/locations/parent'))
  for(const [id,patch] of Object.entries(P.items||{})){
   let item=state.data.items.items.find(v=>v.id===id)||{}
@@ -92,6 +100,7 @@ async function refresh(ask=false,quick=false){
  if(ask&&dirty()&&!confirm('Отбросить несохранённые изменения?'))return
  state=await api('state',{quick,authorView:true});R=state.report;P={};undo=[];redo=[];externalDirty=false;projectBar();say(R.status+' · '+R.issues.length+' замеч.')
  if((!state.path||R.blocked.includes('project')&&!['HTMLRed','MapEditor'].includes(state.app))&&state.app!=='Manager'){
+  if(state.app==='SancrKit'){await start();if(!state.path)root.innerHTML='<div class="pad"><a href="project.html">Открыть, создать или импортировать HTML-проект</a> <button onclick="connect()">Подключить Native</button></div>';return}
   root.innerHTML='<div class="pad"><h2>'+h(R.status)+'</h2><button onclick="connect()">Выбрать проект</button> <button onclick="diagnose()">Диагностика</button></div>';return
  }
  await start();flag()
@@ -100,7 +109,11 @@ async function connect(path){
  if(state.app==='Manager'&&path!=='')return browseProject(path)
  if(dirty()&&!confirm('Оставить текущие правки без сохранения?'))return
  if(path===undefined){path=await api('pick');if(!path)return}
- await api('connect',{path});await refresh()
+ const linked=await api('connect',{path})
+ if(linked.kind==='import')return location.assign('project.html#import-folder')
+ if(linked.kind==='html')return location.replace('./?follow=1')
+ window.SuiteLink?.accept(linked.key)
+ await refresh()
 }
 async function diagnose(){
  const r=(await api('state')).report
